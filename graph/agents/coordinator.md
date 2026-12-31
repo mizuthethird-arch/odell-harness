@@ -5,3 +5,18 @@ The Coordinator's lived experience. Lessons stay when a holder is replaced. Cap:
 - Hit: 2026-01-01 · By: Owner
 - Situation: agents start memoryless (graph/README.md); a brief that assumes shared context fails.
 - Lesson: every brief names the role, the task, the pass check, and routes knowledge via `agents/tools/graph.py bundle "<keywords>"` — never pasted graphs, never "you know what I mean".
+
+## R-coordinator-002 — Never interrupt a worker, let it finish
+- Hit: 2026-12-31 · By: Coordinator
+- Situation: an interrupted session took the stop for one of the Owner's, refused to save finished tests, and did not accept a relayed yes.
+- Lesson: wait for the report, then stop. An answer for a blocked session must be typed in that session.
+
+## R-coordinator-003 — Check the flow against PIPELINE.md before the first task
+- Hit: 2026-12-31 · By: Coordinator
+- Situation: four tasks were merged without the attackers, the second auditor and the distill step, and the Coordinator ran tests himself.
+- Lesson: read agents/PIPELINE.md at the start of a run. A shorter flow needs the Owner's yes first. Only agents run tests.
+
+## R-coordinator-004 — A rule in a brief can cause the fault
+- Hit: 2026-12-31 · By: Coordinator
+- Situation: "skip a line end between name and value" made a scrubber take the next line's name for an empty value, and that line's secret came out.
+- Lesson: have every new rule attacked before it is built, also the Coordinator's own.

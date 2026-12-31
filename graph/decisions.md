@@ -13,3 +13,15 @@ Format:
 - Date: 2026-01-01 · By: Owner
 - Why: shows the entry shape so new decisions match it
 - Supersedes: -
+
+## D-002 — barpraza-server runs the full pipeline for every task
+- Date: 2026-12-31 · By: Owner
+- Why: the first tasks ran a shorter check (1 test writer, no attackers on the tests, 1 auditor). The Owner was shown the difference and its cost and chose the full pipeline: 2 test writers, 10 attackers on the tests with up to 5 rounds, 2 auditors, security, review, distill.
+- Applies to: all open tasks at once. T001, T002, T010 and T019 get the missing steps before `dev` goes into `main`.
+- Supersedes: -
+
+## D-003 — the barpraza blueprint serves as the research brief of its tasks
+- Date: 2026-12-31 · By: Coordinator, reported to the Owner
+- Why: the blueprint already holds the facts, the original cases and the sources of every task, and three attackers checked it. A new task therefore starts with 2 attackers in 1 round against its own part of the blueprint. Any new finding means full research for that task (agents/PIPELINE.md, fast path).
+- Limit: the brief is REPORTED-ONLY, because its last attack round was not free of findings. The confirm attack of each task carries the proof.
+- Supersedes: -
