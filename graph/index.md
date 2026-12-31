@@ -11,6 +11,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-coordinator-003 | pipeline, attackers, auditor, skipped step | Compare the flow with PIPELINE.md before the first task; only agents run tests | graph/agents/coordinator.md § R-coordinator-003 |
 | R-coordinator-004 | brief, rule, regression, scrubber | A rule in a brief can cause the fault; have it attacked first | graph/agents/coordinator.md § R-coordinator-004 |
 | R-coordinator-005 | spec, task sheet, interface, exit code | A task sheet needs names, places and exit codes | graph/agents/coordinator.md § R-coordinator-005 |
+| R-coordinator-006 | message, running session, late, check the report | A message to a working session comes too late | graph/agents/coordinator.md § R-coordinator-006 |
 | R-test-writer-001 | second writer, blind spot, gap | A second writer finds what the first one cannot see | graph/agents/test-writer.md § R-test-writer-001 |
 | R-test-writer-002 | commit, push, lost work | Commit whole files early | graph/agents/test-writer.md § R-test-writer-002 |
 | R-test-writer-003 | too strict, second solution, style | Build a second correct solution in another style | graph/agents/test-writer.md § R-test-writer-003 |
@@ -94,6 +95,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-008 | stand-in, failing call, not called, git | A stand-in that fails every call of a word hides the unguarded one | graph/knowledge/testing.md § K-test-008 |
 | K-test-009 | source text, comment, contains, script | A search in the source text of a script is satisfied by a comment | graph/knowledge/testing.md § K-test-009 |
 | K-test-010 | allowlist, denylist, forbidden, mutant, options | A list of forbidden things always lacks one | graph/knowledge/testing.md § K-test-010 |
+| K-test-011 | set, equal entries, same message, compare | A comparison of sets hides two equal entries | graph/knowledge/testing.md § K-test-011 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |

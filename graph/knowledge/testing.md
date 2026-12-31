@@ -49,3 +49,8 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: test attacker 3 of t-037
 - Detail: 53 of 114 mutants stayed green, most of them past a list of forbidden options or variables. Compare the whole call or name what is allowed.
+
+## K-test-011 — A comparison of sets hides two equal entries
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: tester 3 of t-037
+- Detail: two commits with the same message became one, and a mutant with `--first-parent` stayed green. Put the id into each entry.

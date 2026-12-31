@@ -25,3 +25,8 @@ The Coordinator's lived experience. Lessons stay when a holder is replaced. Cap:
 - Hit: 2026-12-31 · By: Coordinator
 - Situation: the sheet of t-037 said what to check, but not the words, the folder, the output and the exit codes; two rounds of attack found fourteen guesses.
 - Lesson: write the interface into the first version: names, where it runs, input, output, exit code, what is printed.
+
+## R-coordinator-006 — A message to a working session comes too late
+- Hit: 2026-12-31 · By: Coordinator
+- Situation: a new limit was sent to a tester at work; the message waits for the end of the turn, and the report came without it.
+- Lesson: put a change into the order of the next agent. After every report, check that each point of the order is really there.
