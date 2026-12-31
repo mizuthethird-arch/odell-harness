@@ -85,6 +85,7 @@ Format:
 ## D-013 — Coverage: 75 % is the floor, 80 % the aim
 - Date: 2026-12-31 · By: Owner
 - Why: a hard floor that every crate can hold, with the wish for more.
+- With it: all edge cases we can think of are tested; the percent are only the floor. The test writer hands over a list of them.
 - How: RULES.md rule 14 (test layers), t-037. 95 % stays for identity, gateway, payments and fiscal (Coordinator's default).
 - Changes: the 80 % limit of the plan and of the Makefile.
 - Supersedes: -

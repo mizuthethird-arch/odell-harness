@@ -22,7 +22,7 @@ Every artifact lives in `temp-data/runs/<task-id>/` (ephemeral, gitignored). A p
 | 0 | spec | Coordinator | `tasks/<id>.md` complete: goal, pass check, scope boundary, bundle |
 | 1 | research | 5 independent (`agents/researcher`, or domain researchers when the topic is specific) | `research-raw.md`: merged, every claim sourced + status |
 | 2 | attack-research | 2 attackers, ≤2 rounds; early exit on a round without a new finding | `brief.md`: approach, evidence, rejected alternatives, edge cases |
-| 3 | tests | 2 test-writers | suite covers every brief edge case; **red** on unwritten code; lean tests are a test-writer constraint: minimal, fastest signal |
+| 3 | tests | 2 test-writers | suite covers every edge case of the brief and of the test writer's own list (values, lists, money and time, state, rights, failure, attack); **red** on unwritten code; lean tests are a test-writer constraint: minimal, fastest signal |
 | 4 | attack-tests | 2 attackers (five lenses each, `agents/attacker/TEST-ATTACK.md`), **max 2 rounds** | `agents/tests/attack-log.md`: every finding repaired, or named as open with its reason |
 | 5 | build | ≤5 builders (Coordinator decides) | flag `tests_green`; suite green; **tests unmodified** (diff check) |
 | 6 | audit | 2 auditors | `audit.md` clean; loop: findings → test-writer → build until clean, **max 2 rounds**, then the Coordinator decides |

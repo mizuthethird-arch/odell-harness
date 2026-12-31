@@ -11,7 +11,7 @@ Attacker 1 takes the lenses 1 to 5, attacker 2 the lenses 6 to 10. At most two r
 3. **Mutants of the detail rules:** break every branch, limit and list entry one at a time. Which survive?
 4. **Failure paths:** errors, cancelled work, panics, time-outs, retries, partial results.
 5. **Threads and state:** order of tests, parallel runs, global state, clock, ports, files, leftovers. Repeat the suite many times and under load.
-6. **Input forms:** encodings, other scripts, broken bytes, empty, null, zero, negative, very large, wrong type.
+6. **Edge cases:** read the test writer's list first: which case is missing, which one is named but not checked? **Input forms:** encodings, other scripts, broken bytes, empty, null, zero, negative, very large, wrong type.
 7. **Size and time:** growth with the input, memory, limits; and whether a test about time wavers.
 8. **Issue and plan:** every line of "Done when", every fact and atom against the tests. Contradictions, unclear points, promises without a test.
 9. **Readability and dead weight:** names that promise more than the assertion, doubled tests, helpers that hide a failure, what a semi-senior developer does not understand at first sight.
