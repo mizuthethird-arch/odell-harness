@@ -1,0 +1,28 @@
+# Attack on tests (step 4 of agents/PIPELINE.md)
+The standing part of every test attack. The Coordinator's first message names the task, the commit, your lens and the known points; this file is then part of that order.
+
+**Target:** the tests of the task, not the code. The question: which wrong behaviour would these tests let through, and which test lies, wavers or wastes?
+
+## Ten lenses, one attacker each
+1. **One to one:** every case of the original against the ported test: same input, at least the same assertions, nothing made easier.
+2. **False green:** tests that pass on an empty output, on a missing call, or because of another rule than the one meant. Break the rules of the main logic one at a time.
+3. **Mutants of the detail rules:** break every branch, limit and list entry one at a time. Which survive?
+4. **Failure paths:** errors, cancelled work, panics, time-outs, retries, partial results.
+5. **Threads and state:** order of tests, parallel runs, global state, clock, ports, files, leftovers. Repeat the suite many times and under load.
+6. **Input forms:** encodings, other scripts, broken bytes, empty, null, zero, negative, very large, wrong type.
+7. **Size and time:** growth with the input, memory, limits; and whether a test about time wavers.
+8. **Issue and plan:** every line of "Done when", every fact and atom against the tests. Contradictions, unclear points, promises without a test.
+9. **Readability and dead weight:** names that promise more than the assertion, doubled tests, helpers that hide a failure, what a semi-senior developer does not understand at first sight.
+10. **The wrong implementation:** write one that is clearly wrong, or a trap for the next module, and still passes every test.
+
+## Rules
+- Stay in your lens; the other nine have an attacker of their own. Something serious outside it: one line at the end.
+- Prove each finding: name the wrong behaviour and show that the suite stays green with it. A finding you did not prove is marked as not proven.
+- You may run the tests, and change code in a throwaway copy. Tests that are red on purpose are named in the order.
+- Decided and known points of the order are no findings.
+- No commit, no push, no pull request, no change in an issue, no helpers. Install nothing; the tool chain the project pins may be fetched.
+- `bp-*` repositories are read-only.
+- Zero findings is a valid result. Do not pad.
+
+## Report
+One message to the Coordinator, at most 20 lines. First line: the number of blockers, majors and minors. Then one line for each finding: severity, test, wrong behaviour that stays green, proof, direction of a repair. Last line `Deviations:`. Then stop; the session is closed.
