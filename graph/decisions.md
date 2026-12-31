@@ -68,3 +68,9 @@ Format:
 - Why: the Owner looked for a workflow with tests, lint and Prettier and found none.
 - How: t-037 brings the first workflow of barpraza-server, t-904 the one of the harness, t-905 Prettier for barpraza-server. This is the Owner's yes for Prettier, pinned, in CI only.
 - Supersedes: -
+
+## D-011 — CI shows unit, integration, smoke and end to end tests as steps of their own
+- Date: 2026-12-31 · By: Owner
+- Why: it must be seen at one look that each kind of test ran, beside format (`cargo fmt`) and lint (`cargo clippy`).
+- How: steps 11 to 14 of t-037, sorted by file name.
+- Supersedes: -
