@@ -24,3 +24,8 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: attacker 1 of T003
 - Detail: with one trace id a mutant that kept the first id for ever stayed green. Use two different ones in one test.
+
+## K-test-006 — A copied target/ tests the old folder
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: tester 1 of t-037
+- Detail: `env!("CARGO_MANIFEST_DIR")` is built into the test program. Copies with `target/` all tested one folder, and every break looked red.

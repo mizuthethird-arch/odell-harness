@@ -144,3 +144,13 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: sixth spec attacker of the CI core
 - Detail: svg, pdf, bin, node_modules and foreign lock files: a key there gives `no leaks found`.
+
+## K-ci-030 — `10 commits scanned` holds the text `0 commits scanned`
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: tester 1 of t-037
+- Detail: compare the whole number, not a part of the line.
+
+## K-ci-031 — Doc-tests print a result line without a Running line
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: tester 1 of t-037
+- Detail: a check that pairs `Running` with `test result:` must not count the result of the doc tests for a missing file.

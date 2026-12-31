@@ -69,6 +69,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-027 | build.rs, foreign code, order of steps, bypass | build.rs runs from clippy on, without a line in Cargo.toml | graph/knowledge/ci.md § K-ci-027 |
 | K-ci-028 | python, unittest.py, -P, shadow, bypass | python3 -m prefers a module in the current folder | graph/knowledge/ci.md § K-ci-028 |
 | K-ci-029 | gitleaks, default allowlist, svg, pdf | The default rules of gitleaks skip some paths | graph/knowledge/ci.md § K-ci-029 |
+| K-ci-030 | gitleaks, 0 commits scanned, 10 commits | `10 commits scanned` holds the text `0 commits scanned` | graph/knowledge/ci.md § K-ci-030 |
+| K-ci-031 | Doc-tests, test result, Running, not run | Doc-tests print a result line without a Running line | graph/knowledge/ci.md § K-ci-031 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
@@ -79,6 +81,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-003 | contains, exact, assertion, weakened | contains(..) hides noise and doubled output | graph/knowledge/testing.md § K-test-003 |
 | K-test-004 | time, flaky, performance test, growth | A test of time needs two lengths, not a clock | graph/knowledge/testing.md § K-test-004 |
 | K-test-005 | fixture, trace id, constant, mutant | One fixed value proves little | graph/knowledge/testing.md § K-test-005 |
+| K-test-006 | copied target, CARGO_MANIFEST_DIR, mutant, baseline | A copied target/ tests the old folder | graph/knowledge/testing.md § K-test-006 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |

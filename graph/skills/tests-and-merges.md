@@ -9,6 +9,7 @@
   4. See each new test red once.
 - Traps:
   - another rule catches the break (K-test-001); numbers and lists are forgotten (K-test-002)
+  - a copied `target/` holds test programs with the old folder built in, so every break looks red: leave `target/` out and see a green baseline first (K-test-006)
 - Pass check: every rule that matters turns at least one test red; the rest is named with its reason
 - Verified: 2026-12-31 · Source: T003, 167 rules broken, 44 unnoticed at first, 41 of them closed
 
