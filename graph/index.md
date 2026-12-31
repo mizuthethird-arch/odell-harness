@@ -16,6 +16,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-auditor-001 | regression, second round, compare | Compare with the version before, not only with the original | graph/agents/auditor.md § R-auditor-001 |
 | R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
 | R-attacker-002 | spec, interface, guess, tester and builder | Walk through the sheet as two strangers | graph/agents/attacker.md § R-attacker-002 |
+| R-attacker-003 | guard, bypass, what starts it | Ask what starts the check | graph/agents/attacker.md § R-attacker-003 |
 | R-backend-engineer-001 | untested rule, report | Name what no test covers | graph/agents/backend-engineer.md § R-backend-engineer-001 |
 
 ## Skills
@@ -59,6 +60,9 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-020 | no coverage data found, llvm-cov, empty crate | cargo llvm-cov ends with 1 on a crate without code | graph/knowledge/ci.md § K-ci-020 |
 | K-ci-021 | .env, COMPOSE_FILE, symlink, .cargo, bypass | A committed .env or a link named .cargo goes around a list of forbidden paths | graph/knowledge/ci.md § K-ci-021 |
 | K-ci-022 | gitleaks, git error, exit 0 | gitleaks ends with 0 after a git error | graph/knowledge/ci.md § K-ci-022 |
+| K-ci-023 | make, GNUmakefile, makefile, bypass, replaced check | GNUmakefile and makefile win over Makefile | graph/knowledge/ci.md § K-ci-023 |
+| K-ci-024 | planted key, gitleaks, history, test | A planted key written whole in a test turns the leak scan red for good | graph/knowledge/ci.md § K-ci-024 |
+| K-ci-025 | git ls-files, quotes, non-ASCII, -z | git puts names with other letters in quotes | graph/knowledge/ci.md § K-ci-025 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |

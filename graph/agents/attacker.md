@@ -9,3 +9,8 @@
 - Hit: 2026-12-31 · By: pipeline of barpraza-server
 - Situation: t-037 looked complete after two attacks; a walk as tester and as builder found six guesses about names, places and exit codes.
 - Lesson: read a sheet once as the tester and once as the builder, and stop at every guess. A sheet needs an interface.
+
+## R-attacker-003 — Ask what starts the check
+- Hit: 2026-12-31 · By: pipeline of barpraza-server
+- Situation: a list of forbidden files was checked by a word of make, and one of those files replaced make's own words. Four attackers had read past it.
+- Lesson: for each guard, follow the way back to what starts it, and attack that first.

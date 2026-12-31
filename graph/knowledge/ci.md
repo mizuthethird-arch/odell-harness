@@ -109,3 +109,18 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: fourth spec attacker of the CI core
 - Detail: the output shows an error and 0 commits. Check both, not only the exit code.
+
+## K-ci-023 — GNUmakefile and makefile win over Makefile
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: fifth spec attacker of the CI core
+- Detail: a check that make starts cannot forbid them, because the other file replaces the check itself. Call `make -f Makefile <word>`.
+
+## K-ci-024 — A planted key written whole in a test turns the leak scan red for good
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: fifth spec attacker of the CI core
+- Detail: a later repair does not help, the key stays in the history. Join it from two parts when the test runs.
+
+## K-ci-025 — git puts names with other letters in quotes
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: fifth spec attacker of the CI core
+- Detail: a search at the start or end of the line misses them. Use `-z`.
