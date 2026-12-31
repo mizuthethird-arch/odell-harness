@@ -21,6 +21,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-attacker-003 | guard, bypass, what starts it | Ask what starts the check | graph/agents/attacker.md § R-attacker-003 |
 | R-attacker-004 | foreign code, order, build script, trust | Ask at which step foreign code runs first | graph/agents/attacker.md § R-attacker-004 |
 | R-attacker-005 | comment, promise, assertion | Hold each comment of a test against its assertions | graph/agents/attacker.md § R-attacker-005 |
+| R-attacker-006 | whole chain, real environment, failing tools | Run the wrong solution the way the real place runs it | graph/agents/attacker.md § R-attacker-006 |
 | R-backend-engineer-001 | untested rule, report | Name what no test covers | graph/agents/backend-engineer.md § R-backend-engineer-001 |
 
 ## Skills
@@ -81,6 +82,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-036 | SHELLOPTS, noexec, BASH_FUNC, env, bypass | SHELLOPTS=noexec or a function BASH_FUNC_make makes each bash step green | graph/knowledge/ci.md § K-ci-036 |
 | K-ci-037 | RUSTFLAGS, cap-lints, GITLEAKS_CONFIG_TOML, bypass | RUSTFLAGS=--cap-lints=allow beats clippy -D warnings | graph/knowledge/ci.md § K-ci-037 |
 | K-ci-038 | grep -q, pipefail, SIGPIPE, long output, printf | printf into grep -q loses a hit in a long output under pipefail | graph/knowledge/ci.md § K-ci-038 |
+| K-ci-039 | GITHUB_ENV, GITHUB_PATH, later steps, bypass | A step can change all later ones through GITHUB_ENV | graph/knowledge/ci.md § K-ci-039 |
+| K-ci-040 | gitleaks, commit message, verbose, file name | gitleaks reads no commit messages, and --verbose prints names of files raw | graph/knowledge/ci.md § K-ci-040 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
@@ -100,6 +103,9 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-012 | environment, GITHUB_STEP_SUMMARY, real state | Plant each fault in the state of the real place too | graph/knowledge/testing.md § K-test-012 |
 | K-test-013 | exit code, 137, killed, missing tool, retry, stand-in | A stand-in that knows one exit code hides a script that knows only that one | graph/knowledge/testing.md § K-test-013 |
 | K-test-014 | first call, stops early, later calls | A run that stops at its first call proves nothing about the later ones | graph/knowledge/testing.md § K-test-014 |
+| K-test-015 | env clear, GITHUB_ACTIONS, CI, switch | A test that clears the environment never sees a switch on CI or GITHUB_ACTIONS | graph/knowledge/testing.md § K-test-015 |
+| K-test-016 | unknown entries, retain, extra step | A list that skips unknown entries lets the entry in that hides the fault | graph/knowledge/testing.md § K-test-016 |
+| K-test-017 | range, max-count, limit, long | A range that only grows needs a planted one longer than any round limit | graph/knowledge/testing.md § K-test-017 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |

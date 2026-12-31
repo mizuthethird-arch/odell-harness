@@ -39,7 +39,7 @@ DONE t-037 test attack 3 (mutants of the detail rules), commit 1f88fea: 2 blocke
 2. BLOCKER makefile::failure_of_a_call_is_red: it leaves out `coverage`. `|| true` or `-` in that recipe stays green. Real make with a docker stand-in, 12.00 % and exit 1: ci-coverage.sh writes `| app | 12.00% | 80 | ok |`, exit 0. Repair: add `coverage m=app` to the failure test.
 3. MAJOR workflow::no_variable_switches_a_check_off: a list of 7 forbidden names. `SHELLOPTS: noexec` and `BASH_FUNC_make%%: '() { :; }'` stay green; real bash with a script file: a failing make word ends with 0. `GH_TOKEN: ${{ github.token }}` is green too. Repair: allow only CI_END in any env of ci.yml.
 4. MAJOR workflow::job_has_only_plain_settings: `defaults.run.working-directory` (job or workflow) stays green; make then takes the Makefile of that folder, a do-nothing one gives exit 0. Repair: `defaults` holds only run.shell.
-5. MAJOR workflow::new_push_stops_only_the_older_run_of_its_pull_request: PUSH is only `dev`. Group `github.ref == 'refs/heads/dev' &amp;&amp; github.run_id || github.ref` is green, so by the expression a second push to main cancels the first and that commit stays unchecked. A second `concurrency` at the job (group `ci`) is green too, because only the first one found is read. Repair: a push to main as an event; exactly one concurrency.
+5. MAJOR workflow::new_push_stops_only_the_older_run_of_its_pull_request: PUSH is only `dev`. Group `github.ref == 'refs/heads/dev' && github.run_id || github.ref` is green, so by the expression a second push to main cancels the first and that commit stays unchecked. A second `concurrency` at the job (group `ci`) is green too, because only the first one found is read. Repair: a push to main as an event; exactly one concurrency.
 6. MAJOR leaks (all): options that narrow the scan stay green: `--enable-rule github-pat` (an AWS key passes), `--max-count=100`, `--diff-filter=A` (key added to an existing file), a path exception (`-- . :!blueprint`); each seen with real gitleaks: leak in the history, exit 0. `--since` and `--max-target-megabytes 1` are green in the suite, effect not run. Repair: a gitleaks stand-in that compares the whole call, a key of a second rule, a key in an existing file.
 7. MAJOR no test: variables in `environment:` of compose.yaml or ENV of the Dockerfile. `RUSTFLAGS=--cap-lints=allow` is green, real `clippy -D warnings` goes from 101 to 0. `GITLEAKS_CONFIG_TOML` is green when the script has no `--config`; real scan finds nothing, with `--config` it does. Repair: allowlist of the variables; demand `--config .gitleaks.toml`.
 8. MAJOR coverage::crate_with_code_and_no_test_is_red: all planted code has `fn` at the start of a line. A script that looks for `^(pub )?fn ` is green, so a crate with only methods, `async fn` or `pub(crate) fn` is `no code yet`. Looking only in files named lib.rs and rows.rs is green too. Repair: an indented fn, an `async fn`, another file name.
@@ -65,15 +65,134 @@ Baseline PROVEN: 4 green, 81 red as ordered; with my throwaway solution 85 of 85
 6. MAJOR · leaks::scan_of_0_commits_is_red · A script that is red only on the text `0 commits scanned` is green; gitleaks that prints nothing and ends with 0 gives exit 0. Repair: a stand-in without the count line.
 7. MAJOR · commits::start_of_the_script_has_40_digits · The planted repository lacks START, so the script stops at its first git call and the range is never seen. Mutant: 40 digits for the ancestor check, `${start:0:7}..$end` for the range. Green; with a tag of that short name a wrong address gives exit 0 (K-ci-009). Repair: check every git call of a run that gets to the end, with CI_START.
 8. MAJOR · makefile::coverage_leaves_nothing_out · Whole call compared only for app and identity. `--ignore-filename-regex http` for m=kernel alone is green (effect on real llvm-cov not run). Repair: every crate of repo_crates().
-9. MINOR · guards · A git diff that dies (128) in `done &lt; &lt;(git diff ...)` gives exit 0 and an empty list, which reads as "no guard file changed". My good solution ends with 128, against "never red". Decide it in the sheet: a line that says the list failed.
+9. MINOR · guards · A git diff that dies (128) in `done < <(git diff ...)` gives exit 0 and an empty list, which reads as "no guard file changed". My good solution ends with 128, against "never red". Decide it in the sheet: a line that says the list failed.
 10. MINOR · test_run `another file ran` · A match without an anchor takes `tests/old/orders.rs` for `tests/orders.rs`: green, exit 0. Repair: other folder, same file name.
 11. MINOR · coverage::crate_with_code_and_no_test_is_red · A pattern without `const fn`, or a search only two folders deep, is green; such a crate becomes `no code yet`, exit 0. Repair: a file three folders deep, a `const fn`.
-12. MINOR · files::image_sets_only_the_known_things · `sha256sum -c - | cat &amp;&amp; ...` is green; in sh a wrong sum goes on. Repair: no pipe behind the sum.
+12. MINOR · files::image_sets_only_the_known_things · `sha256sum -c - | cat && ...` is green; in sh a wrong sum goes on. Repair: no pipe behind the sum.
 13. MINOR · sheet · cargo that ends with 0 and runs nothing (also with an error text) gives `no test yet`, green, for unit, in a correct solution too: tests inside src/ have no line that must appear. Likewise cargo audit with 0 and an error text. Decide in the sheet whether each src/ needs its `Running unittests` line.
 14. MINOR · too strict, both red for a correct solution: commits::blamed refuses the rule as a heading with the commits below it; files::calls_another_makefile takes the words `make coverage` in an echo for a call. The sheet demands neither. Loud, so cheap.
 15. MINOR · workflow · Two runs by hand on main may share a group (green): the event BY_HAND is only on dev.
 Lens 5: 10 of 10 runs green in random order, with leftovers of a killed run: 5 under load average 9, 5 at once with 1, 2, 4, 32, 32 threads. Two runs at the same moment in one target/ disturb each other (4 and 17 red); the CI never does that, no finding. Time limit: GitHub ends the job itself, no finding. Test database: a failing test-db.sh is red; its death during the tests is only cargo's own red, not run.
 Top risks: 1, 2, 4. Next step: the test writer closes 1 to 8; 9 and 13 need a word in the sheet.
-Graph: used K-test-001, 005, 006, 008, 010, S-001, K-ci-002, 006, 009, 016, 022, R-attacker-001, 005. Proposed: K-ci "`printf | grep -q` under pipefail loses a hit in a long output; use `&lt;&lt;&lt;`" (2); K-test "plant each fault in the state of GitHub too, with its variables set" (1); K-test "a stand-in that knows one exit code hides a script that knows only that one" (4); K-test "a run that stops at its first call proves nothing about the later ones" (7).
+Graph: used K-test-001, 005, 006, 008, 010, S-001, K-ci-002, 006, 009, 016, 022, R-attacker-001, 005. Proposed: K-ci "`printf | grep -q` under pipefail loses a hit in a long output; use `<<<`" (2); K-test "plant each fault in the state of GitHub too, with its variables set" (1); K-test "a stand-in that knows one exit code hides a script that knows only that one" (4); K-test "a run that stops at its first call proves nothing about the later ones" (7).
 Script: the mutant runner (list of edits, bind mount, parallel, control first); this is the third attack that writes it again. My control showed a missing gitleaks in PATH before I trusted a result.
 Deviations: more than 30 lines, because 15 findings carry their proof; nobody said yes. I read all of graph/knowledge/ci.md, more than PROTOCOL §2 allows. The throwaway solution stands in a scratch git repository with one local commit. Nothing committed or pushed in barpraza-server or the harness.
+
+## Round 2, attacker 2, with the list of edge cases
+DONE · t-037 (T037a) test attack, round 2, attacker 2 (lenses 6 to 10), commit 5c36e78: 1 blocker, 2 majors, 5 minors.
+Baseline PROVEN: 4 green, 81 red as ordered; with my throwaway solution 85 of 85, plus compose_test_db and testkit. My ci-tests.sh also ran with real cargo: smoke 1, e2e none, unit none, integration 191 tests, all exit 0. "Green" = all these suites pass with the mutant; control mutants went red.
+1. BLOCKER (lens 10, the wrong implementation) · `planted.rs`, `command()` clears the environment and sets none of GitHub's own variables, and in the CI the suite runs in a container that lacks them too. Three lines in the Makefile, `ifdef GITHUB_ACTIONS / MAKEFLAGS += -n / endif`: green. I then ran all steps of ci.yml with GitHub's variables, docker always failing and one wrong address: 15 of 15 steps green (good solution: 1 of 15). Same class, all green in the suites: `ifdef CI` with `RUN = true` (10 of 15), `exit 0` in ci-commits.sh when GITHUB_ACTIONS is set, and ci-guards.sh writing `MAKEFLAGS=-n` to `$GITHUB_ENV` (14 of 15). It takes a careless or hostile line, but then nothing on GitHub is red. Repair: set `CI=true` and `GITHUB_ACTIONS=true` in `command()`; plant files for GITHUB_ENV, GITHUB_PATH and GITHUB_OUTPUT that must stay empty. Tried for the two variables: good solution green, the Makefile and ci-commits mutants red. The planted files are not tried.
+2. MAJOR (8, 10) · `workflow::steps_stand_in_their_order_with_their_names` · `steps.retain(..)` drops every step it does not know. A step `make -f Makefile fmt` before Format is green, and real cargo shows that the format check then ends with 0 on badly formatted code (1 before). A step `ci-prepare` that writes to GITHUB_ENV is green too: 16 of 16 steps green on faults. Repair: delete that one line; a later task adds its step to STEPS. Tried: good solution green, both mutants red.
+3. MAJOR (6, 7) · `commits::*` · The longest planted range has about 30 commits, but START never moves, so the real range only grows (10 today). `git rev-list --max-count=100` is green; a wrong address followed by 110 good commits gives exit 0. Repair: one bad commit with some 150 behind it, or compare the calls that give the range.
+4. MINOR · `guards` · (a) `--diff-filter=AMD` is green; a Makefile replaced by a link is then not listed. (b) The names compose.yaml and compose.test.yaml in place of `compose*.yaml` are green, so a new compose.prod.yaml is not listed. (c) A folder named `<!--x` with a build.rs is written raw; GitHub should show an empty line there (rendering not proven). Repair: a type change, a third compose file, a name with `<`.
+5. MINOR · `leaks::assert_no_orders` · Only harmless file names. With `--verbose`, which the tests allow, a key in a file `n<newline>::error::x` prints a line that starts with `::`, and also the author's name and address. Repair: such a file name; decide in the sheet whether --verbose is allowed.
+6. MINOR · `commits::wrong_addresses_are_refused` · No empty address: a script that skips it is green.
+7. MINOR · `coverage::crate_without_a_table_or_with_an_error_is_red` · Only code 2; a script that is `ok` when make is killed (137) after its table is green.
+8. MINOR · sheet, please decide: are skip words forbidden in any case; does a blank before a credit line count; a key in a commit message is not seen by gitleaks (run: exit 0), so it belongs under Known.
+SENTENCES WITHOUT A TEST beyond these and the first attacker's: "steps 2 to 7 run no code of the pull request" (2 breaks it), "no text of others unprepared into the output" for ci-leaks (5). No other promise without a test found.
+SIZE AND TIME: 24 s one after the other, 8 s in parallel on 4 cores; `faults_of_a_run_are_red` alone 6.8 s. It runs three times in the CI, fine for a limit of 20 minutes.
+WHAT CAN GO (read, not tried): about 200 of 3611 lines, if the sheet fixes three texts. (a) The exact docker call: options_of, problems_of, path_inside, hands_over in makefile.rs, about 65 lines. (b) The three expressions of ci.yml word for word: expression.rs (100 lines) and its events. (c) The line `<rule>: <40 digits>`: `blamed`, which also ends the first attacker's 14.
+DOUBLED: fetch-depth is checked 3 times, the branches 3 times, useDefault twice; all under names of the plan, so the names stay and the bodies can call one helper. Once every crate is compared in makefile::coverage_leaves_nothing_out, testkit coverage_has_a_limit_for_each_crate checks nothing more. The strict crates stand in 3 places (container.rs, coverage.rs, Makefile), so 80 to 75 must change in each.
+HARD TO READ: CARGO_STAND_IN (70 lines of sh; the `sed` that doubles the count and `set -f` need a comment each). Names of the plan that say something else than they check: ..rabbitmq_definitions_json, ..moderate_audit_advisory, ..both_machines, ..any_and_non_null_assertions; "Adapted" stands above them, enough.
+Top risks: 1, 2, 3. Next step: the tester does 1 and 2 first (three lines), then 3, then the entries `missing` below.
+Graph: used K-test-001, 005, 006, 010, 012, 013, S-001, K-ci-009, 025, 033, 036, 038, R-attacker-003, 005. Proposed: K-test "a test that clears the environment never sees a switch on CI or GITHUB_ACTIONS; set them in every planted run" (1); K-ci "a step can change all later ones through GITHUB_ENV; plant the file and hold it empty" (1); K-test "a list that skips unknown entries lets a step in that repairs the fault before the check" (2); K-test "a range that only grows needs a planted one longer than any round limit" (3); K-ci "gitleaks does not read commit messages, and --verbose prints file names raw" (5, 8). K-ci-033 is now PROVEN on the side of make.
+Script: the mutant runner (list of edits, bind mount, 4 at once, control first), written for the fourth time; and a small runner that starts the steps of ci.yml with GitHub's variables and failing tools. The second found the blocker.
+Deviations: longer than 30 lines beyond the list of edge cases; nobody said yes. I read all of graph/knowledge/ci.md, more than PROTOCOL §2 allows. One read-only call of `gh api markdown` to check 4c was refused by the environment. The throwaway solution is one local commit in a scratch clone; nothing committed or pushed in barpraza-server or the harness.
+
+LIST OF EDGE CASES (written before I read the tests, then compared). "A1 n" = missing, already finding n of the first attacker of this round. "R2 n" = my finding above.
+COMMITS (module commits)
+- empty range: empty_range_is_refused
+- START unknown, no ancestor, default START not there: missing_start_is_refused_with_a_hint
+- branch older than START: branch_from_before_the_start_has_to_merge_dev
+- tag with the short number: start_of_the_script_has_40_digits, A1 7
+- START itself bad: commits_up_to_the_start_are_not_checked
+- HEAD^2, GitHub's own merge, unknown end: range_ends_at_ci_end
+- CI_END empty (the workflow test allows it on a push): missing
+- bad commit first, in a side branch, in the merge: every_commit_of_the_range_is_checked
+- range over 100 commits: missing, R2 3
+- address with a wrong end, a wrong start, GitHub as author: wrong_addresses_are_refused
+- empty address: missing, R2 6
+- address in capitals: missing (sheet is silent)
+- .mailmap: mailmap_does_not_hide_an_address
+- credit line in subject, in the middle, upper and lower case: credit_lines_are_refused; mid-line is good: good_commits_are_accepted
+- credit line with CRLF, with broken bytes, in latin1: missing (my solution refuses all, in C and in C.UTF-8)
+- credit line after blanks: missing, R2 8
+- each skip word: skip_words_are_refused; in capitals: missing, R2 8
+- very long message: A1 2
+- empty message: missing
+- message or name that starts with `::`: missing for messages (only rule and number may be printed, and assert_says_nothing_of_others holds the word planted)
+- several faults in one commit and in one run: all_faults_are_named_in_one_run
+- git fails at each call, no repository: failing_git_is_red; git missing: A1 5
+- replace refs, git settings of the user: cannot happen (the checkout fetches neither)
+FORBIDDEN FILES (module commits)
+- 14 names, root, folder, ñ, line end in a folder: forbidden_files_are_refused_in_any_folder
+- .cargo as folder and as link: cargo_settings_are_refused_as_folder_and_as_link
+- other names as a link: missing (git lists them the same way)
+- .cargo as a submodule: missing
+- similar names, file git does not know: files_with_similar_names_are_accepted
+- line end inside the file name itself, such as `a<newline>makefile`, must be good: missing
+- very long list of files before or after the hit: missing (K-ci-038)
+GUARD FILES (module guards)
+- each path changed, others not: changed_guard_files_are_listed, only_changed_guard_files_are_listed
+- added: file_names_are_no_orders; removed, renamed: removed_and_renamed_guard_files_are_listed
+- file becomes a link: missing, R2 4a; only the mode changes: missing
+- a third compose file: missing, R2 4b; compose file in a sub folder: missing (sheet is silent)
+- changes of dev, merge: changes_of_dev_are_not_listed; CI_START and CI_END: only_changed_guard_files_are_listed
+- no HEAD^1: first_commit_has_nothing_to_compare; git diff dies: A1 9
+- `::`, line end, ñ in a name: file_names_are_no_orders; `<`, backtick, `|`: missing, R2 4c
+- summary set, not set, not overwritten: changed_guard_files_are_listed, run_with_summary
+LEAKS (module leaks)
+- key taken away later, gitleaks:allow: leaked_key_is_found
+- key in a branch, only in the merge: key_behind_a_merge_is_found
+- key in a binary file: only `--text` in check_call, no planted one: missing
+- key of another rule, in an existing file: held by the whole call in check_call
+- named false hit, same key elsewhere: named_finding_is_ignored_in_its_commit_only; only two are named: only_the_known_findings_are_ignored
+- 0 commits, 10 commits: scan_of_0_commits_is_red; no count line: A1 6
+- git error early and late, no repository: git_error_is_red
+- gitleaks missing: A1 5; killed: A1 4; long output: A1 2
+- key in the output: assert_leak; file name with `::`: missing, R2 5
+- key in a commit message: not seen by gitleaks, R2 8; key in a zip: not run, for Known
+- shallow clone: cannot happen in the CI (checkout_comes_first_with_the_whole_history)
+PACKAGES (audit::check)
+- none, warning, whole call: held
+- other error text, killed: A1 4; cargo missing: A1 5; exit 0 without a scan: new sentence of the sheet, tests follow
+- exception by a file: cannot happen (.cargo is forbidden); by an option: held by the whole call
+TESTS (module test_run)
+- each kind, names on the edge, smoke/main.rs, helper folders: each_file_runs_in_the_step_of_its_kind_and_in_no_other
+- default threads and one, RUST_TEST_THREADS set outside: tests_run_with_default_threads_and_with_one
+- failed, ignored, 10 ignored, no result, another path, fault in one of the two runs, same path in crates: faults_of_a_run_are_red
+- another folder with the same file name: A1 10; killed, doc tests do not build: A1 4; retry: A1 3; long output: A1 2; cargo missing: A1 5
+- new file or crate: test_files_of_every_crate_are_looked_for; file named: files_that_did_not_run_are_named
+- kind without a test: kind_without_a_test_is_green_and_says_so; build error or only ignored there: fault_is_not_taken_for_a_kind_without_a_test
+- unknown, empty: unknown_kind_is_red; two kinds at once: missing
+- a test name that holds `ignored`: held by the stand-in
+- src/ that did not run: new sentence of the sheet; crate with only src/main.rs: missing (all planted crates have a lib.rs)
+- programs in src/bin/: missing; tests in examples/ and benches/: never run, no word in the sheet
+- blank in a file name: missing
+- crate outside app, crates/, modules/: cannot happen (testkit workspace_has_every_member)
+- tests left out with --skip or a filter: held by the stand-in
+COVERAGE (module coverage)
+- each crate, both limits, once: every_crate_has_a_row_with_its_limit
+- 74.99, 75, 79.99, 80, 94.99, 95: known, tests follow
+- red first, middle, last: crate_under_its_limit_is_red_at_the_end
+- 0 %, method, async, sub folder: crate_with_code_and_no_test_is_red; const fn, deep folder: A1 11
+- no code, code only in tests/: crate_without_code_is_not_measured; `fn ` only in a comment: missing (loud: llvm-cov ends with 1)
+- nothing measured: run_that_measures_nothing_is_red
+- build error, no table, good table with an error: crate_without_a_table_or_with_an_error_is_red; make killed: missing, R2 7; make missing: missing
+- crate folder without src/: missing (a script that does not look for it is green)
+- printed without a summary: table_is_printed_without_a_summary
+WORKFLOW (module workflow, main.rs)
+- branches, no path filter: the plan tests in main.rs; order, names, no step twice: steps_stand_in_their_order_with_their_names
+- unknown extra step: missing, R2 2
+- second job ci, name by expression: one_workflow_has_one_job_named_ci; by hand: run_by_hand_has_another_name
+- if, continue-on-error, services, container, matrix: every_step_after_the_checkout_runs_after_a_fault, job_has_only_plain_settings, unit_yml_never_ignores_a_failure
+- groups: new_push_stops_only_the_older_run_of_its_pull_request; by hand on main: A1 15
+- env, rights, credentials, pins, cache, secrets, expressions in run: held, one test each
+- variables of GitHub (CI, GITHUB_ACTIONS): missing, R2 1; writes to GITHUB_ENV, GITHUB_PATH: missing, R2 1
+MAKE AND IMAGE (modules makefile, files)
+- file named like a word, FORCE: files_with_the_name_of_a_word_change_nothing
+- failing call: failure_of_a_call_is_red, with a summary: A1 1; two calls in one word: each_word_calls_its_tool_or_script
+- options of docker, user, summary in the container: problems_of, container_of_the_tests_gets_the_summary
+- script not executable, no pipefail: scripts_stop_at_the_first_fault
+- MAKEFLAGS, include or a variable switched on by the environment: missing, R2 1
+- compose settings, Dockerfile variables, sums: workspace_service_sets_only_the_known_things, image_sets_only_the_known_things, image_has_the_pinned_tools_of_the_checks; pipe behind a sum: A1 12

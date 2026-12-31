@@ -24,3 +24,8 @@
 - Hit: 2026-12-31 · By: pipeline of barpraza-server
 - Situation: t-037, two comments promised checks that no assertion made; mutants stayed green.
 - Lesson: read what a test's name and comment promise, then look for the line that checks it.
+
+## R-attacker-006 — Run the wrong solution the way the real place runs it
+- Hit: 2026-12-31 · By: pipeline of barpraza-server
+- Situation: t-037, the blocker showed only when all steps ran with GitHub's own variables and failing tools.
+- Lesson: start the whole chain once as the real place does, with every tool failing, and count what is still green.

@@ -161,8 +161,8 @@
 - Detail: `docker compose run` knows neither `GITHUB_STEP_SUMMARY` nor its file. Hand over both with `--env` and `--volume`.
 
 ## K-ci-033 — MAKEFLAGS=-n in a workflow makes every make word green and runs nothing
-- Status: ASSUMED
-- Verified: 2026-12-31 · Source: tester 2 of t-037, from the manual of make, not run
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: tester 2 and the second attacker of round 2 of t-037, run with make
 - Detail: a test refuses MAKEFLAGS, COMPOSE_FILE and PATH in the env of the workflow.
 
 ## K-ci-034 — Options of docker compose run can make every check in a container green
@@ -189,3 +189,13 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: test attacker of round 2 of t-037
 - Detail: grep stops at its hit, printf dies by SIGPIPE, and the hit counts as none: an ignored test before 300 KB of output was `ok`. Use `grep ... <<< "$output"` or a file.
+
+## K-ci-039 — A step can change all later ones through GITHUB_ENV
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: second attacker of round 2 of t-037
+- Detail: `MAKEFLAGS=-n` written there made 14 of 15 steps green. Plant the files of GITHUB_ENV, GITHUB_PATH and GITHUB_OUTPUT and hold them empty.
+
+## K-ci-040 — gitleaks reads no commit messages, and --verbose prints names of files raw
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: second attacker of round 2 of t-037
+- Detail: a file name with a line end and `::` becomes an order to GitHub in the log.

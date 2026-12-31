@@ -69,3 +69,18 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: test attacker of round 2 of t-037
 - Detail: check the later calls in a run that gets to the end.
+
+## K-test-015 — A test that clears the environment never sees a switch on CI or GITHUB_ACTIONS
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: second attacker of round 2 of t-037
+- Detail: three lines in the Makefile turned 15 of 15 steps green on GitHub only. Set the variables of the real place in every planted run.
+
+## K-test-016 — A list that skips unknown entries lets the entry in that hides the fault
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: second attacker of round 2 of t-037
+- Detail: an extra step `make fmt` before the format check repaired the format first. Refuse what the list does not know.
+
+## K-test-017 — A range that only grows needs a planted one longer than any round limit
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: second attacker of round 2 of t-037
+- Detail: `--max-count=100` was green with 30 planted commits. Plant 150.

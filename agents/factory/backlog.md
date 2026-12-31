@@ -12,3 +12,4 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-904 | CI of the harness itself: tests, graph lint, format with Prettier, commit check, leak scan | high | medium | queued |
 | t-905 | Prettier and a JavaScript lint for the web files, JSON, YAML and Markdown of barpraza-server, as steps of its job `ci` | medium | low | queued |
 | t-906 | a runner for broken rules: file, old text, new text, tests -> red or GREEN, in a clean copy without target/ | high | low | queued |
+| t-907 | a runner that starts the steps of a workflow with the variables of GitHub and failing tools, and counts what is still green | high | low | queued |
