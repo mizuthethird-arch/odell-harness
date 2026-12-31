@@ -169,3 +169,18 @@
 - Status: ASSUMED for docker's exit code (from its help text), PROVEN that the tests did not see it
 - Verified: 2026-12-31 · Source: test attacker 1 of t-037
 - Detail: `--detach`, `--entrypoint true`, or `entrypoint` and `command` in compose.yaml. Allow only `--rm`, `--user`, `--env`, `--volume`.
+
+## K-ci-035 — --first-parent hides every commit of a pull request from the leak scan
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: test attacker 3 of t-037
+- Detail: HEAD of a pull request is GitHub's merge; only its first parent is read. No option may narrow the history: also `--max-count`, `--since`, `--diff-filter`, paths, `--enable-rule`.
+
+## K-ci-036 — SHELLOPTS=noexec or a function BASH_FUNC_make makes each bash step green
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: test attacker 3 of t-037
+- Detail: one variable in the env of the workflow is enough. Allow only the variables the workflow needs.
+
+## K-ci-037 — RUSTFLAGS=--cap-lints=allow beats clippy -D warnings
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: test attacker 3 of t-037
+- Detail: exit 101 became 0. GITLEAKS_CONFIG_TOML replaces the rules of gitleaks when `--config` is missing. Name the allowed variables of the image and of compose.yaml.

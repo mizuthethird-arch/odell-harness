@@ -44,3 +44,8 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: test attacker 2 of t-037
 - Detail: check what the script hands to the tool, not what stands in its text.
+
+## K-test-010 — A list of forbidden things always lacks one
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: test attacker 3 of t-037
+- Detail: 53 of 114 mutants stayed green, most of them past a list of forbidden options or variables. Compare the whole call or name what is allowed.

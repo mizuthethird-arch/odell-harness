@@ -76,6 +76,9 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-032 | GITHUB_STEP_SUMMARY, docker compose run, env, volume | A script in a container cannot write the summary of GitHub by itself | graph/knowledge/ci.md § K-ci-032 |
 | K-ci-033 | MAKEFLAGS, -n, workflow env, bypass | MAKEFLAGS=-n in a workflow makes every make word green and runs nothing | graph/knowledge/ci.md § K-ci-033 |
 | K-ci-034 | docker compose run, detach, entrypoint, bypass | Options of docker compose run can make every check in a container green | graph/knowledge/ci.md § K-ci-034 |
+| K-ci-035 | first-parent, gitleaks, log-opts, max-count, narrow | --first-parent hides every commit of a pull request from the leak scan | graph/knowledge/ci.md § K-ci-035 |
+| K-ci-036 | SHELLOPTS, noexec, BASH_FUNC, env, bypass | SHELLOPTS=noexec or a function BASH_FUNC_make makes each bash step green | graph/knowledge/ci.md § K-ci-036 |
+| K-ci-037 | RUSTFLAGS, cap-lints, GITLEAKS_CONFIG_TOML, bypass | RUSTFLAGS=--cap-lints=allow beats clippy -D warnings | graph/knowledge/ci.md § K-ci-037 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
@@ -90,6 +93,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-007 | recorded call, stand-in, cut off, options | A test that shortens a call before it compares hides what it cut off | graph/knowledge/testing.md § K-test-007 |
 | K-test-008 | stand-in, failing call, not called, git | A stand-in that fails every call of a word hides the unguarded one | graph/knowledge/testing.md § K-test-008 |
 | K-test-009 | source text, comment, contains, script | A search in the source text of a script is satisfied by a comment | graph/knowledge/testing.md § K-test-009 |
+| K-test-010 | allowlist, denylist, forbidden, mutant, options | A list of forbidden things always lacks one | graph/knowledge/testing.md § K-test-010 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |
