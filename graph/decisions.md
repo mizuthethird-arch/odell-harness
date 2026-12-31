@@ -89,3 +89,9 @@ Format:
 - How: RULES.md rule 14 (test layers), t-037. 95 % stays for identity, gateway, payments and fiscal (Coordinator's default).
 - Changes: the 80 % limit of the plan and of the Makefile.
 - Supersedes: -
+
+## D-014 — The CI is green on the own machine before a pull request opens
+- Date: 2026-12-31 · By: Owner
+- Why: GitHub should see only work that is already green.
+- How: RULES.md rule 20; t-907 brings `make ci`. No copy of GitHub Actions (such as `act`): our workflow is one checkout and fifteen words of make that already run in our own containers, so the same commands run here without an image of several GB. `act` comes back on the table when a workflow uses more actions of others.
+- Supersedes: -

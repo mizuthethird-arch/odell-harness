@@ -129,3 +129,4 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | D-011 | unit, integration, smoke, e2e, steps, CI | CI shows the four kinds of tests as steps of their own | graph/decisions.md § D-011 |
 | D-012 | rounds, attackers, limit, two | Two attackers, two rounds, no more | graph/decisions.md § D-012 |
 | D-013 | coverage, minimum, 75, 80, 95, limit | Coverage: 75 % is the floor, 80 % the aim | graph/decisions.md § D-013 |
+| D-014 | local CI, make ci, act, before pull request, docker | The CI is green on the own machine before a pull request opens | graph/decisions.md § D-014 |
