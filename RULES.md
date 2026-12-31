@@ -68,7 +68,9 @@ You have no memory of earlier sessions. Every time, read this file in full and i
 17. **Commits.** Make small commits with short, clear messages.
 18. **Undecided.** Use the industry standard or a mock, and label it.
 19. **Apps.** Build one front end and one back end, always separate. Each is a modular monolith: one folder per module, and modules talk through ports, so a module can be taken out later. Never tangle them. Games follow their own project standards.
-20. **Main branch.** Every push or merge to main needs approval from the Human/Owner or the Coordinator. Other branches do not need it. In the factory pipeline the Coordinator's spawn of the reviewer delegates that approval to the reviewer's sign-off. A push to a repository the company does not own needs the Owner's approval.
+20. **Branches.** One branch per task, `feature/<task>`, made from `dev`. It goes by pull request into `dev` after tests, audit, security check and review. `dev` goes by pull request into `main` only when a phase is finished and its gate is green. After a merge the feature branch is deleted at once, when all its commits are in `dev`. Never push work straight to `dev` or `main`. This holds for every product repository of the company.
+
+    **Main branch.** Every push or merge to main needs approval from the Human/Owner or the Coordinator. Other branches do not need it. In the factory pipeline the Coordinator's spawn of the reviewer delegates that approval to the reviewer's sign-off. A push to a repository the company does not own needs the Owner's approval.
 
 # Agents
 21. **Where agents live.** Every agent is in `agents/<role>/AGENT.md`, for example `agents/coordinator/AGENT.md`. When told "load <role> agent":
