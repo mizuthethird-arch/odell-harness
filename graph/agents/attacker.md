@@ -14,3 +14,8 @@
 - Hit: 2026-12-31 · By: pipeline of barpraza-server
 - Situation: a list of forbidden files was checked by a word of make, and one of those files replaced make's own words. Four attackers had read past it.
 - Lesson: for each guard, follow the way back to what starts it, and attack that first.
+
+## R-attacker-004 — Ask at which step foreign code runs first
+- Hit: 2026-12-31 · By: pipeline of barpraza-server
+- Situation: a build script of a pull request could rewrite the checks that came after it.
+- Lesson: trust nothing after the first foreign code; the checks that need no foreign code go before it.

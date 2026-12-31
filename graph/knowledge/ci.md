@@ -124,3 +124,23 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: fifth spec attacker of the CI core
 - Detail: a search at the start or end of the line misses them. Use `-z`.
+
+## K-ci-026 — A make target that is not phony is switched off by a file of its name
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: sixth spec attacker of the CI core
+- Detail: also a helper such as FORCE: `make: ... is up to date`, exit 0. Put every plain target and helper in `.PHONY` and test it with planted empty files.
+
+## K-ci-027 — build.rs runs from clippy on, without a line in Cargo.toml
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: sixth spec attacker of the CI core
+- Detail: it can rewrite scripts and later steps on the mounted checkout. Checks that run no foreign code come first; the reviewer reads every build.rs.
+
+## K-ci-028 — python3 -m prefers a module in the current folder
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: sixth spec attacker of the CI core
+- Detail: a `unittest.py` at the root replaces the real one, exit 0. Use `python3 -P -m unittest`.
+
+## K-ci-029 — The default rules of gitleaks skip some paths
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: sixth spec attacker of the CI core
+- Detail: svg, pdf, bin, node_modules and foreign lock files: a key there gives `no leaks found`.

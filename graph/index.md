@@ -17,6 +17,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
 | R-attacker-002 | spec, interface, guess, tester and builder | Walk through the sheet as two strangers | graph/agents/attacker.md § R-attacker-002 |
 | R-attacker-003 | guard, bypass, what starts it | Ask what starts the check | graph/agents/attacker.md § R-attacker-003 |
+| R-attacker-004 | foreign code, order, build script, trust | Ask at which step foreign code runs first | graph/agents/attacker.md § R-attacker-004 |
 | R-backend-engineer-001 | untested rule, report | Name what no test covers | graph/agents/backend-engineer.md § R-backend-engineer-001 |
 
 ## Skills
@@ -31,6 +32,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 |---|---|---|---|
 | K-example-001 | example, template, format | EXAMPLE: a fact with its source and date | graph/knowledge/example-fact.md § K-example-001 |
 | K-brief-1 | barpraza, blueprint, port, rust, mysql, monolith | The blueprint is the research brief of its 341 tasks | graph/knowledge/briefs.md § K-brief-1 |
+| K-brief-2 | CI, github, rust, workflow, gitleaks, coverage | CI core of a Rust workspace on GitHub | graph/knowledge/briefs.md § K-brief-2 |
 | K-tool-001 | merge, pull request, email, noreply | GitHub's own merge writes the account's email into the commit | graph/knowledge/tool.md § K-tool-001 |
 | K-tool-002 | coverage, docker, rustup, UnknownIssuer, proxy | The coverage image needs the proxy's CA | graph/knowledge/tool.md § K-tool-002 |
 | K-barpraza-001 | barpraza, every task, standing rule, Cargo.toml, mod line, threads, Debug, secret, E0432, E0433 | Standing rules for every task | graph/knowledge/barpraza.md § K-barpraza-001 |
@@ -63,6 +65,10 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-023 | make, GNUmakefile, makefile, bypass, replaced check | GNUmakefile and makefile win over Makefile | graph/knowledge/ci.md § K-ci-023 |
 | K-ci-024 | planted key, gitleaks, history, test | A planted key written whole in a test turns the leak scan red for good | graph/knowledge/ci.md § K-ci-024 |
 | K-ci-025 | git ls-files, quotes, non-ASCII, -z | git puts names with other letters in quotes | graph/knowledge/ci.md § K-ci-025 |
+| K-ci-026 | make, phony, FORCE, up to date, bypass | A make target that is not phony is switched off by a file of its name | graph/knowledge/ci.md § K-ci-026 |
+| K-ci-027 | build.rs, foreign code, order of steps, bypass | build.rs runs from clippy on, without a line in Cargo.toml | graph/knowledge/ci.md § K-ci-027 |
+| K-ci-028 | python, unittest.py, -P, shadow, bypass | python3 -m prefers a module in the current folder | graph/knowledge/ci.md § K-ci-028 |
+| K-ci-029 | gitleaks, default allowlist, svg, pdf | The default rules of gitleaks skip some paths | graph/knowledge/ci.md § K-ci-029 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
