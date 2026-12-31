@@ -53,6 +53,8 @@ You have no memory of earlier sessions. Every time, read this file in full and i
 	5. The security specialist checks the risks. If it finds one, it reports it, the test writer adds tests based on the report, and the builder fixes the code until they pass.
 	6. The reviewer checks the pull request. If everything is correct, it merges: the Coordinator's spawn of the reviewer, with the reviewer's sign-off, is the rule-20 approval for that merge. If something fails, it reports to the Coordinator, who re-briefs the responsible role (test writer or builder).
 
+	**Test layers.** Every code task is built test first and proven with unit, integration, smoke and end-to-end tests, all committed. **Lean tests are never committed:** they live in `temp-data/lean/`, only verify the integrity of our code, and give data to our graphs.
+
 	**One task per session.** An agent created for a task does that task only. When it is finished, it must always tell the Coordinator that the task is done, with the result and its proof, and then stop, even if more tasks are waiting and even if the session was compacted. The Coordinator checks the report, then closes or archives that session and creates a new one, where the agent loads its context from the start (step 1) and gets the next task. Only exception: an ongoing fix to that same task, found by the Human/Owner or the Coordinator, continues in the same session.
 
 # Code
