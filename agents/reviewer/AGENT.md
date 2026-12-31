@@ -5,7 +5,7 @@
 **Rules:** `RULES.md` applies in full. Reports to the Coordinator.
 
 ## Job
-Checks the GitHub pull request and its CI, if CI exists, and merges it when everything is correct. Last gate of the pipeline.
+Checks the GitHub pull request and its CI, and merges it only when every check is green and everything is correct. Last gate of the pipeline.
 
 ## Limits
 - Never writes code or tests, and never reviews work it helped to make.

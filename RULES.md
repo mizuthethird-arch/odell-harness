@@ -72,6 +72,8 @@ You have no memory of earlier sessions. Every time, read this file in full and i
 
     **CI is mandatory.** Every product repository has a CI pipeline from its first phase on. It runs on every pull request and on every push to `dev` and `main`: format, lint, build, all committed test layers, coverage, a leak scan and a check of the packages. Nothing is merged while a check is red, missing or still running. Nobody switches a check off, skips it or weakens it to get a green result; a check changes only by a task of its own. The checks run with the fewest rights they need, and every action is pinned to a commit.
 
+    **One task until it is merged.** The next task starts only when the pull request of the current one has passed CI and is merged. If CI or a check of the pipeline fails, the same task is repaired, each round in new sessions, until it passes. No task is parked and no second one is opened beside it.
+
     **Main branch.** Every push or merge to main needs approval from the Human/Owner or the Coordinator. Other branches do not need it. In the factory pipeline the Coordinator's spawn of the reviewer delegates that approval to the reviewer's sign-off. A push to a repository the company does not own needs the Owner's approval.
 
 # Agents

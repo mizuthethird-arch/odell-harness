@@ -146,7 +146,7 @@
       "id": "review-merge",
       "agents": 1,
       "actor": "reviewer",
-      "gate": "PR checked, CI green (if exists), no-attribution rule, repo integrity; merged; the reviewer's sign-off is the rule-20 merge approval",
+      "gate": "PR checked, CI green (mandatory), no-attribution rule, repo integrity; merged; the reviewer's sign-off is the rule-20 merge approval",
       "check": {
         "type": "flag",
         "flag": "merged"

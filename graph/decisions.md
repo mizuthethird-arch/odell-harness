@@ -37,3 +37,9 @@ Format:
 - Why: the integrity of the repository must not depend on what an agent reports.
 - Applies to: barpraza-server at once. The core of T037 (format, lint, build, tests, coverage, leak scan, package check) is built before any other merge; the rest of T037 and T038 follow in their planned order.
 - Supersedes: -
+
+## D-006 — One task until it is merged
+- Date: 2026-12-31 · By: Owner
+- Why: the pull request of a task passes CI and is merged before the next task starts. A failing task is repaired until it passes.
+- Transition: tasks that were already begun wait untouched and are finished one by one: first the core of T037, because CI does not exist yet, then T003, T029, T006, T012. New tasks start after them.
+- Supersedes: -
