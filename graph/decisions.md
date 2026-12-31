@@ -31,3 +31,9 @@ Format:
 - Why: a new order starts with a clean context. This ends the old exception for a fix to the same task.
 - Applies to: every order and every round (RULES.md rule 14).
 - Supersedes: -
+
+## D-005 — Every product repository has CI, and nothing is merged past a red check
+- Date: 2026-12-31 · By: Owner
+- Why: the integrity of the repository must not depend on what an agent reports.
+- Applies to: barpraza-server at once. The core of T037 (format, lint, build, tests, coverage, leak scan, package check) is built before any other merge; the rest of T037 and T038 follow in their planned order.
+- Supersedes: -

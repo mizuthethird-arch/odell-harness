@@ -43,7 +43,7 @@ You have no memory of earlier sessions. Every time, read this file in full and i
 	- **Test writer (sub-agent, `agents/test-writer`):** writes the tests first (TDD).
 	- **Auditor (sub-agent, `agents/auditor`):** attacks the implementation to prove it is strong, functional and working as intended.
 	- **Security specialist (sub-agent, `agents/security-specialist`):** looks only at risk: login, money, personal data, secrets, workflows, hooks, gate files, packages, starting programs, network, deleting and loading from outside.
-	- **Reviewer (sub-agent, `agents/reviewer`):** checks the GitHub pull request and its CI, if CI exists, and merges it.
+	- **Reviewer (sub-agent, `agents/reviewer`):** checks the GitHub pull request and its CI, and merges it only when every check is green.
 
 	**Flow**
 	1. Load the agent context.
@@ -69,6 +69,8 @@ You have no memory of earlier sessions. Every time, read this file in full and i
 18. **Undecided.** Use the industry standard or a mock, and label it.
 19. **Apps.** Build one front end and one back end, always separate. Each is a modular monolith: one folder per module, and modules talk through ports, so a module can be taken out later. Never tangle them. Games follow their own project standards.
 20. **Branches.** One branch per task, `feature/<task>`, made from `dev`. It goes by pull request into `dev` after tests, audit, security check and review. `dev` goes by pull request into `main` only when a phase is finished and its gate is green. After a merge the feature branch is deleted at once, when all its commits are in `dev`. Never push work straight to `dev` or `main`. This holds for every product repository of the company.
+
+    **CI is mandatory.** Every product repository has a CI pipeline from its first phase on. It runs on every pull request and on every push to `dev` and `main`: format, lint, build, all committed test layers, coverage, a leak scan and a check of the packages. Nothing is merged while a check is red, missing or still running. Nobody switches a check off, skips it or weakens it to get a green result; a check changes only by a task of its own. The checks run with the fewest rights they need, and every action is pinned to a commit.
 
     **Main branch.** Every push or merge to main needs approval from the Human/Owner or the Coordinator. Other branches do not need it. In the factory pipeline the Coordinator's spawn of the reviewer delegates that approval to the reviewer's sign-off. A push to a repository the company does not own needs the Owner's approval.
 

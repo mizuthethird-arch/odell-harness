@@ -30,3 +30,4 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | D-002 | barpraza, pipeline, attackers, auditors | Full pipeline for every barpraza task | graph/decisions.md § D-002 |
 | D-003 | barpraza, research, brief, confirm attack | The blueprint is the research; 2 confirm attackers per task | graph/decisions.md § D-003 |
 | D-004 | session, reuse, archive, new round | Every order gets a new session; a finished one is closed at once | graph/decisions.md § D-004 |
+| D-005 | CI, checks, workflow, merge, pull request | CI is mandatory; no merge past a red or missing check | graph/decisions.md § D-005 |

@@ -27,7 +27,7 @@ Every artifact lives in `temp-data/runs/<task-id>/` (ephemeral, gitignored). A p
 | 5 | build | ≤5 builders (Coordinator decides) | flag `tests_green`; suite green; **tests unmodified** (diff check) |
 | 6 | audit | 2 auditors | `audit.md` clean; loop: findings → test-writer → build until clean, **max 3 rounds**, then escalate to the Coordinator |
 | 6b | security | 1 security specialist | `security.md`: risk surface checked (secrets, network, deletion from outside, packages, hooks); findings loop like audit |
-| 7 | review-merge | 1 reviewer | flag `merged`; PR + CI (if any) + no-attribution + repo integrity; the reviewer's sign-off is the rule-20 merge approval and names the commit it approves |
+| 7 | review-merge | 1 reviewer | flag `merged`; PR + CI green (RULES.md rule 20) + no-attribution + repo integrity; the reviewer's sign-off is the rule-20 merge approval and names the commit it approves |
 | 8 | distill-prune | Coordinator | graph entries written with proof; `graph.py lint` OK; run dir deleted; one line in `DONE.md` naming the distilled entry ids, or "no durable value" |
 
 **Audit honesty rule:** a test passing for the wrong reason — skip, avoidance, hidden trick, weakened assertion, mocked-away behavior — is a **rejected test, even if green**. Auditors never fix; they report. Test writers add tests; builders fix; the loop repeats until both auditors pass clean.
