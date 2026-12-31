@@ -27,6 +27,6 @@ Schema per entry:
 - Verified: 2026-12-31
 - Task: t-037 of barpraza-server
 - Approach: one workflow with one job; each step is a word of `make -f Makefile`; checks without foreign code first
-- Evidence: six attackers in five rounds; the last round still had findings, all repaired; the first green run is the proof to come
+- Evidence: six attackers in five rounds; the last round still had findings, all repaired; green on GitHub on the first day, 3 min 56 s (pull request 348)
 - Rejected: several jobs with a guard job (can be skipped), a cache (can be filled by a pull request), a read-only mount (more machinery than use)
 - Edge cases: K-ci-001 to K-ci-029

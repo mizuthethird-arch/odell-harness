@@ -204,3 +204,18 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: tester 4 of t-037
 - Detail: version 0.23.0. A check of its output has to read both streams.
+
+## K-ci-042 — A .package-cache of root makes cargo audit skip the index with exit 0
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: builder of t-037
+- Detail: `couldn't update crates.io index` is only a warning; packages that were taken back are then not checked. Remove the lock files after `cargo install` in the image, and be red on that line.
+
+## K-ci-043 — clippy -D warnings does not cover the manifest warnings of cargo
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: builder of t-037
+- Detail: 22 crates have `unused dependency` and the exit code stays 0.
+
+## K-ci-044 — Containers reach a proxy on localhost through a relay on 172.17.0.1
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: builder of t-037
+- Detail: a small relay on the bridge address and `proxies` in DOCKER_CONFIG; the image build also needs the CA (K-tool-002).

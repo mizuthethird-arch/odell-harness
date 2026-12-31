@@ -85,6 +85,9 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-039 | GITHUB_ENV, GITHUB_PATH, later steps, bypass | A step can change all later ones through GITHUB_ENV | graph/knowledge/ci.md § K-ci-039 |
 | K-ci-040 | gitleaks, commit message, verbose, file name | gitleaks reads no commit messages, and --verbose prints names of files raw | graph/knowledge/ci.md § K-ci-040 |
 | K-ci-041 | cargo audit, stderr, output | cargo audit prints all its lines to stderr | graph/knowledge/ci.md § K-ci-041 |
+| K-ci-042 | cargo audit, .package-cache, index, exit 0 | A .package-cache of root makes cargo audit skip the index with exit 0 | graph/knowledge/ci.md § K-ci-042 |
+| K-ci-043 | clippy, manifest warning, unused dependency | clippy -D warnings does not cover the manifest warnings of cargo | graph/knowledge/ci.md § K-ci-043 |
+| K-ci-044 | proxy, docker, relay, 172.17.0.1 | Containers reach a proxy on localhost through a relay on 172.17.0.1 | graph/knowledge/ci.md § K-ci-044 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
