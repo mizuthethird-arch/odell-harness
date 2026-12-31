@@ -34,3 +34,13 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: test attacker 1 of t-037
 - Detail: the options before the command were cut away and never checked. Compare the whole call, or name what was cut.
+
+## K-test-008 — A stand-in that fails every call of a word hides the unguarded one
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: test attacker 2 of t-037
+- Detail: write down all calls of a good run, then let each single call fail by its number. "Was not called, so it passes" proves nothing.
+
+## K-test-009 — A search in the source text of a script is satisfied by a comment
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: test attacker 2 of t-037
+- Detail: check what the script hands to the tool, not what stands in its text.

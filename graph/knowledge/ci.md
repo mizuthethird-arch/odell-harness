@@ -93,7 +93,7 @@
 ## K-ci-019 — Running tests/<file> is relative to the crate
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: fourth spec attacker of the CI core
-- Detail: count equal names: two crates with tests/smoke.rs need two lines.
+- Detail: count equal names: two crates with tests/smoke.rs need two lines. Compare paths, not totals: a `[[test]]` with another path keeps the name and runs another file (proven by test attacker 2).
 
 ## K-ci-020 — cargo llvm-cov ends with 1 on a crate without code
 - Status: PROVEN

@@ -19,6 +19,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-attacker-002 | spec, interface, guess, tester and builder | Walk through the sheet as two strangers | graph/agents/attacker.md § R-attacker-002 |
 | R-attacker-003 | guard, bypass, what starts it | Ask what starts the check | graph/agents/attacker.md § R-attacker-003 |
 | R-attacker-004 | foreign code, order, build script, trust | Ask at which step foreign code runs first | graph/agents/attacker.md § R-attacker-004 |
+| R-attacker-005 | comment, promise, assertion | Hold each comment of a test against its assertions | graph/agents/attacker.md § R-attacker-005 |
 | R-backend-engineer-001 | untested rule, report | Name what no test covers | graph/agents/backend-engineer.md § R-backend-engineer-001 |
 
 ## Skills
@@ -87,6 +88,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-005 | fixture, trace id, constant, mutant | One fixed value proves little | graph/knowledge/testing.md § K-test-005 |
 | K-test-006 | copied target, CARGO_MANIFEST_DIR, mutant, baseline | A copied target/ tests the old folder | graph/knowledge/testing.md § K-test-006 |
 | K-test-007 | recorded call, stand-in, cut off, options | A test that shortens a call before it compares hides what it cut off | graph/knowledge/testing.md § K-test-007 |
+| K-test-008 | stand-in, failing call, not called, git | A stand-in that fails every call of a word hides the unguarded one | graph/knowledge/testing.md § K-test-008 |
+| K-test-009 | source text, comment, contains, script | A search in the source text of a script is satisfied by a comment | graph/knowledge/testing.md § K-test-009 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |

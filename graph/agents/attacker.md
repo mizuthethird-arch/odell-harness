@@ -19,3 +19,8 @@
 - Hit: 2026-12-31 · By: pipeline of barpraza-server
 - Situation: a build script of a pull request could rewrite the checks that came after it.
 - Lesson: trust nothing after the first foreign code; the checks that need no foreign code go before it.
+
+## R-attacker-005 — Hold each comment of a test against its assertions
+- Hit: 2026-12-31 · By: pipeline of barpraza-server
+- Situation: t-037, two comments promised checks that no assertion made; mutants stayed green.
+- Lesson: read what a test's name and comment promise, then look for the line that checks it.
