@@ -29,3 +29,38 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: measured by the first spec attacker of the CI core
 - Detail: count `ignored` in the output; use `cargo audit --deny warnings`.
+
+## K-ci-007 — A leak scan can be switched off inside the same pull request
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: second spec attacker of the CI core
+- Detail: `gitleaks:allow` in the line, `.gitattributes` with `-diff`, an own allowlist, or a fingerprint without a commit. Use `--ignore-gitleaks-allow`, `--text` and `-m` in `--log-opts`, a fixed config and ignore lines that start with 40 digits. `-v` prints the key: add `--redact`.
+
+## K-ci-008 — Settings files can switch cargo tools off
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: second spec attacker of the CI core
+- Detail: an alias in `.cargo/config.toml` for fmt, clippy, llvm-cov or audit ends with 0; so does `disable_all_formatting`. A test holds that such files do not exist.
+
+## K-ci-009 — A tag with the short hash as its name wins over the commit
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: second spec attacker of the CI core
+- Detail: the range had 0 commits instead of 2. Write all 40 digits and be red at 0.
+
+## K-ci-010 — cargo llvm-cov does not count some files
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: second spec attacker of the CI core
+- Detail: undeclared files, code behind a feature, `src/tests/` and `*_tests.rs` give 0 countable lines. Take "no code yet" only when no file in `src/` contains `fn `.
+
+## K-ci-011 — .mailmap hides the real address with %aE
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: second spec attacker of the CI core
+- Detail: use `%ae` and `%ce` for a check of addresses.
+
+## K-ci-012 — One job is simpler and safer than several with a guard job
+- Status: DERIVED
+- Verified: 2026-12-31 · Source: second spec attacker of the CI core
+- Detail: with one required job nothing can be skipped beside it, and the image is built once: about 5 to 10 minutes by the measured times.
+
+## K-ci-013 — A pull request can rewrite its own guards
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: second spec attacker of the CI core
+- Detail: workflow, scripts, limits and their test can change together and stay green. Only the reviewer stops that; the run lists the changed guard files.

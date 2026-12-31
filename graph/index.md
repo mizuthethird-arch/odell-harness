@@ -41,6 +41,13 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-004 | uid, 1001, Permission denied, docker, volume | The number of the user decides about target/ and the registry | graph/knowledge/ci.md § K-ci-004 |
 | K-ci-005 | concurrency, group, cancelled | cancel-in-progress false still cancels a waiting run | graph/knowledge/ci.md § K-ci-005 |
 | K-ci-006 | ignored, cargo audit, deny warnings, exit 0 | cargo test ends with 0 when a test is ignored, cargo audit when a warning is found | graph/knowledge/ci.md § K-ci-006 |
+| K-ci-007 | gitleaks, allow, gitattributes, redact, bypass | A leak scan can be switched off inside the same pull request | graph/knowledge/ci.md § K-ci-007 |
+| K-ci-008 | cargo alias, rustfmt.toml, clippy.toml, bypass | Settings files can switch cargo tools off | graph/knowledge/ci.md § K-ci-008 |
+| K-ci-009 | short hash, tag, range, 0 commits | A tag with the short hash as its name wins over the commit | graph/knowledge/ci.md § K-ci-009 |
+| K-ci-010 | coverage, llvm-cov, not counted, no code yet | cargo llvm-cov does not count some files | graph/knowledge/ci.md § K-ci-010 |
+| K-ci-011 | mailmap, author, email, commit check | .mailmap hides the real address with %aE | graph/knowledge/ci.md § K-ci-011 |
+| K-ci-012 | one job, needs, required check, simple | One job is simpler and safer than several with a guard job | graph/knowledge/ci.md § K-ci-012 |
+| K-ci-013 | guard files, reviewer, workflow changed, bypass | A pull request can rewrite its own guards | graph/knowledge/ci.md § K-ci-013 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
