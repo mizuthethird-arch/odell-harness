@@ -10,6 +10,15 @@ The harness is built on one idea: **agents have no memory.** Each agent starts w
 
 ## 1. Quick start
 
+**Install into a project by prompt.** Open the project in an agent and paste the prompt in `agents/install/PROMPT.md`. The agent clones this harness, installs it into the project (new or existing), enforces it with checks and a pre-commit hook, and gives you the short steps in `HOW-TO-USE.md`. You do not set up anything else. The installer never commits; you review and commit.
+
+Install by hand, from a clone of this repository:
+
+```bash
+python3 agents/tools/install.py install <project-folder> --mode new --name "<project>"
+python3 harness/agents/tools/install.py verify <project-folder>
+```
+
 **Start a session.** Open the repo in your agent tool and send the first message:
 
 > load rules, coordinator, enforce rules
@@ -135,7 +144,7 @@ Four folders at the root, plus this file and `RULES.md`:
 ```
 graph/       memory: index, skills, knowledge, decisions, role memory, misses log
 temp-data/   research staging before use: runs/, reports/, archive/, lean/
-agents/      roles (AGENT.md), protocol, factory, tools, tests, blueprint (atomic planning)
+agents/      roles (AGENT.md), protocol, factory, tools, tests, blueprint (atomic planning), install (install prompt)
 projects/    one card per project (tracked), each project in its own repo (not tracked here)
 ```
 
@@ -154,6 +163,7 @@ All tools are Python 3 standard library only (RULES rule 5), except the Lean che
 | `agents/tools/graph.py bundle <terms> [--budget N]` | routing-only context bundle for a brief |
 | `agents/tools/graph.py miss <term> <id\|gap> <note>` | log a re-derivation to `graph/misses.log` |
 | `agents/tools/graph.py lint` | check routing lines resolve, ids are indexed, caps hold |
+| `agents/tools/install.py install / verify` | install the harness into a project, or check that an installed harness is intact |
 | `agents/tools/blueprint.py check / prompt / next / gate / status` | check an atomic plan, print the next atom's prompt, gate each atom |
 | `agents/tools/factory.py new / next / status / gate / flag / prune / report` | task queue, gates and run state |
 | `agents/tools/lean_check.py` | compile `temp-data/lean/*.lean`, reject `sorry`, check labels |
