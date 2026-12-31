@@ -110,3 +110,4 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | D-010 | Prettier, format, harness CI, workflow | CI also for the harness, and Prettier for everything that is not Rust | graph/decisions.md § D-010 |
 | D-011 | unit, integration, smoke, e2e, steps, CI | CI shows the four kinds of tests as steps of their own | graph/decisions.md § D-011 |
 | D-012 | rounds, attackers, limit, two | Two attackers, two rounds, no more | graph/decisions.md § D-012 |
+| D-013 | coverage, minimum, 75, 80, 95, limit | Coverage: 75 % is the floor, 80 % the aim | graph/decisions.md § D-013 |

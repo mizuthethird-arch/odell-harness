@@ -81,3 +81,10 @@ Format:
 - Changes: the numbers of D-002 (10 attackers, 5 rounds) and the "until clean" of D-007. Two test writers and two auditors stay.
 - For t-037: its first round had three attackers when the rule came; the findings are repaired, then one round with two attackers, then the build.
 - Supersedes: -
+
+## D-013 — Coverage: 75 % is the floor, 80 % the aim
+- Date: 2026-12-31 · By: Owner
+- Why: a hard floor that every crate can hold, with the wish for more.
+- How: RULES.md rule 14 (test layers), t-037. 95 % stays for identity, gateway, payments and fiscal (Coordinator's default).
+- Changes: the 80 % limit of the plan and of the Makefile.
+- Supersedes: -
