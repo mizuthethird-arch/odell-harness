@@ -164,3 +164,8 @@
 - Status: ASSUMED
 - Verified: 2026-12-31 · Source: tester 2 of t-037, from the manual of make, not run
 - Detail: a test refuses MAKEFLAGS, COMPOSE_FILE and PATH in the env of the workflow.
+
+## K-ci-034 — Options of docker compose run can make every check in a container green
+- Status: ASSUMED for docker's exit code (from its help text), PROVEN that the tests did not see it
+- Verified: 2026-12-31 · Source: test attacker 1 of t-037
+- Detail: `--detach`, `--entrypoint true`, or `entrypoint` and `command` in compose.yaml. Allow only `--rm`, `--user`, `--env`, `--volume`.

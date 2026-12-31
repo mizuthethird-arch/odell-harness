@@ -74,6 +74,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-031 | Doc-tests, test result, Running, not run | Doc-tests print a result line without a Running line | graph/knowledge/ci.md § K-ci-031 |
 | K-ci-032 | GITHUB_STEP_SUMMARY, docker compose run, env, volume | A script in a container cannot write the summary of GitHub by itself | graph/knowledge/ci.md § K-ci-032 |
 | K-ci-033 | MAKEFLAGS, -n, workflow env, bypass | MAKEFLAGS=-n in a workflow makes every make word green and runs nothing | graph/knowledge/ci.md § K-ci-033 |
+| K-ci-034 | docker compose run, detach, entrypoint, bypass | Options of docker compose run can make every check in a container green | graph/knowledge/ci.md § K-ci-034 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
@@ -85,6 +86,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-004 | time, flaky, performance test, growth | A test of time needs two lengths, not a clock | graph/knowledge/testing.md § K-test-004 |
 | K-test-005 | fixture, trace id, constant, mutant | One fixed value proves little | graph/knowledge/testing.md § K-test-005 |
 | K-test-006 | copied target, CARGO_MANIFEST_DIR, mutant, baseline | A copied target/ tests the old folder | graph/knowledge/testing.md § K-test-006 |
+| K-test-007 | recorded call, stand-in, cut off, options | A test that shortens a call before it compares hides what it cut off | graph/knowledge/testing.md § K-test-007 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |

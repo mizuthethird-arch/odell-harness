@@ -29,3 +29,8 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: tester 1 of t-037
 - Detail: `env!("CARGO_MANIFEST_DIR")` is built into the test program. Copies with `target/` all tested one folder, and every break looked red.
+
+## K-test-007 — A test that shortens a call before it compares hides what it cut off
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: test attacker 1 of t-037
+- Detail: the options before the command were cut away and never checked. Compare the whole call, or name what was cut.
