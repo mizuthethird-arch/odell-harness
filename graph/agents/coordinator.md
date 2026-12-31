@@ -20,3 +20,8 @@ The Coordinator's lived experience. Lessons stay when a holder is replaced. Cap:
 - Hit: 2026-12-31 · By: Coordinator
 - Situation: "skip a line end between name and value" made a scrubber take the next line's name for an empty value, and that line's secret came out.
 - Lesson: have every new rule attacked before it is built, also the Coordinator's own.
+
+## R-coordinator-005 — A task sheet needs names, places and exit codes
+- Hit: 2026-12-31 · By: Coordinator
+- Situation: the sheet of t-037 said what to check, but not the words, the folder, the output and the exit codes; two rounds of attack found fourteen guesses.
+- Lesson: write the interface into the first version: names, where it runs, input, output, exit code, what is printed.

@@ -10,6 +10,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-coordinator-002 | interrupt, stop, session, relayed yes | Never interrupt a worker; an answer must be typed in the blocked session | graph/agents/coordinator.md § R-coordinator-002 |
 | R-coordinator-003 | pipeline, attackers, auditor, skipped step | Compare the flow with PIPELINE.md before the first task; only agents run tests | graph/agents/coordinator.md § R-coordinator-003 |
 | R-coordinator-004 | brief, rule, regression, scrubber | A rule in a brief can cause the fault; have it attacked first | graph/agents/coordinator.md § R-coordinator-004 |
+| R-coordinator-005 | spec, task sheet, interface, exit code | A task sheet needs names, places and exit codes | graph/agents/coordinator.md § R-coordinator-005 |
 | R-test-writer-001 | second writer, blind spot, gap | A second writer finds what the first one cannot see | graph/agents/test-writer.md § R-test-writer-001 |
 | R-test-writer-002 | commit, push, lost work | Commit whole files early | graph/agents/test-writer.md § R-test-writer-002 |
 | R-auditor-001 | regression, second round, compare | Compare with the version before, not only with the original | graph/agents/auditor.md § R-auditor-001 |
@@ -53,6 +54,11 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-015 | llvm-cov, RUSTC_WRAPPER, out of memory, process | cargo llvm-cov started inside cargo llvm-cov multiplies without end | graph/knowledge/ci.md § K-ci-015 |
 | K-ci-016 | test = false, runner, not run, exit 0, bypass | test = false or a cargo runner switches tests off with exit 0 | graph/knowledge/ci.md § K-ci-016 |
 | K-ci-017 | rust-toolchain, rustfmt.toml, any folder, bypass | rust-toolchain wins over rust-toolchain.toml, rustfmt.toml works in any folder | graph/knowledge/ci.md § K-ci-017 |
+| K-ci-018 | docker compose run, build, pull never | docker compose run builds a missing image | graph/knowledge/ci.md § K-ci-018 |
+| K-ci-019 | Running tests, smoke.rs, not run, count | Running tests/<file> is relative to the crate | graph/knowledge/ci.md § K-ci-019 |
+| K-ci-020 | no coverage data found, llvm-cov, empty crate | cargo llvm-cov ends with 1 on a crate without code | graph/knowledge/ci.md § K-ci-020 |
+| K-ci-021 | .env, COMPOSE_FILE, symlink, .cargo, bypass | A committed .env or a link named .cargo goes around a list of forbidden paths | graph/knowledge/ci.md § K-ci-021 |
+| K-ci-022 | gitleaks, git error, exit 0 | gitleaks ends with 0 after a git error | graph/knowledge/ci.md § K-ci-022 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |

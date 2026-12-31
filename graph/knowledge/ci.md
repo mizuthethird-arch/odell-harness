@@ -84,3 +84,28 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: third spec attacker of the CI core
 - Detail: forbid such files in every folder, not only at the root.
+
+## K-ci-018 — docker compose run builds a missing image
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: fourth spec attacker of the CI core
+- Detail: also with `--pull never` and `pull_policy: never`. Do not promise that a step never builds.
+
+## K-ci-019 — Running tests/<file> is relative to the crate
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: fourth spec attacker of the CI core
+- Detail: count equal names: two crates with tests/smoke.rs need two lines.
+
+## K-ci-020 — cargo llvm-cov ends with 1 on a crate without code
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: fourth spec attacker of the CI core
+- Detail: the message is `no coverage data found`. Do not call it for a crate without `fn `.
+
+## K-ci-021 — A committed .env or a link named .cargo goes around a list of forbidden paths
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: fourth spec attacker of the CI core
+- Detail: `COMPOSE_FILE` in `.env` takes another Dockerfile; a link gives cargo a config that git lists under another name. Forbid the name itself, whatever it is.
+
+## K-ci-022 — gitleaks ends with 0 after a git error
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: fourth spec attacker of the CI core
+- Detail: the output shows an error and 0 commits. Check both, not only the exit code.
