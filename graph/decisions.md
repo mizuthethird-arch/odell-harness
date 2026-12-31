@@ -43,3 +43,9 @@ Format:
 - Why: the pull request of a task passes CI and is merged before the next task starts. A failing task is repaired until it passes.
 - Transition: tasks that were already begun wait untouched and are finished one by one: first the core of T037, because CI does not exist yet, then T003, T029, T006, T012. New tasks start after them.
 - Supersedes: -
+
+## D-007 — A faulty task sheet is corrected and attacked again until clean
+- Date: 2026-12-31 · By: Coordinator, with the Owner's yes to decide such things alone
+- Why: the confirm attackers bring measured facts; ten more agents of research would repeat them. Full research stays for a task whose approach itself falls.
+- Changes: the last sentence of the "Why" of D-003.
+- Supersedes: -

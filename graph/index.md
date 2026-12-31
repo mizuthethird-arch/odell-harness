@@ -32,3 +32,4 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | D-004 | session, reuse, archive, new round | Every order gets a new session; a finished one is closed at once | graph/decisions.md § D-004 |
 | D-005 | CI, checks, workflow, merge, pull request | CI is mandatory; no merge past a red or missing check | graph/decisions.md § D-005 |
 | D-006 | next task, order, merge, parked, repair | The next task starts only after the current one passed CI and is merged | graph/decisions.md § D-006 |
+| D-007 | spec, task sheet, confirm attack, research | Correct a faulty sheet and attack again until clean | graph/decisions.md § D-007 |
