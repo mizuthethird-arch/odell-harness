@@ -58,11 +58,10 @@ agents/factory/
 agents/tools/
   factory.py          queue, gates, run state, distill/prune checks, report
   graph.py            memoryless retrieval (graph/README.md)
-projects/
-  <name>/             each project is its own git repo (code lives and merges there)
-  <name>.md           the card this repo tracks: repo address, status, key information.
-                      Cards are siblings, not files inside the folders: a project's own
-                      .git is a boundary the outer repo will not cross.
+<project folders>/  anywhere the user chooses; each is its own git repo (code lives and merges there)
+projects/<name>.md  optional card in the workspace: repo address, path, status, key information.
+                    Cards are siblings, not files inside the project folders: a project's own
+                    .git is a boundary the outer repo will not cross.
 ```
 
 Built code lands in the task's project repo (the spec's `project:` field), or in `agents/tools/`

@@ -32,7 +32,7 @@ graph/
 ```
 
 **Run artifacts are not graph entries.** `temp-data/runs/<task-id>/` is ephemeral scratch (gitignored): distilled into graph entries at the run's end, then pruned (PIPELINE.md Step 8). The graph holds only what survived distillation — that is the zero-waste contract.
-Per-project (PROTOCOL.md §1–2): `projects/<project>/research/ledgers/<role>.md` for project-task errors. The company graph is the only graph; project-local memory is the ledger and the project repo's own history.
+Per-project (PROTOCOL.md §1–2): `research/ledgers/<role>.md` inside the project's own folder, for project-task errors. The company graph is the only graph; project-local memory is the ledger and the project repo's own history.
 
 ## IDs and entry format
 - `S-001` skill · `K-<domain>-001` fact · `D-001` decision · `R-<role>-001` role lesson. Sequential, never reused; retired entries keep their id, marked `RETIRED`/`SUPERSEDED`.

@@ -9,8 +9,8 @@ Install the Odell harness into this project, enforce it, and tell me how to use 
 1. **Get the harness.** Clone it into a scratch folder outside this project:
    `git clone --depth 1 https://github.com/mizuthethird-arch/odell-harness.git <scratch>/odell-harness`
    If the clone is refused, stop and tell me the repository is not reachable. Do not continue from a copy you cannot verify.
-2. **Pick the mode.** Use `new` if this folder is empty or holds only a README. Use `existing` for any other project.
-3. **Install.** From the project root, run:
+2. **Pick the folder and the mode.** Install at the folder the user names: the project root for one existing project, or the workspace folder that holds several project folders. Use `new` only if that folder is empty or holds only a README. Use `existing` for any other folder. Never create a `projects/` folder for the user, and never move the user's project into the harness.
+3. **Install.** From the folder you chose in step 2, run:
    `python3 <scratch>/odell-harness/agents/tools/install.py install . --mode <new|existing> --name "<project name>"`
    If it reports local changes and refuses, stop and show me the list. Do not pass `--accept-local` without my yes.
 4. **Verify.** Run `python3 harness/agents/tools/install.py verify .` and fix every problem it reports. Never edit files under `harness/` by hand; the installer owns them.

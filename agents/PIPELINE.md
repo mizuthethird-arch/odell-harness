@@ -32,7 +32,7 @@ Every artifact lives in `temp-data/runs/<task-id>/` (ephemeral, gitignored). A p
 
 **Audit honesty rule:** a test passing for the wrong reason — skip, avoidance, hidden trick, weakened assertion, mocked-away behavior — is a **rejected test, even if green**. Auditors never fix; they report. Test writers add tests; builders fix; the loop repeats until both auditors pass clean.
 
-**Merge target:** every task names its `project:` in the spec. Built code lands in that project's own git repo (this repository tracks only the card `projects/<name>.md`). A task with no project ships to `agents/tools/` or the governance files in this repository.
+**Merge target:** every task names its `project:` in the spec. Built code lands in that project's own git repo, at the path its card names. The harness repository never receives project code. A task with no project ships to `agents/tools/` or the governance files in this repository.
 
 ## Zero-waste contract (Step 8, mandatory)
 1. **Distill:** extract what generalizes — verified facts, traps, error signatures, skills, decisions — into `graph/` entries with routing lines and proof. The Research Brief itself becomes `K-brief-<n>` (the fast-path cache).

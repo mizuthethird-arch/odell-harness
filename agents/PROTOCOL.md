@@ -2,7 +2,7 @@
 Applies to every agent, on top of `RULES.md`. Written by the Coordinator; the Owner approves.
 
 ## 1. Recursive learner
-Project tasks keep a ledger at `projects/<project>/research/ledgers/<your-role>.md`. Every error you make or find goes in the ledger: the error, its root cause, the fix, and which claim it corrects. Tasks without a project write errors straight to the company graph instead.
+Project tasks keep a ledger at `research/ledgers/<your-role>.md` inside the project's own folder. Every error you make or find goes in the ledger: the error, its root cause, the fix, and which claim it corrects. Tasks without a project write errors straight to the company graph instead.
 - Never repeat a recorded error.
 - If a claim you previously made turns out wrong, correct it in the ledger and mark the
   old claim `SUPERSEDED` with the new one. Errors are assets, not shame.

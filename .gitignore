@@ -17,7 +17,7 @@ temp-data/*
 temp-data/runs/*
 !temp-data/runs/.gitkeep
 
-# Project data. Each project is its own repository in projects/<name>/ (never tracked here).
+# Project data. Each project is its own repository at a path the user chooses (never tracked here).
 # Only the README and the example card are tracked; real project cards stay private.
 projects/*
 !projects/README.md

@@ -7,7 +7,7 @@ Template:
 - Goal: <one sentence, verifiable>
 - Pass check: <how the factory knows it is done and right>
 - Scope boundary: <what is explicitly NOT in this task>
-- Project: <projects/<name> | none — ships to agents/tools/ or governance files>
+- Project: <project name and its path, or none — ships to agents/tools/ or governance files>
 - Task type: <code | non-code>
 - Context bundle: python3 agents/tools/graph.py bundle <keywords space separated>   (paste routing lines only)
 - Fast path: <none (full research) | K-brief-<n>, verified <date>

@@ -75,6 +75,7 @@ Your agent follows the harness rules automatically. These steps are what you do.
    `python3 harness/agents/tools/install.py verify .`
 5. **Commit as usual.** The pre-commit hook runs the checks. If it stops the commit, read the message it prints and ask the agent to fix it.
 6. **Never edit `harness/` by hand.** To update the harness, the owner runs the installer again (see the install prompt).
+7. **Projects stay where they are.** The harness sits next to or above your project folders. Give the agent a project's path in the task spec.
 
 Research notes and run data stay in `harness/temp-data/runs/`, which git ignores.
 """

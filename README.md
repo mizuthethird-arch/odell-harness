@@ -10,15 +10,15 @@ The harness is built on one idea: **agents have no memory.** Each agent starts w
 
 ## 1. Quick start
 
-**Install into a project by prompt.** Open the project in an agent and paste this prompt. The agent clones this harness, installs it into the project (new or existing), enforces it with checks and a pre-commit hook, and gives you the short steps in `HOW-TO-USE.md`. You do not set up anything else. The installer never commits; you review and commit. The same prompt lives in `agents/install/PROMPT.md`.
+**Install into a project by prompt.** Open the project, or the folder that holds your projects, in an agent and paste this prompt. The harness sits next to or above your project folders; your project never has to move into it. The agent clones this harness, installs it into the project (new or existing), enforces it with checks and a pre-commit hook, and gives you the short steps in `HOW-TO-USE.md`. You do not set up anything else. The installer never commits; you review and commit. The same prompt lives in `agents/install/PROMPT.md`.
 
 > Install the Odell harness into this project, enforce it, and tell me how to use it. Work in this order, without asking me anything unless a step below says to stop.
 >
 > 1. **Get the harness.** Clone it into a scratch folder outside this project:
 >    `git clone --depth 1 https://github.com/mizuthethird-arch/odell-harness.git <scratch>/odell-harness`
 >    If the clone is refused, stop and tell me the repository is not reachable. Do not continue from a copy you cannot verify.
-> 2. **Pick the mode.** Use `new` if this folder is empty or holds only a README. Use `existing` for any other project.
-> 3. **Install.** From the project root, run:
+> 2. **Pick the folder and the mode.** Install at the folder the user names: the project root for one existing project, or the workspace folder that holds several project folders. Use `new` only if that folder is empty or holds only a README. Use `existing` for any other folder. Never create a `projects/` folder for the user, and never move the user's project into the harness.
+> 3. **Install.** From the folder you chose in step 2, run:
 >    `python3 <scratch>/odell-harness/agents/tools/install.py install . --mode <new|existing> --name "<project name>"`
 >    If it reports local changes and refuses, stop and show me the list. Do not pass `--accept-local` without my yes.
 > 4. **Verify.** Run `python3 harness/agents/tools/install.py verify .` and fix every problem it reports. Never edit files under `harness/` by hand; the installer owns them.
@@ -27,13 +27,6 @@ The harness is built on one idea: **agents have no memory.** Each agent starts w
 > 7. **Report in at most twelve lines:** the mode you used, the verify result, the files that changed, and the four steps from `HOW-TO-USE.md` that I must follow. Then stop.
 >
 > From now on, load the harness before any work here: `harness/RULES.md`, then `harness/agents/PROTOCOL.md`, then `harness/agents/LIFECYCLE.md`, then the role file you act as.
-
-Install by hand, from a clone of this repository:
-
-```bash
-python3 agents/tools/install.py install <project-folder> --mode new --name "<project>"
-python3 harness/agents/tools/install.py verify <project-folder>
-```
 
 **Start a session.** Open the repo in your agent tool and send the first message:
 
@@ -161,10 +154,9 @@ Four folders at the root, plus this file and `RULES.md`:
 graph/       memory: index, skills, knowledge, decisions, role memory, misses log
 temp-data/   research staging before use: runs/, reports/, archive/, lean/
 agents/      roles (AGENT.md), protocol, factory, tools, tests, blueprint (atomic planning), install (install prompt)
-projects/    one card per project (tracked), each project in its own repo (not tracked here)
 ```
 
-Project repos under `projects/` are separate git repositories. This repo tracks only their cards, `projects/<name>.md`. Project code never commits here.
+The harness has no `projects/` requirement. A project is a separate git repository at any path you choose, and the harness never contains project code. In a workspace that keeps project cards, the card `projects/<name>.md` records the project's path.
 
 ---
 
@@ -216,7 +208,7 @@ When one of these is fixed in code, remove it from this list in the same change.
 This repository is public. It shares the harness, not anyone's data. Never commit:
 
 - **Research staging:** everything in `temp-data/` except this README and `_templates/`. That covers findings, reports, evidence and run scratch.
-- **Project data:** project cards (`projects/<name>.md`, except `example-project.md`) and project repositories (`projects/<name>/`).
+- **Project data:** project cards (`projects/<name>.md`, except `example-project.md`) and project folders, wherever they live.
 - **Secrets:** `.env` files, keys and tokens (RULES rule 12).
 - **Personal and client data:** exports and databases such as `*.csv`, `*.xlsx`, `*.sqlite`, `*.db`, `*.bundle` and `*.zip`.
 - **Per-machine tool configuration:** `.pi/` and similar folders.
@@ -255,7 +247,7 @@ Every place that once held real data now holds a template. A template shows the 
 | `temp-data/_templates/findings-register.md` | the durable findings record across waves |
 | `temp-data/_templates/attack-synthesis.md` | what attackers agreed on and what is disputed |
 | `temp-data/_templates/evidence/t-001.md` | one piece of evidence and how to re-check it |
-| `projects/example-project.md` | a project card |
+| `projects/example-project.md` | a project card, for a workspace that keeps cards |
 | `graph/index.md` | the routing table |
 | `graph/decisions.md` | a decision with its reason |
 | `graph/knowledge/example-fact.md` | one fact with its source |

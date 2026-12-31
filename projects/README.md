@@ -1,5 +1,7 @@
 # projects
 
-Each project is its own git repository in `projects/<name>/`. This repository never tracks project code. For every project it keeps one card, `projects/<name>.md`, that says where the project lives and what state it is in.
+This folder is optional. It holds one card per project, `projects/<name>.md`, for a workspace that tracks several projects. Each card says where the project lives (its path or repo address) and what state it is in.
 
-Git ignores the project folders and all cards except this README and `example-project.md`. Keep real cards in your private copy.
+A project folder is a separate git repository at any path you choose. It does not have to be inside this folder, or inside the harness. The harness never contains project code.
+
+Git ignores the cards except this README and `example-project.md`. Keep real cards in your private copy.
