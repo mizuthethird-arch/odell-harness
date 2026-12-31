@@ -154,3 +154,13 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: tester 1 of t-037
 - Detail: a check that pairs `Running` with `test result:` must not count the result of the doc tests for a missing file.
+
+## K-ci-032 — A script in a container cannot write the summary of GitHub by itself
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: tester 2 of t-037
+- Detail: `docker compose run` knows neither `GITHUB_STEP_SUMMARY` nor its file. Hand over both with `--env` and `--volume`.
+
+## K-ci-033 — MAKEFLAGS=-n in a workflow makes every make word green and runs nothing
+- Status: ASSUMED
+- Verified: 2026-12-31 · Source: tester 2 of t-037, from the manual of make, not run
+- Detail: a test refuses MAKEFLAGS, COMPOSE_FILE and PATH in the env of the workflow.

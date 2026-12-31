@@ -9,3 +9,8 @@
 - Hit: 2026-12-31 · By: pipeline of barpraza-server
 - Situation: T012: finished tests lay unsaved in one container and nearly got lost.
 - Lesson: commit and push each finished test file at once.
+
+## R-test-writer-003 — Build a second correct solution in another style
+- Hit: 2026-12-31 · By: pipeline of barpraza-server
+- Situation: t-037, the first suite refused eight correct ways to build the same thing; only a second solution showed it.
+- Lesson: after the suite is green with one solution, write another one in a different style. A test that is red there asks for a style, not for the spec.

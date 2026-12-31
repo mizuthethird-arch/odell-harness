@@ -11,3 +11,4 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-903 | check a harness commit before the push: address, attribution, personal data, graph lint | medium | low | queued |
 | t-904 | CI of the harness itself: tests, graph lint, format with Prettier, commit check, leak scan | high | medium | queued |
 | t-905 | Prettier and a JavaScript lint for the web files, JSON, YAML and Markdown of barpraza-server, as steps of its job `ci` | medium | low | queued |
+| t-906 | a runner for broken rules: file, old text, new text, tests -> red or GREEN, in a clean copy without target/ | high | low | queued |

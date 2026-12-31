@@ -13,6 +13,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-coordinator-005 | spec, task sheet, interface, exit code | A task sheet needs names, places and exit codes | graph/agents/coordinator.md § R-coordinator-005 |
 | R-test-writer-001 | second writer, blind spot, gap | A second writer finds what the first one cannot see | graph/agents/test-writer.md § R-test-writer-001 |
 | R-test-writer-002 | commit, push, lost work | Commit whole files early | graph/agents/test-writer.md § R-test-writer-002 |
+| R-test-writer-003 | too strict, second solution, style | Build a second correct solution in another style | graph/agents/test-writer.md § R-test-writer-003 |
 | R-auditor-001 | regression, second round, compare | Compare with the version before, not only with the original | graph/agents/auditor.md § R-auditor-001 |
 | R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
 | R-attacker-002 | spec, interface, guess, tester and builder | Walk through the sheet as two strangers | graph/agents/attacker.md § R-attacker-002 |
@@ -71,6 +72,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-029 | gitleaks, default allowlist, svg, pdf | The default rules of gitleaks skip some paths | graph/knowledge/ci.md § K-ci-029 |
 | K-ci-030 | gitleaks, 0 commits scanned, 10 commits | `10 commits scanned` holds the text `0 commits scanned` | graph/knowledge/ci.md § K-ci-030 |
 | K-ci-031 | Doc-tests, test result, Running, not run | Doc-tests print a result line without a Running line | graph/knowledge/ci.md § K-ci-031 |
+| K-ci-032 | GITHUB_STEP_SUMMARY, docker compose run, env, volume | A script in a container cannot write the summary of GitHub by itself | graph/knowledge/ci.md § K-ci-032 |
+| K-ci-033 | MAKEFLAGS, -n, workflow env, bypass | MAKEFLAGS=-n in a workflow makes every make word green and runs nothing | graph/knowledge/ci.md § K-ci-033 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
