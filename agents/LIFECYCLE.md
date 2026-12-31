@@ -13,11 +13,11 @@ Applies to every role in `agents/`, on top of `RULES.md` and `agents/PROTOCOL.md
 2. Kai writes the interview: the 13 base checks (same for everyone) plus 3–5 role tasks, each with a pass check taken from the pass mark and a round limit (default 1, max 2). At least one role task must be hard enough that a weak agent fails it. Checks are written before they are run.
 3. The candidate runs in a **fresh session**, told only: "Read `RULES.md`, then `agents/PROTOCOL.md`, then `agents/LIFECYCLE.md`, then your `AGENT.md`, in full, and act as that agent." No shared context, no hints.
 4. Kai is a hard interviewer: no hints, no partial credit, no reading an answer in the candidate's favour.
-5. On hire: fill `record.md` (status `hired`, date, model, interview result), and the role joins the pipeline. One agent = one project thread.
+5. On hire: fill `record.md` (status `hired`, date, model, interview result), and the role joins the pipeline. The role stays hired; each order runs in a new session (RULES.md rule 14).
 6. Not hired: keep the record, note root cause and what the next attempt changes, bump the `AGENT.md` version if the spec was at fault. The next attempt starts in a new thread with the fault named in its start prompt.
 
 ## 2. Keep
-- A hired agent is reused for the next task of its role, with a small atomic brief (RULES.md rule 13).
+- A hired role is used again for the next task, always in a new session, with a small atomic brief (RULES.md rule 13).
 - After each task: log good work in `record.md`, and a dated entry in `memory.md` (what was decided, where it stopped). Generalizable lessons go to the Coordinator as proposed graph entries (PROTOCOL §1–2), not only to memory.
 - Knowledge compounds: skills, facts and decisions go into the agent's memory graph (`graph/agents/<role>.md`, PROTOCOL.md §2) and errors into its ledger (PROTOCOL.md §1). A role's graph is part of the pipeline: the next holder of the role reads it before the first task.
 
@@ -46,5 +46,5 @@ Applies to every role in `agents/`, on top of `RULES.md` and `agents/PROTOCOL.md
 5. Log the firing in one line where decisions are kept, and tell the Owner the result in two lines.
 
 ## 5. Growth
-- A good performer keeps its thread and its files. Periodically (or when reviews teach something), Kai copies its definition as the next `AGENT.md` version and adds what the work taught.
+- A good performer keeps its files, never its session. Periodically (or when reviews teach something), Kai copies its definition as the next `AGENT.md` version and adds what the work taught.
 - The persona, its memory graph and its record are the pipeline's asset: hiring a new holder of a role starts from the last version, never from scratch.

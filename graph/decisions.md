@@ -25,3 +25,9 @@ Format:
 - Why: the blueprint already holds the facts, the original cases and the sources of every task, and three attackers checked it. A new task therefore starts with 2 attackers in 1 round against its own part of the blueprint. Any new finding means full research for that task (agents/PIPELINE.md, fast path).
 - Limit: the brief is REPORTED-ONLY, because its last attack round was not free of findings. The confirm attack of each task carries the proof.
 - Supersedes: -
+
+## D-004 — Sessions are never reused
+- Date: 2026-12-31 · By: Owner
+- Why: a new order starts with a clean context. This ends the old exception for a fix to the same task.
+- Applies to: every order and every round (RULES.md rule 14).
+- Supersedes: -
