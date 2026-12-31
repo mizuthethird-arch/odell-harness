@@ -208,7 +208,7 @@
 ## K-ci-042 — A .package-cache of root makes cargo audit skip the index with exit 0
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: builder of t-037
-- Detail: `couldn't update crates.io index` is only a warning; packages that were taken back are then not checked. Remove the lock files after `cargo install` in the image, and be red on that line.
+- Detail: `couldn't update crates.io index` is only a warning; packages that were taken back are then not checked. Only a .package-cache that cannot be opened gives it; a registry folder without the right to write does not (0.23.0). Remove the lock files after `cargo install` in the image, and be red on that line.
 
 ## K-ci-043 — clippy -D warnings does not cover the manifest warnings of cargo
 - Status: PROVEN
