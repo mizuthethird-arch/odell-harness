@@ -14,6 +14,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-test-writer-002 | commit, push, lost work | Commit whole files early | graph/agents/test-writer.md § R-test-writer-002 |
 | R-auditor-001 | regression, second round, compare | Compare with the version before, not only with the original | graph/agents/auditor.md § R-auditor-001 |
 | R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
+| R-attacker-002 | spec, interface, guess, tester and builder | Walk through the sheet as two strangers | graph/agents/attacker.md § R-attacker-002 |
 | R-backend-engineer-001 | untested rule, report | Name what no test covers | graph/agents/backend-engineer.md § R-backend-engineer-001 |
 
 ## Skills
@@ -48,6 +49,10 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-011 | mailmap, author, email, commit check | .mailmap hides the real address with %aE | graph/knowledge/ci.md § K-ci-011 |
 | K-ci-012 | one job, needs, required check, simple | One job is simpler and safer than several with a guard job | graph/knowledge/ci.md § K-ci-012 |
 | K-ci-013 | guard files, reviewer, workflow changed, bypass | A pull request can rewrite its own guards | graph/knowledge/ci.md § K-ci-013 |
+| K-ci-014 | gitleaks, merge, false alarm, remerge-diff, ignore | -m repeats a false alarm of gitleaks under each merge id | graph/knowledge/ci.md § K-ci-014 |
+| K-ci-015 | llvm-cov, RUSTC_WRAPPER, out of memory, process | cargo llvm-cov started inside cargo llvm-cov multiplies without end | graph/knowledge/ci.md § K-ci-015 |
+| K-ci-016 | test = false, runner, not run, exit 0, bypass | test = false or a cargo runner switches tests off with exit 0 | graph/knowledge/ci.md § K-ci-016 |
+| K-ci-017 | rust-toolchain, rustfmt.toml, any folder, bypass | rust-toolchain wins over rust-toolchain.toml, rustfmt.toml works in any folder | graph/knowledge/ci.md § K-ci-017 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |

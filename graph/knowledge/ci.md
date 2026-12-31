@@ -8,7 +8,7 @@
 ## K-ci-002 — gitleaks can be green after scanning nothing
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: measured by the first spec attacker of the CI core
-- Detail: with a repository of another owner or a worktree mounted alone it ends with 0 and `0 commits scanned`. Red unless more than 0 commits were scanned. Merge commits need `-m` in `--log-opts`. It scans all fetched branches unless a range is given.
+- Detail: with a repository of another owner or a worktree mounted alone it ends with 0 and `0 commits scanned`. Red unless more than 0 commits were scanned. Merge commits need `--remerge-diff` in `--log-opts` (K-ci-014). It scans all fetched branches unless a range is given.
 
 ## K-ci-003 — A range before..after breaks after a force push
 - Status: PROVEN
@@ -33,7 +33,7 @@
 ## K-ci-007 — A leak scan can be switched off inside the same pull request
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: second spec attacker of the CI core
-- Detail: `gitleaks:allow` in the line, `.gitattributes` with `-diff`, an own allowlist, or a fingerprint without a commit. Use `--ignore-gitleaks-allow`, `--text` and `-m` in `--log-opts`, a fixed config and ignore lines that start with 40 digits. `-v` prints the key: add `--redact`.
+- Detail: `gitleaks:allow` in the line, `.gitattributes` with `-diff`, an own allowlist, or a fingerprint without a commit. Use `--ignore-gitleaks-allow`, `--remerge-diff --text` in `--log-opts`, a fixed config and ignore lines that start with 40 digits. `-v` prints the key: add `--redact`.
 
 ## K-ci-008 — Settings files can switch cargo tools off
 - Status: PROVEN
@@ -64,3 +64,23 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: second spec attacker of the CI core
 - Detail: workflow, scripts, limits and their test can change together and stay green. Only the reviewer stops that; the run lists the changed guard files.
+
+## K-ci-014 — -m repeats a false alarm of gitleaks under each merge id
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: third spec attacker of the CI core
+- Detail: an ignore line for the first commit does not cover it. Use `--remerge-diff --text`: only what the merge itself changed is shown, a key planted in a merge is still found.
+
+## K-ci-015 — cargo llvm-cov started inside cargo llvm-cov multiplies without end
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: third spec attacker of the CI core
+- Detail: the inherited RUSTC_WRAPPER calls itself: 3267 processes after 3.5 s. Tests use stand-ins for cargo and docker.
+
+## K-ci-016 — test = false or a cargo runner switches tests off with exit 0
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: third spec attacker of the CI core
+- Detail: demand for each test file a line `Running tests/...` and its own `test result:` line.
+
+## K-ci-017 — rust-toolchain wins over rust-toolchain.toml, rustfmt.toml works in any folder
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: third spec attacker of the CI core
+- Detail: forbid such files in every folder, not only at the root.
