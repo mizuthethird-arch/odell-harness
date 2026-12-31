@@ -91,3 +91,4 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | D-006 | next task, order, merge, parked, repair | The next task starts only after the current one passed CI and is merged | graph/decisions.md § D-006 |
 | D-007 | spec, task sheet, confirm attack, research | Correct a faulty sheet and attack again until clean | graph/decisions.md § D-007 |
 | D-008 | gate, graph, enforce, pipeline, Graph line | Gates and graph entries are enforced at every step | graph/decisions.md § D-008 |
+| D-009 | script, inference, self-improvement, tool, automate | Scripts in place of inference, proven by an independent attack | graph/decisions.md § D-009 |

@@ -41,6 +41,15 @@ Every artifact lives in `temp-data/runs/<task-id>/` (ephemeral, gitignored). A p
 4. The Coordinator writes the proven entries, runs `graph.py lint`, commits, and only then calls the next agent.
 5. An agent that worked out again what the graph already held logs a miss; the Coordinator repairs the routing line.
 
+## Script lane (self-improvement, RULES.md rule 5)
+For a small script of the harness that replaces work of a model. One agent at a time, each in a new session:
+1. **Proposal:** from the `Script:` line of a report, or from the Coordinator: what repeats, how often, what the script does better. It goes into the backlog.
+2. **Tests:** a test writer collects real past cases with their right answers and adds planted faults.
+3. **Script:** another agent writes it, small and with the standard library.
+4. **Attack:** an independent attacker compares it with the work done without it and ends with `verdict: PASS` or `verdict: FAIL`. A FAIL goes back to step 2 or 3, at most 3 rounds, then it is dropped.
+5. **Use:** the Coordinator adds the skill to the graph and names the script in the briefs.
+Scripts of a product, and scripts that delete, publish, spend or touch a live system, run the full pipeline instead.
+
 ## Zero-waste contract (Step 8, mandatory)
 1. **Distill:** extract what generalizes — verified facts, traps, error signatures, skills, decisions — into `graph/` entries with routing lines and proof. The Research Brief itself becomes `K-brief-<n>` (the fast-path cache).
 2. **Prune:** delete `temp-data/runs/<task-id>/`. Raw data is scrap; the graph is the memory. A run that produced no graph entries produced no durable value — the DONE line says so.

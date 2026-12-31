@@ -55,3 +55,10 @@ Format:
 - Why: the data of each step has to become context, knowledge and skills for the next one; the pipeline must not depend on good will.
 - How: RULES.md rule 14 (gates, graph), PROTOCOL.md §6 (`Graph:` line), PIPELINE.md (graph loop). Next: `factory.py` itself refuses a gate when the graph entries of the step are missing (backlog t-901, right after the CI core).
 - Supersedes: -
+
+## D-009 — Scripts in place of inference, proven by an independent attack
+- Date: 2026-12-31 · By: Owner
+- Why: mechanical work is done better by a script than by a model, and the claim has to be proven by somebody who did not write it.
+- How: RULES.md rule 5 (self-improvement), PROTOCOL.md §6 (`Script:` line), PIPELINE.md (script lane).
+- First cases: t-901 and t-902 in the backlog. The Coordinator's own two helpers (store a report, close a task) were never attacked; t-902 replaces them.
+- Supersedes: -

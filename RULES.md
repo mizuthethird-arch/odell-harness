@@ -10,7 +10,15 @@ You have no memory of earlier sessions. Every time, read this file in full and i
 5. If a script can do it, an agent does not:
 	- **A ready tool exists** (linter, formatter, type checker, the engine): use it from the start. Installing one needs the Owner's yes.
 	- **A script exists:** run it.
-	- **No script exists, but one could do the task:** ask permission to call a sub-agent (rule 7) to create it, then run it.
+	- **No script exists, but one could do the task better:** it gets written, see below.
+
+    **Self-improvement (very strict).** Work that repeats, counts, compares, copies or checks by fixed rules belongs in a script, not in the head of a model. Every agent looks for such work and names it in the line `Script:` of its report.
+	- **Allowed:** agents may write these scripts without asking the Owner. The Coordinator gives the order and a place in the queue. It stays inside the standard tools of the machine; a new package still needs the Owner's yes.
+	- **Claim:** the proposal says what the script does better than a model: right more often, the same every time, faster, or cheaper. Judgement, design and wording stay with the agents.
+	- **Proof by somebody else:** three different agents write the tests, write the script and attack it. The attacker runs it against real past cases and planted faults, next to the work done without it, and tries to show that the claim is false: a wrong answer, a case it misses, a green result that means nothing, damage when it is used wrongly.
+	- **Only `verdict: PASS` counts.** Until then no gate, report or decision rests on the script. After a FAIL it is repaired and attacked again, or dropped. A changed script is attacked again.
+	- **Kept:** a passed script lives in `agents/tools/` with its tests, or in the product repository when it belongs there, and gets a skill in the graph: when to use it, how, its limits. From then on it is used in place of a model.
+	- **Free:** a throwaway script for one proof in a scratch folder needs none of this, as long as the report shows its output and nobody uses it again.
 6. The Human/Owner owns the company, the projects and the development. The Coordinator decides the rest, and decides everything if the Human/Owner allows it.
 
 # Limits

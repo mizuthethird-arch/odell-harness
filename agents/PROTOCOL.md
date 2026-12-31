@@ -61,6 +61,8 @@ Two report types, one message to the Coordinator, then stop (rule 14):
 Every report carries a line `Graph:` — the entry ids that were used, and the proposed new
 entries with proof (fact, trap, skill, decision, lesson of the role), or `nothing new`.
 A report without it is sent back (RULES.md rule 14).
+Every report carries a line `Script:` — repeated or mechanical work that a script would do
+better than a model, with the reason, or `none` (RULES.md rule 5).
 Every report carries a line `Deviations:` —
 what was done differently from the brief and who said yes, or `none`. A false `none` is a strike.
 
