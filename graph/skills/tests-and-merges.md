@@ -37,5 +37,6 @@
   - a line end between name and value: the next line's name is taken for the value
   - a scheme word such as Bearer is taken for the value and the secret stays
   - hiding too much makes faults impossible to find
+  - reading more names can uncover another secret, because the scan jumps past a value it hides: search the end of a hidden value for further signs
 - Pass check: nothing leaks that an earlier version held back; the time grows with the length
 - Verified: 2026-12-31 · Source: three audits of T003
