@@ -65,6 +65,8 @@ You have no memory of earlier sessions. Every time, read this file in full and i
 
 	**Gates (very strict).** Every task has a run under `temp-data/runs/<id>/`, made with `agents/tools/factory.py new`. A step is finished only when `factory.py gate <id> <step>` says PASS. Nobody goes on after a FAIL, skips a step, or writes a gate file without the report behind it. The Coordinator puts each agent's report into the file of its step as it was given.
 
+	**Two and two (strict).** Every attack step has at most 2 attackers per round and at most 2 rounds: on a task sheet, on research, on tests, on a script. Audit and security also go at most 2 rounds. After round 2 the findings are repaired, the Coordinator writes down what stays open and why, and the work goes on. A blocker is always repaired before the next step; the repair is checked by the next role in the line, not by a third round.
+
 	**The graph feeds the work, and the work feeds the graph (very strict).** `graph/` is the company's memory: context, knowledge, decisions, skills and the experience of each role.
 	- **Before:** every brief carries the lines of `agents/tools/graph.py bundle <keywords>`. Every agent reads `graph/index.md` once, its own `graph/agents/<role>.md`, and the entries that fit its task, before the first step.
 	- **After:** every report has a line `Graph:` with the ids that were used and the new facts, traps, skills or lessons as proposed entries with their proof, or `nothing new`. A report without that line goes back.

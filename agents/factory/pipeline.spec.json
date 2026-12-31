@@ -64,8 +64,8 @@
     },
     {
       "id": "attack-research",
-      "agents": 5,
-      "max_rounds": 5,
+      "agents": 2,
+      "max_rounds": 2,
       "early_exit": "a round where attackers found zero new errors and zero new edge cases",
       "input": "temp-data/runs/<task-id>/research-raw.md",
       "output": "temp-data/temp-data/runs/<task-id>/brief.md",
@@ -91,14 +91,15 @@
     },
     {
       "id": "attack-tests",
-      "agents": 10,
+      "agents": 2,
       "input": "temp-data/runs/<task-id>/tests/ (unit, smoke, e2e, lean included)",
       "output": "temp-data/temp-data/runs/<task-id>/tests/ (hardened)",
-      "gate": "final attack round produced no new findings; no test passes on wrong code by inspection",
+      "gate": "every finding of at most 2 rounds is repaired, or named as open with its reason",
       "check": {
         "type": "artifact",
         "path": "tests/attack-log.md"
-      }
+      },
+      "max_rounds": 2
     },
     {
       "id": "build",
@@ -123,7 +124,7 @@
       "output": "temp-data/temp-data/runs/<task-id>/audit.md",
       "gate": "both auditors pass clean with zero findings; a test passing for the wrong reason is a rejected test even if green",
       "loop": "findings -> test-writer adds tests -> build re-runs from step build until audit is clean",
-      "max_rounds": 3,
+      "max_rounds": 2,
       "on_cap": "escalate to coordinator",
       "check": {
         "type": "verdict",

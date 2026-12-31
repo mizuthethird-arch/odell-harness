@@ -131,7 +131,7 @@ The index improves from real failures, not guesses.
 |---|---|---|---|
 | 1 | spec | Coordinator | task file has Goal, Pass check, Scope boundary, project, task-type |
 | 2 | research | 5 researchers | 5 contributions merged, each claim sourced and labelled |
-| 3 | attack-research | 5 attackers, up to 5 rounds | brief complete; the last round found nothing new |
+| 3 | attack-research | 2 attackers, up to 2 rounds | brief complete; every finding repaired or named as open |
 | 4 | tests | test writer | tests written first (TDD) |
 | 5 | attack-tests | attackers | tests attacked before any code exists |
 | 6 | build | builder | tests pass |
@@ -194,7 +194,7 @@ This section lists what is **not** enforced by code yet. It is kept honest on pu
 - **Rule 8 (who may edit core files) is written, not enforced.** An agent can still write to `agents/tools/` and `agents/tests/`. Only the review process and the Coordinator guard them.
 - **Judgement flags are self-set.** `tests_green`, `merged` and `distilled` are set by the agent running the step. The factory does not yet check them against a pull request or commit.
 - **No per-run lock.** Two processes writing the same run can race. Run one agent at a time (RULES rule 24).
-- **Round caps are not enforced in code.** The five-round limit on attack steps depends on the Coordinator.
+- **Round caps are not enforced in code.** The two-round limit on attack steps depends on the Coordinator.
 - **The Lean check is not a pipeline step.** It runs from `factory.py report` and the pre-commit hook only.
 - **The pre-commit hook protects only clones that set `core.hooksPath`.** Other clones are unprotected until the setting is applied.
 - **The blueprint gate checks only part of the design.** Attempt ladders, hidden tests, coverage and the docker-only rule are not enforced by `blueprint.py`. See `agents/blueprint/README.md`.

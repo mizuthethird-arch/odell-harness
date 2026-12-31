@@ -74,3 +74,10 @@ Format:
 - Why: it must be seen at one look that each kind of test ran, beside format (`cargo fmt`) and lint (`cargo clippy`).
 - How: steps 11 to 14 of t-037, sorted by file name.
 - Supersedes: -
+
+## D-012 — Two attackers, two rounds, no more
+- Date: 2026-12-31 · By: Owner
+- Why: more rounds cost hours; the first ones find most of what matters.
+- Changes: the numbers of D-002 (10 attackers, 5 rounds) and the "until clean" of D-007. Two test writers and two auditors stay.
+- For t-037: its first round had three attackers when the rule came; the findings are repaired, then one round with two attackers, then the build.
+- Supersedes: -

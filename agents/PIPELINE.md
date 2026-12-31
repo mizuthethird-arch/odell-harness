@@ -21,11 +21,11 @@ Every artifact lives in `temp-data/runs/<task-id>/` (ephemeral, gitignored). A p
 |---|-------|--------|--------------------------------------|
 | 0 | spec | Coordinator | `tasks/<id>.md` complete: goal, pass check, scope boundary, bundle |
 | 1 | research | 5 independent (`agents/researcher`, or domain researchers when the topic is specific) | `research-raw.md`: merged, every claim sourced + status |
-| 2 | attack-research | 5 attackers, ≤5 rounds, early exit only on a zero-new-findings round | `brief.md`: approach, evidence, rejected alternatives, edge cases |
+| 2 | attack-research | 2 attackers, ≤2 rounds; early exit on a round without a new finding | `brief.md`: approach, evidence, rejected alternatives, edge cases |
 | 3 | tests | 2 test-writers | suite covers every brief edge case; **red** on unwritten code; lean tests are a test-writer constraint: minimal, fastest signal |
-| 4 | attack-tests | 10 attackers (lean included), **max 5 rounds**, then escalate to the Coordinator | `agents/tests/attack-log.md`: final round zero findings |
+| 4 | attack-tests | 2 attackers (five lenses each, `agents/attacker/TEST-ATTACK.md`), **max 2 rounds** | `agents/tests/attack-log.md`: every finding repaired, or named as open with its reason |
 | 5 | build | ≤5 builders (Coordinator decides) | flag `tests_green`; suite green; **tests unmodified** (diff check) |
-| 6 | audit | 2 auditors | `audit.md` clean; loop: findings → test-writer → build until clean, **max 3 rounds**, then escalate to the Coordinator |
+| 6 | audit | 2 auditors | `audit.md` clean; loop: findings → test-writer → build until clean, **max 2 rounds**, then the Coordinator decides |
 | 6b | security | 1 security specialist | `security.md`: risk surface checked (secrets, network, deletion from outside, packages, hooks); findings loop like audit |
 | 7 | review-merge | 1 reviewer | flag `merged`; PR + CI green (RULES.md rule 20) + no-attribution + repo integrity; the reviewer's sign-off is the rule-20 merge approval and names the commit it approves |
 | 8 | distill-prune | Coordinator | graph entries written with proof; `graph.py lint` OK; run dir deleted; one line in `DONE.md` naming the distilled entry ids, or "no durable value" |
@@ -46,7 +46,7 @@ For a small script of the harness that replaces work of a model. One agent at a 
 1. **Proposal:** from the `Script:` line of a report, or from the Coordinator: what repeats, how often, what the script does better. It goes into the backlog.
 2. **Tests:** a test writer collects real past cases with their right answers and adds planted faults.
 3. **Script:** another agent writes it, small and with the standard library.
-4. **Attack:** an independent attacker compares it with the work done without it and ends with `verdict: PASS` or `verdict: FAIL`. A FAIL goes back to step 2 or 3, at most 3 rounds, then it is dropped.
+4. **Attack:** an independent attacker compares it with the work done without it and ends with `verdict: PASS` or `verdict: FAIL`. A FAIL goes back to step 2 or 3, at most 2 rounds, then it is dropped.
 5. **Use:** the Coordinator adds the skill to the graph and names the script in the briefs.
 Scripts of a product, and scripts that delete, publish, spend or touch a live system, run the full pipeline instead.
 
@@ -68,4 +68,4 @@ At most **one agent runs at a time** (RULES.md rule 24): the Coordinator spawns 
 - Two failures in one run fire the holder for that run; the replacement reads the Fired history (LIFECYCLE.md §4).
 
 ## Pass
-Cached brief confirmed, or full research survived its attack loop → hardened red suite survived 10 attackers → built green without touching tests → auditors clean → security clean → reviewer merged → knowledge distilled, run pruned, one line logged. Non-code tasks pass on: work delivered → attack/audit pass clean → Coordinator accepted → distilled, logged.
+Cached brief confirmed, or full research survived its attack loop → red suite attacked by 2 attackers in at most 2 rounds and repaired → built green without touching tests → auditors clean → security clean → reviewer merged → knowledge distilled, run pruned, one line logged. Non-code tasks pass on: work delivered → attack/audit pass clean → Coordinator accepted → distilled, logged.
