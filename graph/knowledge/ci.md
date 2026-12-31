@@ -199,3 +199,8 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: second attacker of round 2 of t-037
 - Detail: a file name with a line end and `::` becomes an order to GitHub in the log.
+
+## K-ci-041 — cargo audit prints all its lines to stderr
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: tester 4 of t-037
+- Detail: version 0.23.0. A check of its output has to read both streams.

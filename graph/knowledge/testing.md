@@ -84,3 +84,13 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: second attacker of round 2 of t-037
 - Detail: `--max-count=100` was green with 30 planted commits. Plant 150.
+
+## K-test-018 — git repairs broken bytes of a commit message by itself
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: tester 4 of t-037
+- Detail: set `i18n.commitEncoding` to an unknown name to plant them; without it the mutant that skipped such messages stayed green.
+
+## K-test-019 — A planted fault that is used up after one use also catches every retry
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: tester 4 of t-037
+- Detail: the stand-in fails at its first call and is good at the second; a script that tries again turns green and is found.

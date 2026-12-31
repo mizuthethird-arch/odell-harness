@@ -84,6 +84,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-038 | grep -q, pipefail, SIGPIPE, long output, printf | printf into grep -q loses a hit in a long output under pipefail | graph/knowledge/ci.md § K-ci-038 |
 | K-ci-039 | GITHUB_ENV, GITHUB_PATH, later steps, bypass | A step can change all later ones through GITHUB_ENV | graph/knowledge/ci.md § K-ci-039 |
 | K-ci-040 | gitleaks, commit message, verbose, file name | gitleaks reads no commit messages, and --verbose prints names of files raw | graph/knowledge/ci.md § K-ci-040 |
+| K-ci-041 | cargo audit, stderr, output | cargo audit prints all its lines to stderr | graph/knowledge/ci.md § K-ci-041 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
@@ -106,6 +107,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-015 | env clear, GITHUB_ACTIONS, CI, switch | A test that clears the environment never sees a switch on CI or GITHUB_ACTIONS | graph/knowledge/testing.md § K-test-015 |
 | K-test-016 | unknown entries, retain, extra step | A list that skips unknown entries lets the entry in that hides the fault | graph/knowledge/testing.md § K-test-016 |
 | K-test-017 | range, max-count, limit, long | A range that only grows needs a planted one longer than any round limit | graph/knowledge/testing.md § K-test-017 |
+| K-test-018 | broken bytes, commit message, i18n.commitEncoding | git repairs broken bytes of a commit message by itself | graph/knowledge/testing.md § K-test-018 |
+| K-test-019 | retry, stand-in, once | A planted fault that is used up after one use also catches every retry | graph/knowledge/testing.md § K-test-019 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |
