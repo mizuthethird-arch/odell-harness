@@ -54,3 +54,18 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: tester 3 of t-037
 - Detail: two commits with the same message became one, and a mutant with `--first-parent` stayed green. Put the id into each entry.
+
+## K-test-012 — Plant each fault in the state of the real place too
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: test attacker of round 2 of t-037
+- Detail: GitHub always sets GITHUB_STEP_SUMMARY; the fault was planted only without it, and a mutant that was green only there survived.
+
+## K-test-013 — A stand-in that knows one exit code hides a script that knows only that one
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: test attacker of round 2 of t-037
+- Detail: let the tool also be killed (137), be missing, end with 0 and an error text, and fail only at its first call.
+
+## K-test-014 — A run that stops at its first call proves nothing about the later ones
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: test attacker of round 2 of t-037
+- Detail: check the later calls in a run that gets to the end.

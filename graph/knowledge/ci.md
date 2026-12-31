@@ -184,3 +184,8 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: test attacker 3 of t-037
 - Detail: exit 101 became 0. GITLEAKS_CONFIG_TOML replaces the rules of gitleaks when `--config` is missing. Name the allowed variables of the image and of compose.yaml.
+
+## K-ci-038 — printf into grep -q loses a hit in a long output under pipefail
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: test attacker of round 2 of t-037
+- Detail: grep stops at its hit, printf dies by SIGPIPE, and the hit counts as none: an ignored test before 300 KB of output was `ok`. Use `grep ... <<< "$output"` or a file.

@@ -80,6 +80,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-035 | first-parent, gitleaks, log-opts, max-count, narrow | --first-parent hides every commit of a pull request from the leak scan | graph/knowledge/ci.md § K-ci-035 |
 | K-ci-036 | SHELLOPTS, noexec, BASH_FUNC, env, bypass | SHELLOPTS=noexec or a function BASH_FUNC_make makes each bash step green | graph/knowledge/ci.md § K-ci-036 |
 | K-ci-037 | RUSTFLAGS, cap-lints, GITLEAKS_CONFIG_TOML, bypass | RUSTFLAGS=--cap-lints=allow beats clippy -D warnings | graph/knowledge/ci.md § K-ci-037 |
+| K-ci-038 | grep -q, pipefail, SIGPIPE, long output, printf | printf into grep -q loses a hit in a long output under pipefail | graph/knowledge/ci.md § K-ci-038 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
@@ -96,6 +97,9 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-009 | source text, comment, contains, script | A search in the source text of a script is satisfied by a comment | graph/knowledge/testing.md § K-test-009 |
 | K-test-010 | allowlist, denylist, forbidden, mutant, options | A list of forbidden things always lacks one | graph/knowledge/testing.md § K-test-010 |
 | K-test-011 | set, equal entries, same message, compare | A comparison of sets hides two equal entries | graph/knowledge/testing.md § K-test-011 |
+| K-test-012 | environment, GITHUB_STEP_SUMMARY, real state | Plant each fault in the state of the real place too | graph/knowledge/testing.md § K-test-012 |
+| K-test-013 | exit code, 137, killed, missing tool, retry, stand-in | A stand-in that knows one exit code hides a script that knows only that one | graph/knowledge/testing.md § K-test-013 |
+| K-test-014 | first call, stops early, later calls | A run that stops at its first call proves nothing about the later ones | graph/knowledge/testing.md § K-test-014 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |
