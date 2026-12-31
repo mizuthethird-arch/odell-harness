@@ -9,3 +9,5 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-901 | factory.py refuses a gate without the graph entries of the step | high | low | queued |
 | t-902 | store a worker report in its run and close a merged task (atoms, issue, page state) by script | high | medium | queued |
 | t-903 | check a harness commit before the push: address, attribution, personal data, graph lint | medium | low | queued |
+| t-904 | CI of the harness itself: tests, graph lint, format with Prettier, commit check, leak scan | high | medium | queued |
+| t-905 | Prettier and a JavaScript lint for the web files, JSON, YAML and Markdown of barpraza-server, as steps of its job `ci` | medium | low | queued |

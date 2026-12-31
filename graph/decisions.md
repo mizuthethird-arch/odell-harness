@@ -62,3 +62,9 @@ Format:
 - How: RULES.md rule 5 (self-improvement), PROTOCOL.md §6 (`Script:` line), PIPELINE.md (script lane).
 - First cases: t-901 and t-902 in the backlog. The Coordinator's own two helpers (store a report, close a task) were never attacked; t-902 replaces them.
 - Supersedes: -
+
+## D-010 — CI also for the harness, and Prettier for everything that is not Rust
+- Date: 2026-12-31 · By: Owner
+- Why: the Owner looked for a workflow with tests, lint and Prettier and found none.
+- How: t-037 brings the first workflow of barpraza-server, t-904 the one of the harness, t-905 Prettier for barpraza-server. This is the Owner's yes for Prettier, pinned, in CI only.
+- Supersedes: -
