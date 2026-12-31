@@ -1,0 +1,79 @@
+# Knowledge: barpraza-server
+What the build taught about the plan. The number in front is the one of the Coordinator's list. The plan itself is corrected in one batch later; until then these lines win over it.
+
+## K-barpraza-001 — standing rules for every task
+- Status: REPORTED-ONLY where a task has not merged yet, else PROVEN by its tests
+- Verified: 2026-12-31 · Source: reports of the testers, builders and auditors
+- Detail:
+  - (9) STANDING RULE (global rule of the plan and first prompt): every task may add the `mod` and `pub use` lines for its own files, the crates it needs from F-EDG-CRATES in the root and crate Cargo.toml, and Cargo.lock. Reason: after T001 no task could write them (found by the auditor; E0432, E0433 tried).
+  - (7) In general: a builder may add a crate that F-EDG-CRATES allows to the root and crate Cargo.toml, with Cargo.lock; write lists need not name it (T010.A04 and A06 are the first case).
+  - (20) STANDING RULE for tests: green with the default number of threads too, not only with RUST_TEST_THREADS=1; tests that log or read process state share a lock.
+  - (31) Every closing atom: pull request to `dev`, not to main; a security check before the merge; the feature branch is deleted after it. Entry atoms: branch from the newest dev. The last task of a phase (its gate) opens the pull request dev -> main. T037: CI runs on pull requests to dev and to main.
+  - (48) STANDING RULE: a type that holds a secret (token, PIN, password, cookie, code) derives no Debug, or writes one that hides it. Secrets go into log fields by name, never into the text of a message. Error texts do not put a reason after a secret word and a colon.
+  - (40) T003 and later: never log {:?} of EventEnvelope or AppError; causes of database and HTTP errors carry row values.
+  - (43) T037: new package versions wait some days before we take them.
+  - (19) own_value and module_value do not check the value: each module checks its own (not empty, URL). Every module's config atom says so.
+
+## K-barpraza-002 — corrections of the kernel tasks T002 to T009
+- Status: REPORTED-ONLY where a task has not merged yet, else PROVEN by its tests
+- Verified: 2026-12-31 · Source: reports of the testers, builders and auditors
+- Detail:
+  - (1) T002: ledger shared/packages/service-kit config.test.ts #1 and #5 `adapted`: RABBITMQ_URL has gone; #5 checks the name with TRUST_PROXY and that the value is nowhere. errors test #7 `adapted`: four Box<dyn Error> rows, same 500 body.
+  - (2) T002: F-EDG-MODCONF and A02, A05: load_config(&source), own_value(&source, name), module_value(&source, module, name), load_config_from_env().
+  - (8) T002.A06/A07: one new test every_code_has_its_status in errors.rs (11 instead of 10); config 15, config_modules 2.
+  - (26) T002 proofs: config 24, config_modules 4, errors 13.
+  - (18) T005 (json_body): a body of another content type is skipped and the route answers validation_error, as in the original; today 415 and 422 give 400 bad_request. A bare JSON string is refused, as Express does.
+  - (39) T005: every 500 has a fixed text, also from AppError::new(Internal, ..). 100 KB body limit before parsing (T005, T024).
+  - (32) T003: proofs redact 9, logging 22, logging_redaction 25 (plus rows for keys with a dot). F-EDG-SECRETWORDS: `code` is a word in redact(), in log lines only the whole name; the dot separates words. Ledger: logging-redaction #2, #7, #11, #12, #16, #17 `adapted`.
+  - (46) T003 after the audit: more secret words (api_key, passwd, pwd, jwt, otp, cvv, cvc, card number, bp_session), plain text `password: x`, Basic, user:password@ in URLs; `code` hides no whole text. Aborted and panicking requests write a line. Accepted differences: no pid, hostname, req.params, remoteAddress; err {message, causes}.
+  - (49) T003, limits known and accepted: field names pass, tokens, sid, session; "password is x"; Token("x"); https://TOKEN@host.
+  - (33) T004: opens the OpenTelemetry span of each request (T003 only reads the active one); may write logging.rs for that if telemetry.rs is not enough.
+  - (50) T004: repeat the ledger case "lines sent to OpenTelemetry carry no secret of a request that fails" with a real exporter (bearer, cookie, identity header, ?token= in the url), not only a top-level password.
+  - (51) T003/T009: the request id of the layer is a RequestId in the request extensions; T009 and the audit read it from there.
+  - (35) T006: 13 tests instead of 4. Rules added by Kai: (b) after a panic a worker pauses 1 s like after an ended round; (c) two rounds of one worker never overlap, abort ends its round too; (d) guarded() keeps the text of a panic out of stderr. (a) error.rs gets a way to read the cause (T006 may write it), T026 uses it for last_error. (e) auditor and T038: all locks go through lock().
+  - (44) T003 proofs: 9, 22, 28. T006: 18. A worker that panics: the pause counts as stopped, and each panic counts for "more than 3 restarts in a minute", so readiness (T007) sees it.
+  - (47) T006: one panic hook for the whole process: a panic writes one scrubbed log line, nothing raw on stderr (also for requests, T046).
+  - (22) Known and accepted: our events may carry times with an offset; the original asks for Z. Producers write Z (kernel clock).
+
+## K-barpraza-003 — corrections of the contract tasks T010 to T018
+- Status: REPORTED-ONLY where a task has not merged yet, else PROVEN by its tests
+- Verified: 2026-12-31 · Source: reports of the testers, builders and auditors
+- Detail:
+  - (5) T010.A06 also writes order.created in events/ordering.rs (original case notify-events #1 needs it); T012.A04 no longer lists it as new.
+  - (21) T010.A04: the YAML library must know repeated anchors (serde_yaml_ng does not; the renaming of the text leaves). F-EDG-YAML and F-EDG-CRATES name the new crate once the builder has tried it. Errors of parse name the place in the contract, never a field name of the body.
+  - (25) F-EDG-CRATES, F-EDG-YAML: saphyr 0.5.0 (pinned) in place of serde_yaml_ng. T010 proofs: openapi_loader 13, events_core 21. T037: the advisory check covers saphyr.
+  - (30) T011 to T016: tests share crates/contracts/tests/common/mod.rs (made by T012); their builders add one line for each type to check_struct in events/mod.rs, in alphabetical order. A conflict there: both sides stay (the reviewer may solve it).
+  - (34) T020/T022 outbox: contracts check_schema builds its validator for every event; keep one per type.
+  - (41) Replaces 16: the contract documents go into the binary (include_str!), CONTRACTS_DIR only for tests. T017 or T320.
+  - (16) production.image / T010: the server finds the contract files through CARGO_MANIFEST_DIR of the build; the image sets CONTRACTS_DIR and holds the files. contract checks at run time (events) need asyncapi.yaml.
+
+## K-barpraza-004 — corrections of the database and container tasks T019 to T036
+- Status: REPORTED-ONLY where a task has not merged yet, else PROVEN by its tests
+- Verified: 2026-12-31 · Source: reports of the testers, builders and auditors
+- Detail:
+  - (6) T019.A03 also changes compose.yaml, service workspace: networks [default, test], BP_TEST_MYSQL_URL to mysql-test:3306. The network `test` has the fixed name barpraza-test in compose.yaml and compose.test.yaml (tried: works in both orders). T029 keeps it.
+  - (28) T019.A03: test-db.sh tries three times, passes -p barpraza-test and --no-recreate.
+  - (29) Later, small (T033 dev-tools): test-db.sh warns when the running test database has another configuration than compose.test.yaml (config --hash against the label), and prints the `down` command. Never restarts by itself.
+  - (27) T020, T034: sqlx needs the feature tls-rustls (tried by the auditor: without TLS a freshly started MySQL 8.4 refuses the login). F-EDG-CRATES and F-EDG-POOLS name it.
+  - (45) T020: an error of the database keeps its MySQL code and drops its text, because the text can hold values of a row.
+  - (3) T007, T024, T035, T036: write lists need the mod.rs / lib.rs with the re-exports.
+  - (10) T001: app has src/lib.rs (T029, T030, T297, T326, T331 test code of app); workspace has profiles: [tools]; about 14 more tests (limits, filters, test-db, versions, uid, resolver, clippy, module borders).
+  - (4) T001: A08 also writes compose.yaml (service workspace) and Cargo.lock; T029 adds services.
+  - (12) T029 also adds *.profraw to .gitignore (coverage run of T002). T029 may add docker/mysql/01-databases.sql and env/dev.env to .gitignore (the repository is public, the files hold passwords). T001's test on .gitignore allows more lines.
+  - (13) T308.A05 reads secrets/db_password_<module>.txt, mounted as <module>_db_password (F-MNY-SECRETS); the names of T029 stay.
+  - (14) p256 joins F-EDG-CRATES (F-IDN-CRYPTO needs it). GOOGLE_CLIENT_SECRET is not generated: it comes from the provider, the Owner puts it in.
+  - (15) customer_phone_pepper is in the generator's list (F-PRD-KEYS, T187).
+  - (17) T001.A08: no MySQL client in the workspace image (default-mysql-client is MariaDB and cannot sign in to 8.4; nobody uses it; F-PRD-BACKUP runs mysqldump in the MySQL container).
+  - (24) F-PRD-BACKUP: say that mysqldump runs inside the MySQL container. meta/workspace no longer names a client.
+  - (36) T029: the workspace container does not see secrets/ and docker/mysql/ (masked); only `make secrets` mounts them. .git read-only there. .gitignore also *.key, .env.local.
+  - (42) T029: the tests of app read YAML with saphyr; serde_yaml_ng leaves the root Cargo.toml.
+  - (38) T030: NODE_ENV must be set, no silent "development" at a public address; TRUST_PROXY refuses 0.0.0.0/0 and more than a few hops; empty own secrets are refused. Secret files: regular file, at most 64 KB.
+
+## K-barpraza-005 — corrections of the CI and Makefile tasks T037 and T038
+- Status: REPORTED-ONLY where a task has not merged yet, else PROVEN by its tests
+- Verified: 2026-12-31 · Source: reports of the testers, builders and auditors
+- Detail:
+  - (11) T037: check that a checkout owned by another uid than 1000 works in the workspace image. make coverage ends with 2, not 1.
+  - (23) T037: test that make lint keeps `-D warnings`. T038: test the guards against an empty list of tests and a missing m=. container.rs:234 comment: the MariaDB client refuses the certificate of MySQL by default (it can sign in with a flag).
+  - (37) T038: the Makefile accepts m only when it is an existing crate folder, refuses names outside [a-z0-9_-], and cargo runs with --locked. T037: --locked in CI too.
+  - (52) T037 is split (Owner's order, D-005). T037a NOW, needs only T001 and T019: A02 + A03 without the parts that need later tasks: ci.yml on pull requests to dev and main and on pushes to both; fmt --check, clippy -D warnings, build --locked, tests with default threads and with RUST_TEST_THREADS=1, test database of T019, coverage per crate, gitleaks over the whole history, cargo audit, a check that commits carry no attribution and only the noreply address; actions pinned to 40 hex digits; rights read only. T037b in its old place: pre-push hook, gate_sources, gate_reports, contracts checksums, renovate. T001's private address in two old commits is a known exception by commit id.

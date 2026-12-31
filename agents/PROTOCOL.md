@@ -58,6 +58,9 @@ Two report types, one message to the Coordinator, then stop (rule 14):
   top 3 risks · recommended next step.
 - `BLOCKED` · the single question blocking you, with the context needed to answer it.
   Stop; the Coordinator answers in a new brief. Never wait silently, never guess past a costly error.
+Every report carries a line `Graph:` — the entry ids that were used, and the proposed new
+entries with proof (fact, trap, skill, decision, lesson of the role), or `nothing new`.
+A report without it is sent back (RULES.md rule 14).
 Every report carries a line `Deviations:` —
 what was done differently from the brief and who said yes, or `none`. A false `none` is a strike.
 

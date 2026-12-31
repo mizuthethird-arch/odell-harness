@@ -10,10 +10,18 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-coordinator-002 | interrupt, stop, session, relayed yes | Never interrupt a worker; an answer must be typed in the blocked session | graph/agents/coordinator.md § R-coordinator-002 |
 | R-coordinator-003 | pipeline, attackers, auditor, skipped step | Compare the flow with PIPELINE.md before the first task; only agents run tests | graph/agents/coordinator.md § R-coordinator-003 |
 | R-coordinator-004 | brief, rule, regression, scrubber | A rule in a brief can cause the fault; have it attacked first | graph/agents/coordinator.md § R-coordinator-004 |
+| R-test-writer-001 | second writer, blind spot, gap | A second writer finds what the first one cannot see | graph/agents/test-writer.md § R-test-writer-001 |
+| R-test-writer-002 | commit, push, lost work | Commit whole files early | graph/agents/test-writer.md § R-test-writer-002 |
+| R-auditor-001 | regression, second round, compare | Compare with the version before, not only with the original | graph/agents/auditor.md § R-auditor-001 |
+| R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
+| R-backend-engineer-001 | untested rule, report | Name what no test covers | graph/agents/backend-engineer.md § R-backend-engineer-001 |
 
 ## Skills
 | id | keywords / signature | one-line | fetch |
 |---|---|---|---|
+| S-001 | mutants, break a rule, prove tests, gap | Prove a test suite by breaking rules | graph/skills/tests-and-merges.md § S-001 |
+| S-002 | merge, dev, review, pull request, no-ff | Merge a finished task into dev | graph/skills/tests-and-merges.md § S-002 |
+| S-003 | scrub, redact, log, secret, leak | Search free text for secrets | graph/skills/tests-and-merges.md § S-003 |
 
 ## Knowledge
 | id | keywords / signature | one-line | fetch |
@@ -22,6 +30,27 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-brief-1 | barpraza, blueprint, port, rust, mysql, monolith | The blueprint is the research brief of its 341 tasks | graph/knowledge/briefs.md § K-brief-1 |
 | K-tool-001 | merge, pull request, email, noreply | GitHub's own merge writes the account's email into the commit | graph/knowledge/tool.md § K-tool-001 |
 | K-tool-002 | coverage, docker, rustup, UnknownIssuer, proxy | The coverage image needs the proxy's CA | graph/knowledge/tool.md § K-tool-002 |
+| K-barpraza-001 | barpraza, every task, standing rule, Cargo.toml, mod line, threads, Debug, secret, E0432, E0433 | Standing rules for every task | graph/knowledge/barpraza.md § K-barpraza-001 |
+| K-barpraza-002 | barpraza, kernel, config, errors, logging, workers, request id, T002, T003, T004, T005, T006, T007, T009 | Corrections of the kernel tasks T002 to T009 | graph/knowledge/barpraza.md § K-barpraza-002 |
+| K-barpraza-003 | barpraza, contracts, openapi, asyncapi, events, saphyr, T010, T011, T012, T017 | Corrections of the contract tasks T010 to T018 | graph/knowledge/barpraza.md § K-barpraza-003 |
+| K-barpraza-004 | barpraza, mysql, compose, secrets, sqlx, T019, T020, T029, T030, T034, T308 | Corrections of the database and container tasks T019 to T036 | graph/knowledge/barpraza.md § K-barpraza-004 |
+| K-barpraza-005 | barpraza, CI, Makefile, coverage, T037, T038 | Corrections of the CI and Makefile tasks T037 and T038 | graph/knowledge/barpraza.md § K-barpraza-005 |
+| K-ci-001 | CI, required check, skipped, always, needs, branch protection | A skipped required job counts as passed on GitHub | graph/knowledge/ci.md § K-ci-001 |
+| K-ci-002 | gitleaks, leak scan, 0 commits scanned, merge commit | gitleaks can be green after scanning nothing | graph/knowledge/ci.md § K-ci-002 |
+| K-ci-003 | commit check, force push, 128, 000000, HEAD^2 | A range before..after breaks after a force push | graph/knowledge/ci.md § K-ci-003 |
+| K-ci-004 | uid, 1001, Permission denied, docker, volume | The number of the user decides about target/ and the registry | graph/knowledge/ci.md § K-ci-004 |
+| K-ci-005 | concurrency, group, cancelled | cancel-in-progress false still cancels a waiting run | graph/knowledge/ci.md § K-ci-005 |
+| K-ci-006 | ignored, cargo audit, deny warnings, exit 0 | cargo test ends with 0 when a test is ignored, cargo audit when a warning is found | graph/knowledge/ci.md § K-ci-006 |
+| K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
+| K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
+| K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
+| K-rust-004 | yaml, anchor, RUSTSEC-2024-0449, saphyr | serde_yaml_ng has no repeated anchors and an advisory | graph/knowledge/rust.md § K-rust-004 |
+| K-rust-005 | sqlx, mysql, login refused, tls | sqlx needs tls-rustls for a fresh MySQL 8.4 | graph/knowledge/rust.md § K-rust-005 |
+| K-test-001 | false green, table test, overlap, mutant | A test is green because another rule hides the fault | graph/knowledge/testing.md § K-test-001 |
+| K-test-002 | type, number, list, null, false green | A secret is not always a text | graph/knowledge/testing.md § K-test-002 |
+| K-test-003 | contains, exact, assertion, weakened | contains(..) hides noise and doubled output | graph/knowledge/testing.md § K-test-003 |
+| K-test-004 | time, flaky, performance test, growth | A test of time needs two lengths, not a clock | graph/knowledge/testing.md § K-test-004 |
+| K-test-005 | fixture, trace id, constant, mutant | One fixed value proves little | graph/knowledge/testing.md § K-test-005 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |
@@ -33,3 +62,4 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | D-005 | CI, checks, workflow, merge, pull request | CI is mandatory; no merge past a red or missing check | graph/decisions.md § D-005 |
 | D-006 | next task, order, merge, parked, repair | The next task starts only after the current one passed CI and is merged | graph/decisions.md § D-006 |
 | D-007 | spec, task sheet, confirm attack, research | Correct a faulty sheet and attack again until clean | graph/decisions.md § D-007 |
+| D-008 | gate, graph, enforce, pipeline, Graph line | Gates and graph entries are enforced at every step | graph/decisions.md § D-008 |

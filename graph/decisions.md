@@ -49,3 +49,9 @@ Format:
 - Why: the confirm attackers bring measured facts; ten more agents of research would repeat them. Full research stays for a task whose approach itself falls.
 - Changes: the last sentence of the "Why" of D-003.
 - Supersedes: -
+
+## D-008 — Gates and the graph are enforced at every step
+- Date: 2026-12-31 · By: Owner
+- Why: the data of each step has to become context, knowledge and skills for the next one; the pipeline must not depend on good will.
+- How: RULES.md rule 14 (gates, graph), PROTOCOL.md §6 (`Graph:` line), PIPELINE.md (graph loop). Next: `factory.py` itself refuses a gate when the graph entries of the step are missing (backlog t-901, right after the CI core).
+- Supersedes: -

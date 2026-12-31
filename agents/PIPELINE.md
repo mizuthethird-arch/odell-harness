@@ -34,6 +34,13 @@ Every artifact lives in `temp-data/runs/<task-id>/` (ephemeral, gitignored). A p
 
 **Merge target:** every task names its `project:` in the spec. Built code lands in that project's own git repo, at the path its card names. The harness repository never receives project code. A task with no project ships to `agents/tools/` or the governance files in this repository.
 
+## Graph loop (every step, mandatory)
+1. The Coordinator runs `graph.py bundle <keywords>` and puts the lines into the brief.
+2. The agent reads the index, its role graph and the matching entries, then works.
+3. The report ends with `Graph:` and `Deviations:` (PROTOCOL.md §6).
+4. The Coordinator writes the proven entries, runs `graph.py lint`, commits, and only then calls the next agent.
+5. An agent that worked out again what the graph already held logs a miss; the Coordinator repairs the routing line.
+
 ## Zero-waste contract (Step 8, mandatory)
 1. **Distill:** extract what generalizes — verified facts, traps, error signatures, skills, decisions — into `graph/` entries with routing lines and proof. The Research Brief itself becomes `K-brief-<n>` (the fast-path cache).
 2. **Prune:** delete `temp-data/runs/<task-id>/`. Raw data is scrap; the graph is the memory. A run that produced no graph entries produced no durable value — the DONE line says so.

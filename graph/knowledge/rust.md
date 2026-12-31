@@ -1,0 +1,26 @@
+# Knowledge: Rust
+
+## K-rust-001 — A Debug text writes a line end as two signs
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: failing test of T003
+- Detail: `first\ntoken: X` holds the word `ntoken`. A search for names in such a text must know the escaped forms of line end and tab.
+
+## K-rust-002 — A request that is cancelled or panics leaves middleware early
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: audit of T003 over TCP
+- Detail: code after `next.run(..).await` never runs. A guard that writes on drop does.
+
+## K-rust-003 — catch_unwind does not silence the panic text
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: audit of T003
+- Detail: the hook prints the text to stderr first. A secret in it is out. One hook for the whole process writes a safe line.
+
+## K-rust-004 — serde_yaml_ng has no repeated anchors and an advisory
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: T010, T037 spec attack
+- Detail: use saphyr. The advisory is RUSTSEC-2024-0449 of unsafe-libyaml.
+
+## K-rust-005 — sqlx needs tls-rustls for a fresh MySQL 8.4
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: auditor of T019
+- Detail: without TLS the first login of a new server is refused.

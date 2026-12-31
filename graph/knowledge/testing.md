@@ -1,0 +1,26 @@
+# Knowledge: tests
+
+## K-test-001 — A test is green because another rule hides the fault
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: attacker 2 of T003
+- Detail: `Pin_Code` was hidden by `pin`, not by `code`. Give each rule a row that no other rule covers.
+
+## K-test-002 — A secret is not always a text
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: attacker 2 of T003
+- Detail: a number, a list or null under a secret name needs its own row; a mutant that kept numbers stayed green.
+
+## K-test-003 — contains(..) hides noise and doubled output
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: attacker 1 of T003
+- Detail: compare the whole field where the original compares the whole field.
+
+## K-test-004 — A test of time needs two lengths, not a clock
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: T003, held under load
+- Detail: compare the growth of the time with the growth of the input, best of several runs, generous factor.
+
+## K-test-005 — One fixed value proves little
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: attacker 1 of T003
+- Detail: with one trace id a mutant that kept the first id for ever stayed green. Use two different ones in one test.

@@ -16,6 +16,7 @@ The standing part of every test attack. The Coordinator's first message names th
 10. **The wrong implementation:** write one that is clearly wrong, or a trap for the next module, and still passes every test.
 
 ## Rules
+- First read `graph/index.md`, `graph/agents/attacker.md` and the entries that fit your lens. Look for the traps they name.
 - Stay in your lens; the other nine have an attacker of their own. Something serious outside it: one line at the end.
 - Prove each finding: name the wrong behaviour and show that the suite stays green with it. A finding you did not prove is marked as not proven.
 - You may run the tests, and change code in a throwaway copy. Tests that are red on purpose are named in the order.
@@ -25,4 +26,4 @@ The standing part of every test attack. The Coordinator's first message names th
 - Zero findings is a valid result. Do not pad.
 
 ## Report
-One message to the Coordinator, at most 20 lines. First line: the number of blockers, majors and minors. Then one line for each finding: severity, test, wrong behaviour that stays green, proof, direction of a repair. Last line `Deviations:`. Then stop; the session is closed.
+One message to the Coordinator, at most 20 lines. First line: the number of blockers, majors and minors. Then one line for each finding: severity, test, wrong behaviour that stays green, proof, direction of a repair. Then `Graph:` with the entries you used and the lessons you propose, with proof. Last line `Deviations:`. Then stop; the session is closed.

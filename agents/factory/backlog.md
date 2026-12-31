@@ -5,3 +5,5 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | id | title | value | risk | status |
 |----|-------|-------|------|--------|
 | t-001 | example task | - | - | queued |
+| t-037 | Core of the CI of barpraza-server (T037a) | - | - | active |
+| t-901 | factory.py refuses a gate without the graph entries of the step | high | low | queued |

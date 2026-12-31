@@ -55,6 +55,15 @@ You have no memory of earlier sessions. Every time, read this file in full and i
 
 	**Test layers.** Every code task is built test first and proven with unit, integration, smoke and end-to-end tests, all committed. **Lean tests are never committed:** they live in `temp-data/lean/`, only verify the integrity of our code, and give data to our graphs.
 
+	**Gates (very strict).** Every task has a run under `temp-data/runs/<id>/`, made with `agents/tools/factory.py new`. A step is finished only when `factory.py gate <id> <step>` says PASS. Nobody goes on after a FAIL, skips a step, or writes a gate file without the report behind it. The Coordinator puts each agent's report into the file of its step as it was given.
+
+	**The graph feeds the work, and the work feeds the graph (very strict).** `graph/` is the company's memory: context, knowledge, decisions, skills and the experience of each role.
+	- **Before:** every brief carries the lines of `agents/tools/graph.py bundle <keywords>`. Every agent reads `graph/index.md` once, its own `graph/agents/<role>.md`, and the entries that fit its task, before the first step.
+	- **After:** every report has a line `Graph:` with the ids that were used and the new facts, traps, skills or lessons as proposed entries with their proof, or `nothing new`. A report without that line goes back.
+	- **Write:** the Coordinator writes the proven entries into the graph after each report, not at the end. What is true only for one task goes to the entries of its project.
+	- **Merge:** the reviewer is called only when the lessons of all steps before are in the graph and `graph.py lint` is clean. The review's own lessons follow before the task is closed.
+	- **Keep:** nothing of lasting value stays only in `temp-data/`, in a session or in a chat. The harness repository is public: no personal data, no secret and no weakness of a running system goes into the graph.
+
 	**One task per session.** An agent created for a task does that task only. When it is finished, it must always tell the Coordinator that the task is done, with the result and its proof, and then stop, even if more tasks are waiting and even if the session was compacted. The Coordinator checks the report, then closes or archives that session and creates a new one, where the agent loads its context from the start (step 1) and gets the next task. **Close every finished session:** as soon as the agent has reported, the Coordinator archives or deletes the agent's session on its own, without asking. First it checks that nothing is lost: the work is pushed, the report is read, nothing is still running. Archiving is the default; deleting is for sessions with nothing worth keeping. **Sessions are never reused, without exception.** Every order gets a new session, also a further round, a fix or a finding of the same task. A session that has reported and is not working is closed at once. What the next agent needs stands in its brief and in the repository, never in an old session.
 
 # Code
