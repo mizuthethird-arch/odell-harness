@@ -1,0 +1,46 @@
+# This repository is public and shares the harness only.
+# It must never hold real project data, research, reports or secrets.
+# Keep real data in a private copy (see README.md, "Using the templates").
+
+# OS and editor noise
+.DS_Store
+
+# Local tool configuration (per machine, not shared)
+.pi/
+
+# Research staging and run data (temp-data/): real findings, reports, evidence.
+# Only the README and the templates under temp-data/_templates/ are tracked.
+temp-data/*
+!temp-data/README.md
+!temp-data/_templates/
+!temp-data/runs/
+temp-data/runs/*
+!temp-data/runs/.gitkeep
+
+# Project data. Each project is its own repository in projects/<name>/ (never tracked here).
+# Only the README and the example card are tracked; real project cards stay private.
+projects/*
+!projects/README.md
+!projects/example-project.md
+
+# Owner-only output and interview scratch
+output/
+
+# Secrets and keys (RULES rule 12): never commit
+.env
+.env.*
+*.pem
+*.key
+id_*
+
+# Data exports and archives that may hold personal or client data
+*.bundle
+*.zip
+*.csv
+*.xlsx
+*.sqlite
+*.db
+
+# Python bytecode caches (generated)
+__pycache__/
+*.pyc

@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "project": "example-add",
+    "title": "Example plan: add two numbers (TEMPLATE)",
+    "quality": {
+      "coverage": 95,
+      "security": 98
+    },
+    "updated": "2026-01-01"
+  },
+  "facts": {
+    "F-ADD-SIG": {
+      "text": "Function: def add(a: int, b: int) -> int in src/add.py",
+      "source": "this plan",
+      "checked": "2026-01-01",
+      "state": "confirmed"
+    },
+    "F-ADD-TEXT": {
+      "text": "A non-integer argument raises TypeError with the message 'add expects integers'",
+      "source": "this plan",
+      "checked": "2026-01-01",
+      "state": "confirmed"
+    }
+  },
+  "skills": {
+    "SK-UNITTEST": {
+      "useWhen": "writing a unit test with the standard library unittest module",
+      "steps": [
+        "one test method per behaviour",
+        "assert one result per test"
+      ],
+      "right": "def test_add_two_numbers(self): self.assertEqual(add(2, 3), 5)",
+      "wrong": "def test_everything(self): many unrelated asserts in one method",
+      "proof": "python3 -m unittest tests.test_add -v",
+      "state": "lasting"
+    }
+  },
+  "testSets": {
+    "TS-ADD": {
+      "task": "T001",
+      "kind": "unit",
+      "file": "tests/test_add.py",
+      "command": "python3 -m unittest tests.test_add -v",
+      "tests": [
+        [
+          "test_add_two_numbers",
+          "adds two integers"
+        ],
+        [
+          "test_add_rejects_text",
+          "rejects a non-integer argument"
+        ]
+      ],
+      "hidden": false
+    }
+  },
+  "tasks": {
+    "T001": {
+      "files": [
+        "src/add.py",
+        "tests/test_add.py",
+        "temp-data/runs/T001/"
+      ],
+      "reads": [],
+      "deps": [],
+      "branch": "feature/T001-add",
+      "demo": "python3 -m unittest tests.test_add -v",
+      "dw": "tests/test_add.py passes: test_add_two_numbers and test_add_rejects_text",
+      "atoms": [
+        {
+          "id": "A01",
+          "block": 6,
+          "role": "tester",
+          "t": "Write the failing tests for add",
+          "goal": "Two tests describe add, and both fail because add does not exist yet.",
+          "why": "The builder must make these tests pass. A test that cannot fail proves nothing.",
+          "after": [],
+          "read": [],
+          "facts": [
+            "F-ADD-SIG",
+            "F-ADD-TEXT"
+          ],
+          "skills": [
+            "SK-UNITTEST"
+          ],
+          "do": [
+            "Create tests/test_add.py with test_add_two_numbers: add(2, 3) equals 5.",
+            "Add test_add_rejects_text: add('2', 3) raises TypeError with the message 'add expects integers'."
+          ],
+          "write": [
+            "tests/test_add.py"
+          ],
+          "instead": [
+            [
+              "a placeholder that always passes",
+              "a test that fails on the missing function"
+            ]
+          ],
+          "proof": {
+            "cmd": "python3 -m unittest tests.test_add -v",
+            "success": "FAILED"
+          },
+          "turnsGreen": [],
+          "risk": "none",
+          "research": "R0",
+          "needs": "small"
+        },
+        {
+          "id": "A02",
+          "block": 7,
+          "role": "builder",
+          "t": "Implement add for integers",
+          "goal": "add returns the sum of two integers and raises TypeError for any other argument.",
+          "why": "It makes the tests from A01 pass.",
+          "after": [
+            "A01"
+          ],
+          "read": [
+            [
+              "tests/test_add.py",
+              "whole file"
+            ]
+          ],
+          "facts": [
+            "F-ADD-SIG",
+            "F-ADD-TEXT"
+          ],
+          "skills": [],
+          "do": [
+            "Create src/add.py with def add(a: int, b: int) -> int.",
+            "Raise TypeError('add expects integers') when either argument is not an int."
+          ],
+          "write": [
+            "src/add.py"
+          ],
+          "instead": [
+            [
+              "return a string",
+              "return an int"
+            ],
+            [
+              "catch the error",
+              "raise it"
+            ]
+          ],
+          "proof": {
+            "cmd": "python3 -m unittest tests.test_add -v",
+            "success": "OK"
+          },
+          "turnsGreen": [
+            "test_add_two_numbers",
+            "test_add_rejects_text"
+          ],
+          "risk": "none",
+          "research": "R0",
+          "needs": "small"
+        },
+        {
+          "id": "A03",
+          "block": 12,
+          "role": "librarian",
+          "t": "Write the handoff note for T001",
+          "goal": "A handoff note states what T001 delivered, its proof, and what is left.",
+          "why": "The next session starts from the note, not from memory.",
+          "after": [
+            "A02"
+          ],
+          "read": [],
+          "facts": [
+            "F-ADD-SIG"
+          ],
+          "skills": [],
+          "do": [
+            "Create temp-data/runs/T001/handoff.md with three lines: delivered, proof, open.",
+            "Put the exact passing command from A02 in the proof line."
+          ],
+          "write": [
+            "temp-data/runs/T001/handoff.md"
+          ],
+          "instead": [
+            [
+              "a summary from memory",
+              "the proof command and its result"
+            ]
+          ],
+          "proof": {
+            "cmd": "test -s temp-data/runs/T001/handoff.md && echo HANDOFF-OK",
+            "success": "HANDOFF-OK"
+          },
+          "turnsGreen": [],
+          "risk": "none",
+          "research": "R0",
+          "needs": "small"
+        }
+      ]
+    }
+  }
+}
