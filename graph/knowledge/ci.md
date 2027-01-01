@@ -254,3 +254,8 @@
 - Status: REPORTED-ONLY
 - Verified: 2027-01-01 · Source: attacker 2 of t-911, src/report.rs of cargo-llvm-cov 0.9.4
 - Detail: also `examples/`, `benches/`, `tests.rs`, `*_tests.rs` and `*-tests.rs`, inside `src/` too. Adds to K-ci-010.
+
+## K-ci-052 — In a crate root such as `tests/a.rs`, `mod x;` means `tests/x.rs`, not `tests/a/x.rs`
+- Status: ASSUMED (rules of Rust, not run)
+- Verified: 2027-01-01 · Source: test writer 1 of t-911
+- Detail: a check that takes `d.rs` as the parent of `d/x.rs` misses a lost file there.

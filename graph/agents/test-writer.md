@@ -14,3 +14,8 @@
 - Hit: 2026-12-31 · By: pipeline of barpraza-server
 - Situation: t-037, the first suite refused eight correct ways to build the same thing; only a second solution showed it.
 - Lesson: after the suite is green with one solution, write another one in a different style. A test that is red there asks for a style, not for the spec.
+
+## R-test-writer-004 — Set author and committer in the git config of the checkout
+- Hit: 2027-01-01 · By: test writer 1 of t-911
+- Situation: the names were set with export; the next shell had lost them, and a commit went out with the address of the container.
+- Lesson: `git config user.name` and `user.email` in the checkout before the first commit, and read `%ae %ce` before each push. This holds for every role.
