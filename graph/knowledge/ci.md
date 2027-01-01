@@ -244,3 +244,13 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: attacker 1 of t-911
 - Detail: `git cat-file commit HEAD` still names the parent; read only the lines above the first empty one.
+
+## K-ci-050 — `git clone --depth 1 <path>` makes a full clone, and a pipe into `sed '/^$/q'` is red for long input
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker 2 of t-911
+- Detail: only `file://<path>` keeps the depth (1 commit against 2). Under pipefail a reader that stops early ends the pipe with 141; read into a variable first (see K-ci-038).
+
+## K-ci-051 — cargo llvm-cov leaves out more files than those in `tests/`
+- Status: REPORTED-ONLY
+- Verified: 2027-01-01 · Source: attacker 2 of t-911, src/report.rs of cargo-llvm-cov 0.9.4
+- Detail: also `examples/`, `benches/`, `tests.rs`, `*_tests.rs` and `*-tests.rs`, inside `src/` too. Adds to K-ci-010.

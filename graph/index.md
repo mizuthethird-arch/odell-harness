@@ -95,6 +95,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-047 | coverage, trait, ports, TOTAL 0, false red | llvm-cov ends with 1 on a crate that holds only traits | graph/knowledge/ci.md § K-ci-047 |
 | K-ci-048 | mod line, tokio::test, link, symlink, mode 120000, pathspec | A search for `test]` misses tests, and git names a link only by its mode | graph/knowledge/ci.md § K-ci-048 |
 | K-ci-049 | shallow clone, HEAD^1, first commit, cat-file | `git rev-parse HEAD^1` ends with 1 in a shallow clone as for a first commit | graph/knowledge/ci.md § K-ci-049 |
+| K-ci-050 | git clone, depth, file://, shallow, SIGPIPE, 141, sed | `git clone --depth 1 <path>` makes a full clone | graph/knowledge/ci.md § K-ci-050 |
+| K-ci-051 | llvm-cov, left out, tests.rs, examples, benches | cargo llvm-cov leaves out more files than those in `tests/` | graph/knowledge/ci.md § K-ci-051 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
