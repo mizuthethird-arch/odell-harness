@@ -9,3 +9,8 @@
 - Hit: 2027-01-01 · By: auditor 1 of t-911
 - Situation: a planted fault was red after 2 seconds because two containers clashed, not only because of the fault.
 - Lesson: a red counts only when its own message stands in the log.
+
+## R-auditor-003 — A copied target/ keeps the old path of the repository in the test program
+- Hit: 2027-01-01 · By: auditor 2 of t-916
+- Situation: 15 breaks in files that a test reads at run time looked unnoticed; the program read the old folder.
+- Lesson: force a new build in each copy, and see one known break turn red before you believe a green one.

@@ -27,6 +27,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-test-writer-010 | other library, port of tests, compare old and new, planted faults | Run the old and the new test file on the same planted faults | graph/agents/test-writer.md § R-test-writer-010 |
 | R-auditor-001 | regression, second round, compare | Compare with the version before, not only with the original | graph/agents/auditor.md § R-auditor-001 |
 | R-auditor-002 | planted fault, red for the wrong reason, log | Read the log of a planted red before you count it | graph/agents/auditor.md § R-auditor-002 |
+| R-auditor-003 | copied target, CARGO_MANIFEST_DIR, old path, false green | A copied target/ keeps the old path of the repository | graph/agents/auditor.md § R-auditor-003 |
 | R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
 | R-attacker-002 | spec, interface, guess, tester and builder | Walk through the sheet as two strangers | graph/agents/attacker.md § R-attacker-002 |
 | R-attacker-003 | guard, bypass, what starts it | Ask what starts the check | graph/agents/attacker.md § R-attacker-003 |
