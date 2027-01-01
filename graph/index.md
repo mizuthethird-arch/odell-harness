@@ -17,6 +17,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-coordinator-009 | leftover, new fault, before the merge, later task | A fault that the change itself brings in is repaired before the merge | graph/agents/coordinator.md § R-coordinator-009 |
 | R-coordinator-010 | repair of a repair, new gap, drop, take back, looks | When a second repair of a wish for looks opens a new gap, drop the wish | graph/agents/coordinator.md § R-coordinator-010 |
 | R-coordinator-011 | ci, exit code, green line, notice, mod line, #[path], helper file of tests | Only the line "green: <sha> on dev <sha>" says that the CI is green | graph/agents/coordinator.md § R-coordinator-011 |
+| R-coordinator-012 | order of steps, review, full ci, lost run, new head | The reviewer reads before the last full CI, not beside it | graph/agents/coordinator.md § R-coordinator-012 |
 | R-test-writer-001 | second writer, blind spot, gap | A second writer finds what the first one cannot see | graph/agents/test-writer.md § R-test-writer-001 |
 | R-test-writer-002 | commit, push, lost work | Commit whole files early | graph/agents/test-writer.md § R-test-writer-002 |
 | R-test-writer-003 | too strict, second solution, style | Build a second correct solution in another style | graph/agents/test-writer.md § R-test-writer-003 |
@@ -49,6 +50,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-security-specialist-002 | dropped future, pool, cancel, await | A test of a dropped future proves only the moment at which it drops | graph/agents/security-specialist.md § R-security-specialist-002 |
 | R-security-specialist-003 | large value, query plan, number of rows, 1038 | Try a large value among many small ones, not alone | graph/agents/security-specialist.md § R-security-specialist-003 |
 | R-reviewer-001 | pull request text, numbers, the rest, all, limits | Hold each "the rest" and each "all" of a pull request text against the list in the code | graph/agents/reviewer.md § R-reviewer-001 |
+| R-reviewer-002 | stub, not built, dead assertion, leftover | Search the tests for the text of the stubs after the build | graph/agents/reviewer.md § R-reviewer-002 |
 
 ## Skills
 | id | keywords / signature | one-line | fetch |

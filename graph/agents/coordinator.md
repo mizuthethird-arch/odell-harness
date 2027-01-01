@@ -55,3 +55,8 @@ The Coordinator's lived experience. Lessons stay when a holder is replaced. Cap:
 - Hit: 2027-01-01 · By: the Coordinator, t-926
 - Situation: `make ci; echo "exit $?"; tail` ended with 0, the notice said "exit code 0", and the Owner was told "green". The run was red, and the same fault cost a second run of 13 minutes.
 - Lesson: run the CI by a script that ends with the result of the CI, and read its last line before one word about it. The step was red without one red test: `ci-tests.sh` refuses a test file that only a `#[path]` names. Helper files stand in `tests/<program>/main.rs` with `mod` lines, or in `tests/<helper>/mod.rs`.
+
+## R-coordinator-012 — The reviewer reads before the last full CI, not beside it
+- Hit: 2027-01-01 · By: the Coordinator, t-926
+- Situation: the review beside the CI found one comment and two lines in the tests. The head changed, and 13 minutes of CI were for nothing. The same had happened after the audit and after security: four full runs for one pull request.
+- Lesson: audit, security and review on a head whose own programs are green; then one full CI on the last head; then the pull request.

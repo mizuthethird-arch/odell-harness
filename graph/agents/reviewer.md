@@ -4,3 +4,8 @@
 - Hit: 2027-01-01 · By: reviewer of t-924 and t-925
 - Situation: "the rest 500" was false for a deadlock, which answers 503. In another text two limits were missing.
 - Lesson: count every number again, read each list beside the code, and look for what is only described and not served yet.
+
+## R-reviewer-002 — Search the tests for the text of the stubs after the build
+- Hit: 2027-01-01 · By: reviewer of t-926
+- Situation: `assert!(!cause.contains("not built"))` came with the stubs and stayed when they were gone. It could never fail, and the audit did not see it.
+- Lesson: when the code is built, look for what the tests say about the stubs.
