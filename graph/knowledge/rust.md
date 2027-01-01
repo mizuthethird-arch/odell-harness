@@ -35,7 +35,7 @@
 - Verified: 2027-01-01 · Source: security check of t-916, a link that took 41 passwords into a tracked file
 - Detail: a program that writes secrets looks at the file, its folder and the folders above it with `is_symlink()` before it writes anything.
 
-## K-rust-008 — From `?text` to a plain field, a scrubber meets real line breaks
+## K-rust-008 — The quotes of `?text` protect a secret in a log line: do not remove them for looks
 - Status: PROVEN
-- Verified: 2027-01-01 · Source: audit and security check of t-917
-- Detail: `?` writes a line break as two signs, so a rule that ends at white space went on. As a plain field it ends earlier, and a secret with a break in it shows. When the way a text is written changes, run the old and the new way side by side, with the break before, inside and behind the secret. Do not widen a rule that hides: it can swallow the name of a later secret, whose end then shows. Write the text as before instead: `\n`, `\r`, `\t` as two signs, but a form feed as `\u{c}`; after `\f` the rules read the `f` as the first letter of the next name, and its value shows.
+- Verified: 2027-01-01 · Source: audit, two security rounds, three builders and writers of t-917
+- Detail: `?` writes a line break as two signs, so a rule that ends at white space hides the whole secret, and it keeps a text that is JSON from being read as JSON. As a plain field both show a password. Two repairs each opened a new gap: a wider rule swallowed the name of a later secret, and writing the breaks out missed a cause that is JSON. When the way a text is written changes, run old and new side by side: the break before, inside and behind the secret, and the whole text as a JSON object and list.

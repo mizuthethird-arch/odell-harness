@@ -15,6 +15,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-coordinator-007 | green, merge, waiting, owner | Green means merge | graph/agents/coordinator.md § R-coordinator-007 |
 | R-coordinator-008 | blocked worker, signal, pull request text, leftovers | Watch for the worker that stops, not only for its success | graph/agents/coordinator.md § R-coordinator-008 |
 | R-coordinator-009 | leftover, new fault, before the merge, later task | A fault that the change itself brings in is repaired before the merge | graph/agents/coordinator.md § R-coordinator-009 |
+| R-coordinator-010 | repair of a repair, new gap, drop, take back, looks | When a second repair of a wish for looks opens a new gap, drop the wish | graph/agents/coordinator.md § R-coordinator-010 |
 | R-test-writer-001 | second writer, blind spot, gap | A second writer finds what the first one cannot see | graph/agents/test-writer.md § R-test-writer-001 |
 | R-test-writer-002 | commit, push, lost work | Commit whole files early | graph/agents/test-writer.md § R-test-writer-002 |
 | R-test-writer-003 | too strict, second solution, style | Build a second correct solution in another style | graph/agents/test-writer.md § R-test-writer-003 |
@@ -137,7 +138,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-rust-005 | sqlx, mysql, login refused, tls | sqlx needs tls-rustls for a fresh MySQL 8.4 | graph/knowledge/rust.md § K-rust-005 |
 | K-rust-006 | serde_json, error text, secret, leak | The error text of serde_json can show the value that it refused | graph/knowledge/rust.md § K-rust-006 |
 | K-rust-007 | symlink, fs::write, set_permissions, create_new, secret | `fs::write` and `set_permissions` follow a link, `create_new` does not | graph/knowledge/rust.md § K-rust-007 |
-| K-rust-008 | tracing, ?field, plain field, scrub, line break, tab, password from a file | From `?text` to a plain field, a scrubber meets real line breaks | graph/knowledge/rust.md § K-rust-008 |
+| K-rust-008 | tracing, ?field, plain field, quotes, scrub, line break, JSON, password | The quotes of `?text` protect a secret in a log line: do not remove them for looks | graph/knowledge/rust.md § K-rust-008 |
 | K-test-001 | false green, table test, overlap, mutant | A test is green because another rule hides the fault | graph/knowledge/testing.md § K-test-001 |
 | K-test-002 | type, number, list, null, false green | A secret is not always a text | graph/knowledge/testing.md § K-test-002 |
 | K-test-003 | contains, exact, assertion, weakened | contains(..) hides noise and doubled output | graph/knowledge/testing.md § K-test-003 |

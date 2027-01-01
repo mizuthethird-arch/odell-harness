@@ -45,3 +45,8 @@ The Coordinator's lived experience. Lessons stay when a holder is replaced. Cap:
 - Hit: 2027-01-01 · By: Coordinator, t-911
 - Situation: security found a new, small hole in the coverage step; it was put into a later task, so the same scripts were opened again two minutes after the merge, and the Owner learned of it from the text of the pull request.
 - Lesson: repair it in the same task. Name each open point to the Owner before asking for the merge.
+
+## R-coordinator-010 — When a second repair of a wish for looks opens a new gap, drop the wish
+- Hit: 2027-01-01 · By: the Coordinator, t-917
+- Situation: two quotes in a log line were called a fault. Removing them showed a password; two repairs opened two other gaps; 50 minutes.
+- Lesson: after the first finding ask what the old form was good for. Take the change back before a second repair.
