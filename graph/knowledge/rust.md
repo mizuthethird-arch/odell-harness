@@ -34,3 +34,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: security check of t-916, a link that took 41 passwords into a tracked file
 - Detail: a program that writes secrets looks at the file, its folder and the folders above it with `is_symlink()` before it writes anything.
+
+## K-rust-008 — From `?text` to a plain field, a scrubber meets real line breaks
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: audit and security check of t-917
+- Detail: `?` writes a line break as two signs, so a rule that ends at white space went on. As a plain field it ends earlier, and a secret with a break in it shows. When the way a text is written changes, run the old and the new way side by side, with the break before, inside and behind the secret.

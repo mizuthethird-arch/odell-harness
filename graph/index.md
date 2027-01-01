@@ -137,6 +137,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-rust-005 | sqlx, mysql, login refused, tls | sqlx needs tls-rustls for a fresh MySQL 8.4 | graph/knowledge/rust.md § K-rust-005 |
 | K-rust-006 | serde_json, error text, secret, leak | The error text of serde_json can show the value that it refused | graph/knowledge/rust.md § K-rust-006 |
 | K-rust-007 | symlink, fs::write, set_permissions, create_new, secret | `fs::write` and `set_permissions` follow a link, `create_new` does not | graph/knowledge/rust.md § K-rust-007 |
+| K-rust-008 | tracing, ?field, plain field, scrub, line break, tab, password from a file | From `?text` to a plain field, a scrubber meets real line breaks | graph/knowledge/rust.md § K-rust-008 |
 | K-test-001 | false green, table test, overlap, mutant | A test is green because another rule hides the fault | graph/knowledge/testing.md § K-test-001 |
 | K-test-002 | type, number, list, null, false green | A secret is not always a text | graph/knowledge/testing.md § K-test-002 |
 | K-test-003 | contains, exact, assertion, weakened | contains(..) hides noise and doubled output | graph/knowledge/testing.md § K-test-003 |
