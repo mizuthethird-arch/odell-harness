@@ -219,3 +219,18 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: builder of t-037
 - Detail: a small relay on the bridge address and `proxies` in DOCKER_CONFIG; the image build also needs the CA (K-tool-002).
+
+## K-ci-045 — A test file that no `mod` line names never runs, and everything stays green
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: auditor 1 of t-037, run with the real tools
+- Detail: a red test in `tests/bills/vat.rs` (folder without main.rs) or in `tests/logging/lost.rs` (no `mod lost;`) is not compiled. All steps were green. The same holds for `src/lost.rs`.
+
+## K-ci-046 — gitleaks sees nothing that a merge with three parents adds
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: auditor 1 of t-037, run with the real tools
+- Detail: `--remerge-diff` shows no change for a merge with more than two parents, so a key that was added in such a merge passed. Refuse such merges.
+
+## K-ci-047 — llvm-cov has a TOTAL of 0 lines and ends with 1 on a crate that holds only traits
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: auditor 1 of t-037, run with the real tools
+- Detail: `fn ` stands in the source, but there is no line to measure: `TOTAL ... 0 0 -`. A module that has only its ports would turn the CI red.

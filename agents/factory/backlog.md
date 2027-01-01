@@ -5,7 +5,7 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | id | title | value | risk | status |
 |----|-------|-------|------|--------|
 | t-001 | example task | - | - | queued |
-| t-037 | Core of the CI of barpraza-server (T037a) | - | - | active |
+| t-037 | Core of the CI of barpraza-server (T037a) | - | - | done |
 | t-901 | factory.py refuses a gate without the graph entries of the step | high | low | queued |
 | t-902 | store a worker report in its run and close a merged task (atoms, issue, page state) by script | high | medium | queued |
 | t-903 | check a harness commit before the push: address, attribution, personal data, graph lint | medium | low | queued |
@@ -16,3 +16,4 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-908 | compare the old and the new scrub() on random texts and list what only the new one shows | medium | low | queued |
 | t-909 | compare a merged Cargo.lock with both parents: new, missing and changed entries | medium | low | queued |
 | t-910 | a second mode of `make ci` with failing tools, which counts the checks that stay green (split from t-907) | medium | low | queued |
+| t-911 | Close the gaps that the audit of the CI core found (T037c) | - | - | active |

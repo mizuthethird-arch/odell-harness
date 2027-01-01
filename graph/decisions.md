@@ -101,3 +101,9 @@ Format:
 - Why: a green pull request that waits is finished work that nobody has.
 - How: audit, security check and review come before the pull request opens (RULES.md rule 20).
 - Supersedes: -
+
+## D-016 — The right agent for each step, and no agent longer than 20 minutes without a result
+- Date: 2027-01-01 · By: Owner ("zero tolerance mode")
+- Why: an auditor worked 37 minutes on a merged pull request, at the end on a test of the far future, and gave no report; roles in `agents/` were not chosen by the task.
+- How: RULES.md rule 14; the first line of a report names the loaded AGENT.md; the Coordinator looks after 10 and 20 minutes and stops at 20.
+- Supersedes: R-coordinator-002 where it says to wait for the report: after 20 minutes without a result the agent is stopped.

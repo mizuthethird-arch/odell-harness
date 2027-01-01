@@ -89,6 +89,9 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-042 | cargo audit, .package-cache, index, exit 0 | A .package-cache of root makes cargo audit skip the index with exit 0 | graph/knowledge/ci.md § K-ci-042 |
 | K-ci-043 | clippy, manifest warning, unused dependency | clippy -D warnings does not cover the manifest warnings of cargo | graph/knowledge/ci.md § K-ci-043 |
 | K-ci-044 | proxy, docker, relay, 172.17.0.1 | Containers reach a proxy on localhost through a relay on 172.17.0.1 | graph/knowledge/ci.md § K-ci-044 |
+| K-ci-045 | mod line, test file, not compiled, green, tests folder | A test file that no mod line names never runs | graph/knowledge/ci.md § K-ci-045 |
+| K-ci-046 | gitleaks, octopus, three parents, merge, remerge-diff | gitleaks sees nothing that a merge with three parents adds | graph/knowledge/ci.md § K-ci-046 |
+| K-ci-047 | coverage, trait, ports, TOTAL 0, false red | llvm-cov ends with 1 on a crate that holds only traits | graph/knowledge/ci.md § K-ci-047 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
@@ -132,3 +135,4 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | D-013 | coverage, minimum, 75, 80, 95, limit | Coverage: 75 % is the floor, 80 % the aim | graph/decisions.md § D-013 |
 | D-014 | local CI, make ci, act, before pull request, docker | The CI is green on the own machine before a pull request opens | graph/decisions.md § D-014 |
 | D-015 | merge, green, pull request, at once | A green pull request is merged at once | graph/decisions.md § D-015 |
+| D-016 | role, devops-engineer, roster, 20 minutes, time limit, stop, progress | The right agent for each step; no agent longer than 20 minutes without a result | graph/decisions.md § D-016 |
