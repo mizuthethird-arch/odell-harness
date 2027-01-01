@@ -105,27 +105,9 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-045 | mod line, test file, not compiled, green, tests folder | A test file that no mod line names never runs | graph/knowledge/ci-scripts.md § K-ci-045 |
 | K-ci-047 | coverage, trait, ports, TOTAL 0, false red | llvm-cov ends with 1 on a crate that holds only traits | graph/knowledge/ci-scripts.md § K-ci-047 |
 | K-ci-048 | mod line, tokio::test, link, symlink, mode 120000, pathspec | A search for `test]` misses tests, and git names a link only by its mode | graph/knowledge/ci-scripts.md § K-ci-048 |
-| K-ci-049 | shallow clone, HEAD^1, first commit, cat-file | `git rev-parse HEAD^1` ends with 1 in a shallow clone as for a first commit | graph/knowledge/ci-scripts.md § K-ci-049 |
-| K-ci-050 | git clone, depth, file://, shallow, SIGPIPE, 141, sed | `git clone --depth 1 <path>` makes a full clone | graph/knowledge/ci-scripts.md § K-ci-050 |
-| K-ci-051 | llvm-cov, left out, tests.rs, examples, benches | cargo llvm-cov leaves out more files than those in `tests/` | graph/knowledge/ci-scripts.md § K-ci-051 |
-| K-ci-052 | mod line, crate root, tests, sibling | In a crate root, `mod x;` means the file beside it | graph/knowledge/ci-scripts.md § K-ci-052 |
-| K-ci-053 | bash, command substitution, set -e, swallowed error, git | Inside `$( a; b )` bash goes on when `a` fails | graph/knowledge/ci-scripts.md § K-ci-053 |
-| K-ci-055 | TOTAL, output of a failing test, parsed line, false green | A failing test can print the line that a script looks for | graph/knowledge/ci-scripts.md § K-ci-055 |
 | K-ci-057 | cargo-ok, File exists, os error 17, parallel containers, cargo-registry | Two containers that fill the empty cargo registry clash | graph/knowledge/ci-scripts.md § K-ci-057 |
-| K-ci-058 | error: test failed, unfinished line, anchor, coverage | A search for `^error: test failed` misses an unfinished line | graph/knowledge/ci-scripts.md § K-ci-058 |
-| K-ci-059 | find -L, link, out of the repository, stranger | `find -L` follows a link out of the repository | graph/knowledge/ci-scripts.md § K-ci-059 |
-| K-ci-060 | cargo test, exit code, process::exit, 101, 1 | `cargo test` ends with the number of a test program that calls `exit(n)` | graph/knowledge/ci-scripts.md § K-ci-060 |
-| K-ci-061 | make, variable name, awk, files.rs | A variable named `make` in a CI script turns a test red | graph/knowledge/ci-scripts.md § K-ci-061 |
 | K-ci-062 | GitHub order, ##[, error, printed name | GitHub obeys `##[command]` anywhere in a line | graph/knowledge/ci-scripts.md § K-ci-062 |
-| K-ci-063 | make, shell, folder name, expand | make expands what stands in `make "m=$name"` | graph/knowledge/ci-scripts.md § K-ci-063 |
-| K-ci-064 | read-only .git, remerge-diff, gitleaks, object directory | A read-only .git breaks the leak scan | graph/knowledge/ci-scripts.md § K-ci-064 |
-| K-ci-065 | while read, stdin, docker compose run, one step, green | A loop `while read` loses its other rounds when a command in it reads the input | graph/knowledge/ci-scripts.md § K-ci-065 |
-| K-ci-066 | MAKEFILES, MAKEFLAGS, env -i, allowed variables, BASH_FUNC | `MAKEFILES` turns a failing make target green | graph/knowledge/ci-scripts.md § K-ci-066 |
-| K-ci-067 | git merge, exit code, 128, identity, gpgsign, shallow | `git merge` ends with 1 only for a conflict | graph/knowledge/ci-scripts.md § K-ci-067 |
 | K-ci-068 | change a CI script, workflow, force push, .mailmap, GNUmakefile, python3 -m, rust-toolchain, diff-tree, renames, bypass, RUSTFLAGS, MAKEFLAGS, SHELLOPTS, GITHUB_ENV, build.rs, llvm-cov | Thirty small traps of the CI core are already held by its tests | graph/knowledge/ci-scripts.md § K-ci-068 |
-| K-ci-069 | cp, link, symlink, overwrite, checkout of a stranger | `cp file target` follows a link at the target and in its folders | graph/knowledge/ci-scripts.md § K-ci-069 |
-| K-ci-070 | env -i, argv, /proc, cmdline, proxy, password | `env -i NAME=value program` shows every value in the list of processes | graph/knowledge/ci-scripts.md § K-ci-070 |
-| K-ci-071 | wait, process substitution, mapfile, flaky, fails by chance | `wait $!` after `mapfile < <(program)` can fail although the program ended well | graph/knowledge/ci-scripts.md § K-ci-071 |
 | K-ci-072 | make ci, local CI, whole CI, docker, proxy, worker machine, CI_DOCKERFILE | `make ci` of barpraza-server: how to run it, and what it does not do | graph/knowledge/ci-scripts.md § K-ci-072 |
 | K-ci-073 | gitleaks, fingerprint, .gitleaksignore, shallow clone, depth | A fingerprint from a shallow clone names the wrong commit | graph/knowledge/ci-scripts.md § K-ci-073 |
 | K-ci-074 | prettier, npx, prettierrc, node_modules, foreign code, ENOTEMPTY, list paragraph | Prettier by npx runs code of the branch, and prints source lines | graph/knowledge/ci-scripts.md § K-ci-074 |
