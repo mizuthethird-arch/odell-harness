@@ -24,3 +24,4 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-918 | The recipe for `make ci` behind the proxy as two files in agents/tools/ with a test, in place of text to copy (auditors, builders) | medium | low | queued |
 | t-917 | T003 finish: the request id for the handler and the decided rows of the log lines | - | - | done |
 | t-919 | T006: workers that survive a panic | high | medium | queued |
+| t-920 | The hook and the tests of the installer without GIT_DIR: in a linked worktree they set core.bare in the shared config (old fault, found at t-904) | medium | low | queued |

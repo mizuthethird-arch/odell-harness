@@ -58,7 +58,7 @@
 ## K-tool-012 — With `GIT_DIR` set, `git -C <copy>` works on the other repository
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: attacker of the plan of t-907, run with git, bash and make
-- Detail: Git sets it in hooks. A checkout in the copy changed the repository of the caller. Unset every `GIT_*` before the first git command.
+- Detail: Git sets it in hooks. A checkout in the copy changed the repository of the caller. Unset every `GIT_*` before the first git command. In a linked worktree the hook of the harness set `core.bare = true` in the shared config this way (t-920).
 
 ## K-tool-013 — Hooks of the caller run in every clone
 - Status: PROVEN

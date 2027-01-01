@@ -38,7 +38,7 @@
 ## K-ci-053 — Inside `$( a; b )` bash goes on when `a` fails, also under `set -euo pipefail`
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: test writer 2 of t-911, a failed call of git left ci-guards.sh green
-- Detail: the same holds for `<<< "$(git ...)"`. Join the calls with `&&`, or read each one into a variable of its own first.
+- Detail: the same holds for `<<< "$(git ...)"`. Join the calls with `&&`, or read each one into a variable of its own first. `if step_x; then` switches `set -e` off inside of step_x in the same way: a wrong sha256 did not stop it (t-904). Start the step as a program of its own.
 
 ## K-ci-055 — A failing test can print the very line that a script looks for in the same output
 - Status: PROVEN
@@ -124,3 +124,13 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: t-907, six real runs
 - Detail: On a worker machine of the cloud follow agents/factory/tasks/t-907-proxy-recipe.md (about 7 minutes, one run at a time). Only the last line `green: …` proves a run. It does not apply an `env:` line of a workflow step, and the workspace image has no program `kill`.
+
+## K-ci-073 — A fingerprint of gitleaks from a shallow clone names the wrong commit
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: builder of t-904
+- Detail: old content counts for the commit at the edge of the clone. Run `git fetch --unshallow` before a line goes into `.gitleaksignore`.
+
+## K-ci-074 — Prettier by npx runs code of the branch, and prints source lines
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: security step of t-904, Prettier 3.10.3
+- Detail: `.prettierrc.cjs` in any folder runs, and `node_modules/prettier` of the same version takes the place of the registry. A syntax error prints the line, with a secret in it. Outside of backticks Prettier turns `A_B … A_` into `A*B … A*`, and it pulls a paragraph right behind a list into the last item. Two npx runs at once with an empty cache clash (`ENOTEMPTY`).

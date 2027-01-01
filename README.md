@@ -198,6 +198,7 @@ This section lists what is **not** enforced by code yet. It is kept honest on pu
 - **Round caps are not enforced in code.** The two-round limit on attack steps depends on the Coordinator.
 - **The Lean check is not a pipeline step.** It runs from `factory.py report`, from the pre-commit hook and from the step `graph` of the CI.
 - **The pre-commit hook protects only clones that set `core.hooksPath`.** Other clones are unprotected until the setting is applied.
+- **`ci.sh` and the hook run code of the branch.** Run neither of them, and make no commit, on the branch of a stranger on a machine that holds keys. Read its changes first, or let GitHub run it.
 - **The blueprint gate checks only part of the design.** Attempt ladders, hidden tests, coverage and the docker-only rule are not enforced by `blueprint.py`. See `agents/blueprint/README.md`.
 
 When one of these is fixed in code, remove it from this list in the same change.

@@ -131,6 +131,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-070 | env -i, argv, /proc, cmdline, proxy, password | `env -i NAME=value program` shows every value in the list of processes | graph/knowledge/ci-scripts.md § K-ci-070 |
 | K-ci-071 | wait, process substitution, mapfile, flaky, fails by chance | `wait $!` after `mapfile < <(program)` can fail although the program ended well | graph/knowledge/ci-scripts.md § K-ci-071 |
 | K-ci-072 | make ci, local CI, whole CI, docker, proxy, worker machine, CI_DOCKERFILE | `make ci` of barpraza-server: how to run it, and what it does not do | graph/knowledge/ci-scripts.md § K-ci-072 |
+| K-ci-073 | gitleaks, fingerprint, .gitleaksignore, shallow clone, depth | A fingerprint from a shallow clone names the wrong commit | graph/knowledge/ci-scripts.md § K-ci-073 |
+| K-ci-074 | prettier, npx, prettierrc, node_modules, foreign code, ENOTEMPTY, list paragraph | Prettier by npx runs code of the branch, and prints source lines | graph/knowledge/ci-scripts.md § K-ci-074 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |

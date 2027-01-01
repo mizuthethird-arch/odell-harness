@@ -98,7 +98,7 @@
 ## K-ci-029 — The default rules of gitleaks skip some paths
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: sixth spec attacker of the CI core
-- Detail: svg, pdf, bin, node_modules and foreign lock files: a key there gives `no leaks found`.
+- Detail: svg, pdf, bin, node_modules and foreign lock files: a key there gives `no leaks found`. In the mode `git` it also misses commit messages, file names, UTF-16 and gzip (8.30.1, security step of t-904).
 
 ## K-ci-031 — Doc-tests print a result line without a Running line
 - Status: PROVEN
