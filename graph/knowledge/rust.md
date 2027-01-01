@@ -24,3 +24,8 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: auditor of T019
 - Detail: without TLS the first login of a new server is refused.
+
+## K-rust-006 — The error text of serde_json can show the value that it refused
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: test writer 2 of t-916
+- Detail: never pass it on when the file holds a secret. Say only which file is wrong.

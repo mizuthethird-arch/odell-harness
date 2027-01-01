@@ -114,3 +114,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: auditor 1 of t-913, the first planted test proved nothing
 - Detail: with one thread libtest writes `test <name> ... ` without a line end. So a planted `TOTAL` was never the first word of its line. Print `\n` first, and look at the output.
+
+## K-test-024 — A marker text shows that a file was not written again
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: test writer 2 of t-916, the wrong solution "SQL first" was noticed by 7 tests
+- Detail: the program can write the same text again, so equal content proves nothing. Put a text of your own into the file before the run.

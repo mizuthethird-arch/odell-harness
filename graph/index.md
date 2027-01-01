@@ -23,6 +23,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-test-writer-006 | table test, rows, first fault, seen red | A new row behind red rows is not seen red | graph/agents/test-writer.md § R-test-writer-006 |
 | R-test-writer-007 | stand-in, find, two searches, hidden failure | Let a stand-in fail one search at a time | graph/agents/test-writer.md § R-test-writer-007 |
 | R-test-writer-008 | planted fault, mutation, wrong solution, message | A wrong solution is wrong in one point only | graph/agents/test-writer.md § R-test-writer-008 |
+| R-test-writer-009 | table test, first red row, collect, assert once | Collect the faults of a table and assert once at the end | graph/agents/test-writer.md § R-test-writer-009 |
+| R-test-writer-010 | other library, port of tests, compare old and new, planted faults | Run the old and the new test file on the same planted faults | graph/agents/test-writer.md § R-test-writer-010 |
 | R-auditor-001 | regression, second round, compare | Compare with the version before, not only with the original | graph/agents/auditor.md § R-auditor-001 |
 | R-auditor-002 | planted fault, red for the wrong reason, log | Read the log of a planted red before you count it | graph/agents/auditor.md § R-auditor-002 |
 | R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
@@ -132,6 +134,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
 | K-rust-004 | yaml, anchor, RUSTSEC-2024-0449, saphyr | serde_yaml_ng has no repeated anchors and an advisory | graph/knowledge/rust.md § K-rust-004 |
 | K-rust-005 | sqlx, mysql, login refused, tls | sqlx needs tls-rustls for a fresh MySQL 8.4 | graph/knowledge/rust.md § K-rust-005 |
+| K-rust-006 | serde_json, error text, secret, leak | The error text of serde_json can show the value that it refused | graph/knowledge/rust.md § K-rust-006 |
 | K-test-001 | false green, table test, overlap, mutant | A test is green because another rule hides the fault | graph/knowledge/testing.md § K-test-001 |
 | K-test-002 | type, number, list, null, false green | A secret is not always a text | graph/knowledge/testing.md § K-test-002 |
 | K-test-003 | contains, exact, assertion, weakened | contains(..) hides noise and doubled output | graph/knowledge/testing.md § K-test-003 |
@@ -155,6 +158,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-021 | last, first, loop, state, reset, entry before | A rule about the last one needs one before and one behind | graph/knowledge/testing.md § K-test-021 |
 | K-test-022 | left out, not called, stand-in, calls, hidden output | "Left out" is proven by the calls, not by the text | graph/knowledge/testing.md § K-test-022 |
 | K-test-023 | libtest, printed line, planted output, nocapture, line end | A line that a test prints itself needs a line end before it | graph/knowledge/testing.md § K-test-023 |
+| K-test-024 | file unchanged, marker, same content, written again | A marker text shows that a file was not written again | graph/knowledge/testing.md § K-test-024 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |

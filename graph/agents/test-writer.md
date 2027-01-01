@@ -39,3 +39,13 @@
 - Hit: 2027-01-01 · By: test writer 3 of t-913
 - Situation: a planted fault broke a second rule too, and the test noticed it for that one.
 - Lesson: read the message of the red test. It must name the rule that you broke.
+
+## R-test-writer-009 — Collect the faults of a table and assert once at the end
+- Hit: 2027-01-01 · By: test writer 2 of t-916
+- Situation: a table that stops at its first red row hides the rows behind it (R-test-writer-006).
+- Lesson: gather one line for each faulty row, and assert that the list is empty. 61 rows were seen red in one run.
+
+## R-test-writer-010 — To change the library of a test, run the old and the new file on the same planted faults
+- Hit: 2027-01-01 · By: test writer 1 of t-916
+- Situation: 16 tests moved from one YAML reader to another.
+- Lesson: compare which tests are red. 29 faults showed in one second that no check got lost.
