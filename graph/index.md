@@ -126,6 +126,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-068 | change a CI script, workflow, force push, .mailmap, GNUmakefile, python3 -m, rust-toolchain, diff-tree, renames | Fourteen small traps of the CI core are already held by its tests | graph/knowledge/ci-scripts.md § K-ci-068 |
 | K-ci-069 | cp, link, symlink, overwrite, checkout of a stranger | `cp file target` follows a link at the target and in its folders | graph/knowledge/ci-scripts.md § K-ci-069 |
 | K-ci-070 | env -i, argv, /proc, cmdline, proxy, password | `env -i NAME=value program` shows every value in the list of processes | graph/knowledge/ci-scripts.md § K-ci-070 |
+| K-ci-071 | wait, process substitution, mapfile, flaky, fails by chance | `wait $!` after `mapfile < <(program)` can fail although the program ended well | graph/knowledge/ci-scripts.md § K-ci-071 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |

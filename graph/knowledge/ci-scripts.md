@@ -114,3 +114,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: security check of t-907
 - Detail: Give `env` only names, as `--unset=<name>`, and let the allowed variables be inherited. Read the names from `env -0`: it also shows `SHELLOPTS`, exported functions and names that bash cannot use. Compare whole names, or `PATH HOME` gets through.
+
+## K-ci-071 — `wait $!` after `mapfile < <(program)` can fail although the program ended well
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: test writer 5 of t-907, 3 of 6000 runs, bash 5.2.21
+- Detail: a script stops now and then for no reason. Write the output into a file, check the exit code, then read the file. A rare red test is a reason to run the suite a hundred times, not to start it again.
