@@ -56,6 +56,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-tool-006 | mount, tmpfs, missing folder, root, gitkeep, compose run --volume | A mount over a missing folder leaves a folder of root on the host | graph/knowledge/tool.md § K-tool-006 |
 | K-tool-007 | mysqladmin ping, health check, wrong password | `mysqladmin ping` ends with 0 even with a wrong password | graph/knowledge/tool.md § K-tool-007 |
 | K-tool-008 | cargo-registry, volume, user number, permission denied | A volume of cargo that one user filled is closed to another | graph/knowledge/tool.md § K-tool-008 |
+| K-tool-009 | make, exit code, 2, script ends with 1 | make turns every failing script into the exit code 2 | graph/knowledge/tool.md § K-tool-009 |
+| K-tool-010 | git add, gitkeep, ignored folder, ls-files, tmpfs | `git add -A` leaves out a file in an ignored folder without a word | graph/knowledge/tool.md § K-tool-010 |
 | K-barpraza-001 | barpraza, every task, standing rule, Cargo.toml, mod line, threads, Debug, secret, E0432, E0433 | Standing rules for every task | graph/knowledge/barpraza.md § K-barpraza-001 |
 | K-barpraza-002 | barpraza, kernel, config, errors, logging, workers, request id, T002, T003, T004, T005, T006, T007, T009 | Corrections of the kernel tasks T002 to T009 | graph/knowledge/barpraza.md § K-barpraza-002 |
 | K-barpraza-003 | barpraza, contracts, openapi, asyncapi, events, saphyr, T010, T011, T012, T017 | Corrections of the contract tasks T010 to T018 | graph/knowledge/barpraza.md § K-barpraza-003 |

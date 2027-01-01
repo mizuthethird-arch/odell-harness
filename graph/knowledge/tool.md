@@ -39,3 +39,13 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: researcher of t-916, `make lint` as 1001 after 1000
 - Detail: every container that uses the volume cargo-registry runs with the same number.
+
+## K-tool-009 — make turns every failing script into the exit code 2
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker of the plan of t-916
+- Detail: a sheet says whose number it means. A test through make that waits for 1 is red forever.
+
+## K-tool-010 — `git add -A` leaves out a file in an ignored folder without a word
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker of the plan of t-916, secrets/.gitkeep
+- Detail: use `git add -f`, and let a test ask `git ls-files`. A tmpfs over the folder hides the file in the container too, so a test never asks the disk.
