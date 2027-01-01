@@ -104,3 +104,13 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: t-037, t-911, t-913
 - Detail: read graph/archive/ci-core.md before a change of `scripts/make/ci/` or of the workflow. It holds the numbers 003, 005, 009, 011, 017, 019, 023, 025, 028, 030, 041, 046, 054, 056.
+
+## K-ci-069 — `cp file target` follows a link at the target and in its folders
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: security check of t-907
+- Detail: In a checkout of a stranger compare `realpath -m` of the target with the expected path first.
+
+## K-ci-070 — `env -i NAME=value program` shows every value in the list of processes
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: security check of t-907
+- Detail: Give `env` only names, as `--unset=<name>`, and let the allowed variables be inherited.
