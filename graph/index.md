@@ -133,6 +133,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-017 | range, max-count, limit, long | A range that only grows needs a planted one longer than any round limit | graph/knowledge/testing.md § K-test-017 |
 | K-test-018 | broken bytes, commit message, i18n.commitEncoding | git repairs broken bytes of a commit message by itself | graph/knowledge/testing.md § K-test-018 |
 | K-test-019 | retry, stand-in, once | A planted fault that is used up after one use also catches every retry | graph/knowledge/testing.md § K-test-019 |
+| K-test-020 | exit code, bad output, table test, find -L, mutant | A table of bad outputs with one exit code proves only the exit code | graph/knowledge/testing.md § K-test-020 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |

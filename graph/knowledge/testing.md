@@ -94,3 +94,8 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: tester 4 of t-037
 - Detail: the stand-in fails at its first call and is good at the second; a script that tries again turns green and is found.
+
+## K-test-020 — A table of bad outputs that all end with one exit code proves only the exit code
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: auditor 2 of t-911
+- Detail: the check of the output was removed and no test noticed, because each bad output came with exit 2. Plant each bad output with exit 0 too. In the same way a link to a file does not prove `find -L`; only a linked folder does.
