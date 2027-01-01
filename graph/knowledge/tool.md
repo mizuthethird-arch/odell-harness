@@ -24,3 +24,18 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: pull request 350, saved twice without the line and read back
 - Detail: no setting for it is documented. GitHub also shows the app through which it was sent. Only an edit of the Owner in the browser keeps the line away (pull request 346). Agents write no such line themselves, and nobody saves the text again after the Owner has edited it. The official setting `attribution` in `.claude/settings.json` turns off only what the tool itself writes (commit trailer, session link, its own text in a pull request); the line of the cloud still came on pull request 352, opened from a session that had read the setting. A pull request that is opened outside the cloud does not pass through it.
+
+## K-tool-006 — A mount over a missing folder inside the mounted repository leaves a folder of root on the host
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: researcher of t-916, compose 5.8.1
+- Detail: a committed `.gitkeep` prevents it. `docker compose run --volume` replaces a tmpfs in the long form under `volumes`, and ends in "Duplicate mount point" with the short key `tmpfs:`.
+
+## K-tool-007 — `mysqladmin ping` ends with 0 even with a wrong password
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: researcher of t-916: healthy container, 0 of 41 logins
+- Detail: a health check that proves the login is `mysql -h 127.0.0.1 -uroot -e "select 1"`.
+
+## K-tool-008 — A volume of cargo that one user number filled is closed to another number
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: researcher of t-916, `make lint` as 1001 after 1000
+- Detail: every container that uses the volume cargo-registry runs with the same number.

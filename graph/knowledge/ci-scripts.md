@@ -94,3 +94,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: security check of t-913, planted folder name
 - Detail: check a name for letters, digits, `_` and `-` before it goes to make. Repair: t-914.
+
+## K-ci-064 — `git log --remerge-diff` writes into .git/objects, so a read-only .git breaks the leak scan
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: researcher of t-916, 120 commits scanned after the repair
+- Detail: in ci-leaks.sh export `GIT_ALTERNATE_OBJECT_DIRECTORIES=$PWD/.git/objects` and `GIT_OBJECT_DIRECTORY=$(mktemp -d)`. Mount .git in the long form with `create_host_path: false`. `--volume …:rw` does not lift a read-only mount.
