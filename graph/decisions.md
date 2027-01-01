@@ -117,5 +117,5 @@ Format:
 ## D-018 — No check on merged code
 - Date: 2027-01-01 · By: Owner ("no attack after merged code, if we merge it is because it's good")
 - Why: a check after the merge means that the merge came too early.
-- How: RULES.md rule 20. T001, T002, T010 and T019 get no late attackers and no late auditor any more. t-913 is parked.
+- How: RULES.md rule 20. T001, T002, T010 and T019 get no late attackers and no late auditor any more. t-913 is finished first: its checks run on its own branch, before its merge.
 - Supersedes: the late checks of T001, T002, T010 and T019 in agents/coordinator/memory.md.
