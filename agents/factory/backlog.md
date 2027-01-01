@@ -9,7 +9,7 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-901 | factory.py refuses a gate without the graph entries of the step | high | low | queued |
 | t-902 | store a worker report in its run and close a merged task (atoms, issue, page state) by script | high | medium | queued |
 | t-903 | check a harness commit before the push: address, attribution, personal data, graph lint | medium | low | queued |
-| t-904 | CI of the harness itself: tests, graph lint, format with Prettier, commit check, leak scan | high | medium | active |
+| t-904 | CI of the harness itself: tests, graph lint, format with Prettier, commit check, leak scan | high | medium | done |
 | t-905 | Prettier and a JavaScript lint for the web files, JSON, YAML and Markdown of barpraza-server, as steps of its job `ci` | medium | low | queued |
 | t-906 | a runner for broken rules: file, old text, new text, tests -> red or GREEN, in a clean copy without target/ | high | low | queued |
 | t-908 | compare the old and the new scrub() on random texts and list what only the new one shows | medium | low | queued |
@@ -23,5 +23,5 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-907 | make ci: every step of the workflow in Docker on the own machine, on the merge with dev | - | - | done |
 | t-918 | The recipe for `make ci` behind the proxy as two files in agents/tools/ with a test, in place of text to copy (auditors, builders) | medium | low | queued |
 | t-917 | T003 finish: the request id for the handler and the decided rows of the log lines | - | - | done |
-| t-919 | T006: workers that survive a panic | high | medium | queued |
+| t-919 | T006: workers that survive a panic | high | medium | active |
 | t-920 | The hook and the tests of the installer without GIT_DIR: in a linked worktree they set core.bare in the shared config (old fault, found at t-904) | medium | low | queued |

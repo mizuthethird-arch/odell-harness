@@ -28,14 +28,15 @@ The agent edits this. "close session" adds a dated entry.
 
 **Order of the work**
 
-1. t-904 CI of this harness, at work since 11:00 UTC.
-2. Product first: t-919 (T006 workers, sheet ready), T012, then T011, T013 to T016, T018, T020, T030, T031. T042 closes the phase with a pull request dev -> main.
+1. t-919 (T006 workers), at work since 12:10 UTC.
+2. Product first: T012, then T011, T013 to T016, T018, T020, T030, T031. T042 closes the phase with a pull request dev -> main.
 3. Scripts in between, one after two product tasks at most: t-905 Prettier, t-918, t-902, t-901, t-906, t-914.
 4. In one batch later: a plan author works the lines of graph/knowledge/barpraza.md into the plan, then the issues and the page are made anew.
 
 **How things are done here**
 
 - Closing a task: `python3 blueprint/tools/sync.py tick <atom>` and `complete <task>`, then the state file goes to the page's database, and it is read back.
+- Harness: `agents/tools/ci.sh` before each push, all five steps ok; the check `ci` runs on each push (t-904). Documents pass `npx prettier@3.10.3 --write <file>`.
 - Merge: R-coordinator and S-002. A merge commit made here with the noreply address, pushed to `dev`; GitHub then marks the pull request as merged. Never the button: it writes the private address of the account.
 - The logs of GitHub Actions are not readable from here; `commits/<sha>/check-runs` and the annotations are.
 - A worker can push only its own branch. A message to a worker at work arrives after its turn. Never interrupt one.
