@@ -18,6 +18,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-test-writer-003 | too strict, second solution, style | Build a second correct solution in another style | graph/agents/test-writer.md § R-test-writer-003 |
 | R-test-writer-004 | git config, author, committer, export, address, commit | Set author and committer in the git config of the checkout | graph/agents/test-writer.md § R-test-writer-004 |
 | R-test-writer-005 | planted repository, copied script, exclude, red for the wrong reason | Keep the scripts of a planted run out of the planted commits | graph/agents/test-writer.md § R-test-writer-005 |
+| R-test-writer-006 | table test, rows, first fault, seen red | A new row behind red rows is not seen red | graph/agents/test-writer.md § R-test-writer-006 |
 | R-auditor-001 | regression, second round, compare | Compare with the version before, not only with the original | graph/agents/auditor.md § R-auditor-001 |
 | R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
 | R-attacker-002 | spec, interface, guess, tester and builder | Walk through the sheet as two strangers | graph/agents/attacker.md § R-attacker-002 |

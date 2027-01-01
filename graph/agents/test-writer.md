@@ -24,3 +24,8 @@
 - Hit: 2027-01-01 · By: test writer 2 of t-911
 - Situation: each run copies the real scripts into the planted repository; the next planted commit took them in, and the test was red for the wrong reason.
 - Lesson: name them in `.git/info/exclude` of the planted repository, and read the message of each red test.
+
+## R-test-writer-006 — A new row behind red rows is not seen red
+- Hit: 2027-01-01 · By: test writer 3 of t-911
+- Situation: a table test stops at its first fault, so new rows behind it never ran.
+- Lesson: run each new row alone in a scratch copy and read its own message.
