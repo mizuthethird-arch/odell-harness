@@ -29,6 +29,7 @@ What the build taught about the plan. The number in front is the one of the Coor
   - (49) T003, limits known and accepted: field names pass, tokens, sid, session; "password is x"; Token("x"); https://TOKEN@host.
   - (33) T004: opens the OpenTelemetry span of each request (T003 only reads the active one); may write logging.rs for that if telemetry.rs is not enough.
   - (50) T004: repeat the ledger case "lines sent to OpenTelemetry carry no secret of a request that fails" with a real exporter (bearer, cookie, identity header, ?token= in the url), not only a top-level password.
+  - (58) T003/T004: the ledger row logging-redaction #17 moves to T004 (real exporter); in T003 its test is now every_writer_gets_the_scrubbed_line_of_a_request_that_fails.
   - (51) T003/T009: the request id of the layer is a RequestId in the request extensions; T009 and the audit read it from there.
   - (35) T006: 13 tests instead of 4. Rules added by Kai: (b) after a panic a worker pauses 1 s like after an ended round; (c) two rounds of one worker never overlap, abort ends its round too; (d) guarded() keeps the text of a panic out of stderr. (a) error.rs gets a way to read the cause (T006 may write it), T026 uses it for last_error. (e) auditor and T038: all locks go through lock().
   - (44) T003 proofs: 9, 22, 28. T006: 18. A worker that panics: the pause counts as stopped, and each panic counts for "more than 3 restarts in a minute", so readiness (T007) sees it.
