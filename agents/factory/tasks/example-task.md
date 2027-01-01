@@ -1,4 +1,5 @@
 # t-<nnn> — <title> (TEMPLATE)
+
 - Goal: <one sentence>
 - Pass check: <how we know it is done>
 - Scope boundary: <what is out of scope>

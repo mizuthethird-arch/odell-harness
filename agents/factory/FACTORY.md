@@ -1,9 +1,11 @@
 # The Factory
+
 `<company-name>` is a software factory: it takes tasks from a backlog and ships verified, merged code with almost no human in the loop. The Owner states goals and rules; the factory states everything else.
 
 **Values, in order: reliability > verification > zero-waste > speed.** A slower shipment that cannot be wrong beats a fast one that might be. Speed is a side effect of graph caching and of never redoing work, never of skipped checks. One agent runs at a time (RULES.md rule 24); concurrency is not a value here.
 
 ## The factory loop (autonomous)
+
 ```
 ┌→ 1. INTAKE    read agents/factory/backlog.md; pick the next task (value/risk order)
 │  2. SPEC      Coordinator writes the atomic task spec + pass check;
@@ -22,9 +24,11 @@
 ```
 
 ## Autonomy contract
+
 The factory decides **alone**: task decomposition, agent counts within caps, model routing, research topics, test design, fix iterations, retries inside a step, pruning.
 
 The factory **stops and escalates** only for (RULES.md rule 2):
+
 - money (purchases, paid credits),
 - installing software or new dependencies,
 - security-sensitive decisions (secrets, network, deletion from outside),
@@ -34,18 +38,21 @@ The factory **stops and escalates** only for (RULES.md rule 2):
 Everything else is decided, logged, and reported after the fact in one line.
 
 ## Zero-waste data contract
+
 1. **Generate:** every phase writes to `temp-data/runs/<task-id>/` only (research drafts, attack findings, audit docs). Runs are ephemeral by design.
 2. **Distill:** after merge, the Coordinator extracts what generalizes — verified facts, traps, error signatures, skills, decisions — into `graph/` entries with routing lines and proof. A run that produced no graph entries produced no durable value; say so in the log line.
 3. **Prune:** delete the run directory — only after the distill gate passed. `prune <id> "<distilled entry ids | no durable value>"` writes the DONE line; the tool never claims distillation it did not see. The graph is the only survivor. Re-deriving from a pruned run is impossible by design — that is the point.
 4. **Cache:** the distilled Research Brief is indexed as `K-brief-<n>` in `graph/knowledge/briefs.md` with status and verified date, so the next similar task **skips research entirely** (PIPELINE.md fast path). The Coordinator owns expiry: a brief older than 90 days is full research. The factory gets faster the more it ships; waste never accumulates.
 
 ## Roles in the loop
+
 - **the Owner (Human/Owner):** goals, rules, reversals. Nothing else.
 - **Kai (Coordinator):** drives the loop, writes specs and briefs, routes attacks, counts builders, judges gates, distills. Writes no code. Runs **one agent at a time** (RULES.md rule 24): spawn, receive report, next.
 - **Pipeline agents** (`agents/<role>/AGENT.md`): researchers, attackers, test writers, lean testers, builders, auditors, reviewer. Hired per LIFECYCLE.md, memoryless per PROTOCOL.md §2, struck and fired per LIFECYCLE.md §3–4.
 - **Graph + tools:** `graph/` is the factory's memory; `agents/tools/factory.py` drives the queue and gates; `agents/tools/graph.py` routes knowledge.
 
 ## Directory map
+
 ```
 agents/factory/
   FACTORY.md          this file — the operating manual
@@ -70,6 +77,7 @@ run folder" rule scopes to non-source artifacts: research drafts, attack finding
 docs.
 
 ## Starting / stopping
+
 - **Start:** `python3 agents/tools/factory.py next` → spec complete (goal, pass check, scope, project, task-type)? → run the pipeline per spec and task type.
 - **Pause:** the backlog is the state. Anything unfinished lives in `temp-data/runs/<id>/state.json`; a new session resumes from the recorded phase, memoryless.
 - **Health:** `python3 agents/tools/factory.py report` — queue depth, active runs, gate status, strikes, miss gaps, graph lint. Run it at every session start.

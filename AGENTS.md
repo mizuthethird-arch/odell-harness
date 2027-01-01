@@ -1,4 +1,5 @@
 # Company context file
+
 This folder is the company `<company-name>`.
 
 - The operating rules live in `RULES.md` — read it in full before any task.

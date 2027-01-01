@@ -1,6 +1,8 @@
 # Done log (TEMPLATE)
+
 Append-only. One line per shipped task: `<date> <id> <title> — <what was distilled into the graph, or "no durable value">`.
 The Owner reads exceptions here, not steps (agents/factory/FACTORY.md).
+
 - 2026-01-01 t-001 example task — EXAMPLE line, replace with a real one
 - 2026-12-31 T001 barpraza-server: workspace and tools — K-tool-001; attackers and second auditor still open (D-002)
 - 2026-12-31 T002 barpraza-server: configuration of the kernel — no durable value; attackers and second auditor still open (D-002)

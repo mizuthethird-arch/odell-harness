@@ -1,4 +1,5 @@
 # example-project (TEMPLATE)
+
 - Repo: <url, or "local only">
 - Status: <active | parked | done>
 - Purpose: <one sentence on what the project is>

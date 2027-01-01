@@ -1,4 +1,5 @@
 # `make ci` on a worker machine of the cloud (behind its proxy)
+
 Written by the builder of t-907, run from start to end by auditor 1 of t-907 (2027-01-01). Status: PROVEN.
 
 Start `dockerd` as root from a shell that has `HTTPS_PROXY`. Put both files in one folder and run `bash prepare.sh <branch>` as root. Then: `cd /srv/ci/clone && /srv/ci/as-1001.sh make ci`.
@@ -6,6 +7,7 @@ Start `dockerd` as root from a shell that has `HTTPS_PROXY`. Put both files in o
 I ran the parts of `prepare.sh`, but not the final file from start to end. `/srv/ci/clone` must not exist before.
 
 `relay.py`:
+
 ```python
 import asyncio, sys
 
@@ -35,6 +37,7 @@ asyncio.run(main())
 ```
 
 `prepare.sh`:
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
@@ -93,6 +96,7 @@ chmod 644 "$base/proxy.Dockerfile"
 ```
 
 ## Notes of the auditor who ran it as it is written (2027-01-01, PROVEN)
+
 - Before it: `setsid dockerd > <log> 2>&1 < /dev/null &` and wait until `docker version` answers.
 - After it: the relay and dockerd go on until the machine is gone.
 - A second clone: `/srv/ci/as-1001.sh git clone …` into a folder that belongs to 1001, then `/srv/ci/as-1001.sh make ci` there. Only one run at a time.

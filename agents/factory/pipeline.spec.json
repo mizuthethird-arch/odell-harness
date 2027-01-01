@@ -1,12 +1,7 @@
 {
   "version": "2.1",
   "system": "software factory",
-  "values": [
-    "reliability",
-    "verification",
-    "zero-waste",
-    "speed"
-  ],
+  "values": ["reliability", "verification", "zero-waste", "speed"],
   "manual": [
     "agents/agents/factory/FACTORY.md",
     "agents/PIPELINE.md",
@@ -116,10 +111,7 @@
     {
       "id": "audit",
       "agents": 2,
-      "focus": [
-        "code-quality-and-standards",
-        "test-honesty"
-      ],
+      "focus": ["code-quality-and-standards", "test-honesty"],
       "input": "source + tests",
       "output": "temp-data/temp-data/runs/<task-id>/audit.md",
       "gate": "both auditors pass clean with zero findings; a test passing for the wrong reason is a rejected test even if green",

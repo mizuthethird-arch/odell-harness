@@ -99,12 +99,12 @@ An agent is not expected to remember the company. The company remembers for it, 
 
 **The rule:** never load more than the current step needs. Identity is always loaded. Knowledge is fetched per step, within a budget.
 
-| Tier | What | When | Cap |
-|---|---|---|---|
-| **L0 Identity** | `RULES.md`, `agents/PROTOCOL.md`, `agents/LIFECYCLE.md`, the role's `AGENT.md` | Always, at start | small and fixed |
-| **L1 Index** | `graph/index.md` | Once per task, to route | 200 lines |
-| **L2 Detail** | `graph/skills/`, `graph/knowledge/`, `graph/decisions.md`, `graph/agents/<role>.md` | Per fetch, by id or section | 5 entries, about 150 lines per step |
-| **L3 Archive** | `graph/archive/` | Only when L1 or L2 point there | uncapped, rarely read |
+| Tier            | What                                                                                | When                           | Cap                                 |
+| --------------- | ----------------------------------------------------------------------------------- | ------------------------------ | ----------------------------------- |
+| **L0 Identity** | `RULES.md`, `agents/PROTOCOL.md`, `agents/LIFECYCLE.md`, the role's `AGENT.md`      | Always, at start               | small and fixed                     |
+| **L1 Index**    | `graph/index.md`                                                                    | Once per task, to route        | 200 lines                           |
+| **L2 Detail**   | `graph/skills/`, `graph/knowledge/`, `graph/decisions.md`, `graph/agents/<role>.md` | Per fetch, by id or section    | 5 entries, about 150 lines per step |
+| **L3 Archive**  | `graph/archive/`                                                                    | Only when L1 or L2 point there | uncapped, rarely read               |
 
 **How a fetch works.** The agent reads the index once and routes by two keys: the words the next agent will type (for example "import" or "pdf") and the error text it is about to see (for example "E0601"). Errors are how memoryless agents search, so routing lines must match them. The agent then fetches only the matching section. If nothing matches, it searches with `graph.py search`, derives the fact, writes it back, and logs a miss.
 
@@ -127,18 +127,18 @@ The index improves from real failures, not guesses.
 
 **Code tasks** run these steps in order:
 
-| # | Step | Actor | Gate |
-|---|---|---|---|
-| 1 | spec | Coordinator | task file has Goal, Pass check, Scope boundary, project, task-type |
-| 2 | research | 5 researchers | 5 contributions merged, each claim sourced and labelled |
-| 3 | attack-research | 2 attackers, up to 2 rounds | brief complete; every finding repaired or named as open |
-| 4 | tests | test writer | tests written first (TDD) |
-| 5 | attack-tests | attackers | tests attacked before any code exists |
-| 6 | build | builder | tests pass |
-| 7 | audit | auditor | `verdict: PASS` and no `verdict: FAIL` |
-| 8 | security | security specialist | `verdict: PASS` and no `verdict: FAIL` |
-| 9 | review-merge | reviewer | pull request checked and merged |
-| 10 | distill-prune | Coordinator | useful findings written to the graph, workspace pruned |
+| #   | Step            | Actor                       | Gate                                                               |
+| --- | --------------- | --------------------------- | ------------------------------------------------------------------ |
+| 1   | spec            | Coordinator                 | task file has Goal, Pass check, Scope boundary, project, task-type |
+| 2   | research        | 5 researchers               | 5 contributions merged, each claim sourced and labelled            |
+| 3   | attack-research | 2 attackers, up to 2 rounds | brief complete; every finding repaired or named as open            |
+| 4   | tests           | test writer                 | tests written first (TDD)                                          |
+| 5   | attack-tests    | attackers                   | tests attacked before any code exists                              |
+| 6   | build           | builder                     | tests pass                                                         |
+| 7   | audit           | auditor                     | `verdict: PASS` and no `verdict: FAIL`                             |
+| 8   | security        | security specialist         | `verdict: PASS` and no `verdict: FAIL`                             |
+| 9   | review-merge    | reviewer                    | pull request checked and merged                                    |
+| 10  | distill-prune   | Coordinator                 | useful findings written to the graph, workspace pruned             |
 
 **Non-code tasks** (research, docs, attack waves, governance) skip tests, build, pull request and merge. They run: spec, work, attack-audit, coordinator-acceptance, distill-prune-log.
 
@@ -164,19 +164,19 @@ The harness has no `projects/` requirement. A project is a separate git reposito
 
 All tools are Python 3 standard library only (RULES rule 5), except the Lean check, which calls `lean` when it is installed.
 
-| Tool | Purpose |
-|---|---|
-| `agents/tools/graph.py search <term>` | find ids, routing lines, signatures and text |
-| `agents/tools/graph.py get <id>` | print an entry and where its detail lives |
-| `agents/tools/graph.py bundle <terms> [--budget N]` | routing-only context bundle for a brief |
-| `agents/tools/graph.py miss <term> <id\|gap> <note>` | log a re-derivation to `graph/misses.log` |
-| `agents/tools/graph.py lint` | check routing lines resolve, ids are indexed, caps hold |
-| `agents/tools/install.py install / verify` | install the harness into a project, or check that an installed harness is intact |
-| `agents/tools/blueprint.py check / prompt / next / gate / status` | check an atomic plan, print the next atom's prompt, gate each atom |
-| `agents/tools/factory.py new / next / status / gate / flag / prune / report` | task queue, gates and run state |
-| `agents/tools/lean_check.py` | compile `temp-data/lean/*.lean`, reject `sorry`, check labels |
-| `agents/tools/ci.sh [step]` | run the checks of the CI: all steps with a table, or one of `tests`, `graph`, `commits`, `format`, `leaks` |
-| `agents/tools/hooks/pre-commit` | runs the tests, graph lint and Lean check before a commit |
+| Tool                                                                         | Purpose                                                                                                    |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `agents/tools/graph.py search <term>`                                        | find ids, routing lines, signatures and text                                                               |
+| `agents/tools/graph.py get <id>`                                             | print an entry and where its detail lives                                                                  |
+| `agents/tools/graph.py bundle <terms> [--budget N]`                          | routing-only context bundle for a brief                                                                    |
+| `agents/tools/graph.py miss <term> <id\|gap> <note>`                         | log a re-derivation to `graph/misses.log`                                                                  |
+| `agents/tools/graph.py lint`                                                 | check routing lines resolve, ids are indexed, caps hold                                                    |
+| `agents/tools/install.py install / verify`                                   | install the harness into a project, or check that an installed harness is intact                           |
+| `agents/tools/blueprint.py check / prompt / next / gate / status`            | check an atomic plan, print the next atom's prompt, gate each atom                                         |
+| `agents/tools/factory.py new / next / status / gate / flag / prune / report` | task queue, gates and run state                                                                            |
+| `agents/tools/lean_check.py`                                                 | compile `temp-data/lean/*.lean`, reject `sorry`, check labels                                              |
+| `agents/tools/ci.sh [step]`                                                  | run the checks of the CI: all steps with a table, or one of `tests`, `graph`, `commits`, `format`, `leaks` |
+| `agents/tools/hooks/pre-commit`                                              | runs the tests, graph lint and Lean check before a commit                                                  |
 
 The factory's gates enforce:
 
@@ -238,26 +238,26 @@ Every place that once held real data now holds a template. A template shows the 
    - a surviving research brief becomes an entry in `graph/knowledge/briefs.md`, with a row in `graph/index.md`;
    - a decision goes in `graph/decisions.md`;
    - a fact goes in `graph/knowledge/<domain>.md`, with its source and date.
-   Then `python3 agents/tools/graph.py lint` must pass.
+     Then `python3 agents/tools/graph.py lint` must pass.
 6. **Log the result.** Add one line to `agents/factory/DONE.md`, then prune the run folder with `factory.py prune t-001`.
 
-| Template | Shape for |
-|---|---|
-| `temp-data/_templates/REPORT.md` | a report and its findings |
-| `temp-data/_templates/register.md` | one report's findings register |
-| `temp-data/_templates/findings-register.md` | the durable findings record across waves |
-| `temp-data/_templates/attack-synthesis.md` | what attackers agreed on and what is disputed |
-| `temp-data/_templates/evidence/t-001.md` | one piece of evidence and how to re-check it |
-| `projects/example-project.md` | a project card, for a workspace that keeps cards |
-| `graph/index.md` | the routing table |
-| `graph/decisions.md` | a decision with its reason |
-| `graph/knowledge/example-fact.md` | one fact with its source |
-| `graph/knowledge/briefs.md` | a surviving research brief |
-| `graph/agents/coordinator.md` | a role's lived lessons |
-| `graph/misses.log` | one missed lookup |
-| `agents/factory/backlog.md` and `DONE.md` | the queue and the done log |
-| `agents/factory/tasks/example-task.md` | one task's spec |
-| `agents/<role>/record.md` | a role's hire status and strikes |
+| Template                                    | Shape for                                        |
+| ------------------------------------------- | ------------------------------------------------ |
+| `temp-data/_templates/REPORT.md`            | a report and its findings                        |
+| `temp-data/_templates/register.md`          | one report's findings register                   |
+| `temp-data/_templates/findings-register.md` | the durable findings record across waves         |
+| `temp-data/_templates/attack-synthesis.md`  | what attackers agreed on and what is disputed    |
+| `temp-data/_templates/evidence/t-001.md`    | one piece of evidence and how to re-check it     |
+| `projects/example-project.md`               | a project card, for a workspace that keeps cards |
+| `graph/index.md`                            | the routing table                                |
+| `graph/decisions.md`                        | a decision with its reason                       |
+| `graph/knowledge/example-fact.md`           | one fact with its source                         |
+| `graph/knowledge/briefs.md`                 | a surviving research brief                       |
+| `graph/agents/coordinator.md`               | a role's lived lessons                           |
+| `graph/misses.log`                          | one missed lookup                                |
+| `agents/factory/backlog.md` and `DONE.md`   | the queue and the done log                       |
+| `agents/factory/tasks/example-task.md`      | one task's spec                                  |
+| `agents/<role>/record.md`                   | a role's hire status and strikes                 |
 
 ## 11. Where to read next
 

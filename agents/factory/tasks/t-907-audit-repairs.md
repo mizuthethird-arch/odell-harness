@@ -1,14 +1,17 @@
 # t-907 — The repairs of the audit of `make ci`
+
 - Goal: three faults of the script are repaired, and seven rules of the sheet get their test
 - Target: 9e05a66 on feature/T037f-foundation-local-ci
 - Order: first the tests (agents/test-writer), then the code (agents/devops-engineer)
 
 ## New behaviour, with a new test each (red before the repair)
+
 - **H1, high:** git hooks of the caller do not run in the copy. Today a `pre-merge-commit` hook from `core.hooksPath` or `init.templateDir` can correct the fault (the run is green, GitHub is red) or stop the merge (`conflict with dev` without a conflict). Test: `core.hooksPath` in the git settings of the caller leads to a hook that writes a file and adds it; the steps do not see that file. A second row: a hook that ends with 1; the run is green. Code: `--config core.hooksPath=/dev/null` at the clone.
 - **H2, low:** a relative `TMPDIR` works, and nothing is left in the repository of the caller. Today the run breaks after `cd` and leaves the copy. Test: `TMPDIR` is the name of an ignored folder in the caller. Code: make the folder of `mktemp -d` absolute, in the shortest way that a reader understands.
 - **H3, low:** a `CI_DOCKERFILE` that cannot be read ends with 2 before the first step. Code: refuse when it is not a file or cannot be read. No test: root can read every file, so the test would depend on the user.
 
 ## Rules that the script holds and no test does (green at once, seen red with the break)
+
 The code of auditor 2, proven there. Put each into the file where it belongs (steps, merge, caller or image), not into a file of its own, and make it shorter where you can.
 
 ```rust
@@ -101,7 +104,9 @@ fn a_repository_that_git_cannot_read_ends_with_2() -> Checked {
     Ok(())
 }
 ```
+
 The breaks: the unknown line of a step ignored; TERM and HUP end with 0; a deleted summary stops the run; the quotes of `$folder` and `$other_image` taken out; `--no-local` taken out; a failing `git status` ignored; `realpath` without `-m`.
 
 ## Left out on purpose
+
 A test for `--no-edit` (needs the program `script`), for the number of the seconds, for a second Ctrl-C inside the deletion, and for the times in the index.

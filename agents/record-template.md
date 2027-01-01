@@ -1,4 +1,5 @@
 # Agent templates
+
 Each agent folder holds 3 files: `AGENT.md` (identity, rules, pass mark — written first, before the interview), `memory.md`, `record.md`. Copy the blocks below when a role is created (LIFECYCLE.md §1).
 
 ## record.md
@@ -30,6 +31,7 @@ the interview, and one interview task tempts exactly this behaviour.>
 ```
 
 ## memory.md
+
 ```
 # Memory
 The agent edits this. "close session" adds a dated entry.
@@ -42,6 +44,7 @@ The agent edits this. "close session" adds a dated entry.
 ```
 
 ## Notes
+
 - `record.md` rows are never deleted. A reversed strike stays, marked `reversed by <who>`.
 - `memory.md` is the agent's own; `record.md` is Kai's.
 - Knowledge that outlives a holder (facts, skills, decisions) goes to the role's memory graph: `graph/agents/<role>.md` (PROTOCOL.md §2). The next holder reads it before the first task.

@@ -1,9 +1,11 @@
 # Attack on tests (step 4 of agents/PIPELINE.md)
+
 The standing part of every test attack. The Coordinator's first message names the task, the commit, your lens and the known points; this file is then part of that order.
 
 **Target:** the tests of the task, not the code. The question: which wrong behaviour would these tests let through, and which test lies, wavers or wastes?
 
 ## Ten lenses, two attackers
+
 Attacker 1 takes the lenses 1 to 5, attacker 2 the lenses 6 to 10. At most two rounds. In round 2 both look only at the repairs and at what they may have broken.
 
 1. **One to one:** every case of the original against the ported test: same input, at least the same assertions, nothing made easier.
@@ -18,6 +20,7 @@ Attacker 1 takes the lenses 1 to 5, attacker 2 the lenses 6 to 10. At most two r
 10. **The wrong implementation:** write one that is clearly wrong, or a trap for the next module, and still passes every test.
 
 ## Rules
+
 - First read `graph/index.md`, `graph/agents/attacker.md` and the entries that fit your lens. Look for the traps they name.
 - Stay in your lenses; the other attacker has the rest. Something serious outside them: one line at the end. Put the time where a wrong green costs most, and group findings that one repair closes.
 - Prove each finding: name the wrong behaviour and show that the suite stays green with it. A finding you did not prove is marked as not proven.
@@ -28,4 +31,5 @@ Attacker 1 takes the lenses 1 to 5, attacker 2 the lenses 6 to 10. At most two r
 - Zero findings is a valid result. Do not pad.
 
 ## Report
+
 One message to the Coordinator, at most 30 lines. First line: the number of blockers, majors and minors. Then one line for each finding: severity, test, wrong behaviour that stays green, proof, direction of a repair. Then `Graph:` with the entries you used and the lessons you propose, with proof. Last line `Deviations:`. Then stop; the session is closed.

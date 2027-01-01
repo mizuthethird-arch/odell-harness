@@ -4,13 +4,13 @@ Small local models build software reliably only when each job is one atom: one b
 
 ## The parts
 
-| File | Role |
-|---|---|
-| `atomic-master-prompt.md` | Give to a frontier model. It interviews you, then writes the blueprint. It is the only "clever" step. |
-| `PLAN-JSON-ADDENDUM.md` | Append to the master prompt, so the same plan also comes out as `plan.json`. |
+| File                             | Role                                                                                                                     |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `atomic-master-prompt.md`        | Give to a frontier model. It interviews you, then writes the blueprint. It is the only "clever" step.                    |
+| `PLAN-JSON-ADDENDUM.md`          | Append to the master prompt, so the same plan also comes out as `plan.json`.                                             |
 | `atomic-blueprint-template.html` | The page you read the plan on. Its data block holds a worked example, "Cairn". Replace only that block for your project. |
-| `example-plan.json` | A small complete plan in the JSON shape the tools read. Use it as the reference when you write your own. |
-| `../tools/blueprint.py` | Checks a plan, prints the prompt of the next atom, and gates each atom. Standard library only. |
+| `example-plan.json`              | A small complete plan in the JSON shape the tools read. Use it as the reference when you write your own.                 |
+| `../tools/blueprint.py`          | Checks a plan, prints the prompt of the next atom, and gates each atom. Standard library only.                           |
 
 The HTML page is for people. `plan.json` is for the scripts. Keep the two in step: the script reads only `plan.json`.
 
@@ -34,6 +34,7 @@ The HTML page is for people. `plan.json` is for the scripts. Keep the two in ste
 ## What the tool enforces, and what it does not
 
 Enforced now:
+
 - Structure: required fields, block 0 to 12, allowed roles, risk, research and needs values, title length.
 - Limits: at most 3 reads, 2 skills, 5 do actions, 2 writes, 3 instead pairs, 1,200 words per prompt.
 - Order: every `after` exists and the graph has no cycle. Parallel atoms that write the same path are refused.
@@ -42,6 +43,7 @@ Enforced now:
 - Gate: dependencies done, proof succeeds, changed files stay inside the task.
 
 Not enforced yet. Each is part of the master prompt's design, and the tool does not check it:
+
 - The attempt ladder (section 5.9): retries, fresh sessions and splits happen by hand.
 - Hidden test sets, locked-test fingerprints and coverage thresholds (section 5.8).
 - The council and the research levels R0 to R5 (sections 5.4 and 5.5). The tool only stores the level.

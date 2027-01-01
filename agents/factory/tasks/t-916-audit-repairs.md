@@ -1,7 +1,9 @@
 # t-916 — repairs after the audit, before the merge
+
 Base: d2004d2. Two auditors looked at it. The whole CI in Docker was green but for the step Coverage; the real start works. First the test writer (T), then the builder (B).
 
 ## For the test writer
+
 - **T1, coverage.** `run_program` in platform_secrets.rs clears LLVM_PROFILE_FILE, so the measured program writes a profile into the folder that the test lists, and `make coverage m=app` is red. Pass this one variable on (K-test-026). Proof: `cargo llvm-cov --locked -p app --fail-under-lines 75` is green, or the reason why it cannot run on this machine.
 - **T2, one wrong coordinate.** A signing key with the right `d` and a wrong `y`, then with a wrong `x`, each with public keys that agree with it: an error. Today a check of `x` alone stays green.
 - **T3, VAPID.** A private key that is no key, with the public file missing: an error, and no public file is written.
@@ -12,10 +14,12 @@ Base: d2004d2. Two auditors looked at it. The whole CI in Docker was green but f
 - **T8, small rows.** A refused run on a new machine writes no env/dev.env. A comment with `=` in the example is not copied into an old env/dev.env. An old env/dev.env that ends with a line end gets no empty line. The ending PASS counts as the name of a secret. No service has `privileged`, `devices` or `cap_add`.
 
 ## For the builder
+
 - **B1** `set -e` as the first line of the command of seaweedfs-init in compose.yaml (T6).
 - **B2** The generator refuses a link in place of secrets/ and docker/mysql (T7).
 - **B3** The comment above KEYS in app/src/cli/secrets.rs names every value that a provider hands out: whatsapp_token, content_instagram_token, google_business_token, sms_auth_token (Twilio) and whatsapp_app_secret (Meta). The easiest true form wins.
 
 ## Looked at and left as it is
+
 - Two runs at the same moment were tried 150 times: one may end with 1, the files always fit together. No lock is needed.
 - The lengths of the random values, the names in MODULES, the data folder of seaweedfs and the number of retries: a change there is seen in the review, and nothing breaks without a word.

@@ -1,4 +1,5 @@
 # auditor record (TEMPLATE)
+
 - Role: agents/auditor/AGENT.md
 - Model: session default
 - Thread: <link, or none>
@@ -7,5 +8,6 @@
 - Version of AGENT.md: <version>
 
 ## Strikes (two = fired)
-| # | Date | What happened | Proof (link or output) |
-|---|------|---------------|------------------------|
+
+| #   | Date | What happened | Proof (link or output) |
+| --- | ---- | ------------- | ---------------------- |
