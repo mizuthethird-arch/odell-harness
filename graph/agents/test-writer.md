@@ -59,3 +59,8 @@
 - Hit: 2027-01-01 · By: test writer of t-925
 - Situation: an async closure compiled with a stub that never awaited it, and failed in a spawned task. "Takes back all" was green for a fault that takes back one, because there was only one.
 - Lesson: one throwaway solution first. "All" needs at least two.
+
+## R-test-writer-013 — A limit that refuses needs a row on its good side too
+- Hit: 2027-01-01 · By: the fourth test writer of t-927
+- Situation: "None or under the limit" is also green for code that refuses everything, and a row far above the limit proves nothing.
+- Lesson: name the largest size that must still pass, with its exact result, and the first one that is refused. And put the new check in front of the one that sees the fault by accident, so that the message names it.

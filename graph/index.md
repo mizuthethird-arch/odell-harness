@@ -48,6 +48,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-backend-engineer-002 | comment, only, never, every, audit | Read each "only", "never", "every" and "nothing" of a new comment against the code | graph/agents/backend-engineer.md § R-backend-engineer-002 |
 | R-test-writer-011 | kill, PATH, workspace image, missing program, always red | Run the tests once without the programs that the CI image lacks | graph/agents/test-writer.md § R-test-writer-011 |
 | R-test-writer-012 | signature, stub, throwaway solution, all and one | Try the signature with a real body before you write many tests against the stub | graph/agents/test-writer.md § R-test-writer-012 |
+| R-test-writer-013 | limit, refused, largest accepted size, message of a red test | A limit that refuses needs a row on its good side too | graph/agents/test-writer.md § R-test-writer-013 |
 | R-security-specialist-001 | link, folder, bypass, second path, repair | Try a repair with the neighbours of the fault, not only with the fault | graph/agents/security-specialist.md § R-security-specialist-001 |
 | R-security-specialist-002 | dropped future, pool, cancel, await | A test of a dropped future proves only the moment at which it drops | graph/agents/security-specialist.md § R-security-specialist-002 |
 | R-security-specialist-003 | large value, query plan, number of rows, 1038 | Try a large value among many small ones, not alone | graph/agents/security-specialist.md § R-security-specialist-003 |
