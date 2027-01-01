@@ -29,3 +29,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: test writer 2 of t-916
 - Detail: never pass it on when the file holds a secret. Say only which file is wrong.
+
+## K-rust-007 — `fs::write` and `set_permissions` follow a link, `create_new` does not
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: security check of t-916, a link that took 41 passwords into a tracked file
+- Detail: a program that writes secrets looks at the file, its folder and the folders above it with `is_symlink()` before it writes anything.
