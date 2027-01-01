@@ -1,0 +1,51 @@
+# The checks of every push and of every pull request.
+# What a step does stands in agents/tools/ci.sh: the same command runs on every machine.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push to a pull request stops its older run. Every other run has a group of its own.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pull-{0}', github.event.number) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # One job, so no check can be skipped beside a green one.
+  ci:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Every step runs after a fault too, so one run shows every fault.
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Tests
+        if: ${{ !cancelled() }}
+        run: agents/tools/ci.sh tests
+
+      - name: Graph
+        if: ${{ !cancelled() }}
+        run: agents/tools/ci.sh graph
+
+      - name: Commits
+        if: ${{ !cancelled() }}
+        env:
+          # On a pull request HEAD is the test merge of GitHub, not a commit of the branch.
+          CI_END: ${{ github.event_name == 'pull_request' && 'HEAD^2' || 'HEAD' }}
+        run: agents/tools/ci.sh commits
+
+      - name: Format
+        if: ${{ !cancelled() }}
+        run: agents/tools/ci.sh format
+
+      - name: Leaks
+        if: ${{ !cancelled() }}
+        run: agents/tools/ci.sh leaks

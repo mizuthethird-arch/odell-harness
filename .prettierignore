@@ -1,0 +1,5 @@
+# A tool writes these files or reads them line by line.
+graph/
+temp-data/
+agents/factory/backlog.md
+agents/blueprint/atomic-blueprint-template.html

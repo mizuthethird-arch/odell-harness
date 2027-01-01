@@ -1,0 +1,3 @@
+# Two dummy keys (the alphabet) in the text of a template, in an old commit that stays.
+b5bb34751491edda3038a2355562a02693aea3a6:agents/blueprint/atomic-blueprint-template.html:aws-access-token:1529
+b5bb34751491edda3038a2355562a02693aea3a6:agents/blueprint/atomic-blueprint-template.html:github-pat:1529
