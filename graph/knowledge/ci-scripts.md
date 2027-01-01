@@ -84,3 +84,13 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: test writer 3 of t-913, green after the new name
 - Detail: the test reads `make ` as a call of make without `-f Makefile`, also inside awk. Give the variable another name.
+
+## K-ci-062 — GitHub obeys `##[command]` anywhere in a line, not only `::` at its start
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: security check of t-913, read in the source of actions/runner
+- Detail: a name of a stranger that a script prints needs `##[` changed too. Repair: t-914.
+
+## K-ci-063 — make expands what stands in `make "m=$name"`
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: security check of t-913, planted folder name
+- Detail: check a name for letters, digits, `_` and `-` before it goes to make. Repair: t-914.

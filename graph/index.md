@@ -119,6 +119,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-059 | find -L, link, out of the repository, stranger | `find -L` follows a link out of the repository | graph/knowledge/ci-scripts.md § K-ci-059 |
 | K-ci-060 | cargo test, exit code, process::exit, 101, 1 | `cargo test` ends with the number of a test program that calls `exit(n)` | graph/knowledge/ci-scripts.md § K-ci-060 |
 | K-ci-061 | make, variable name, awk, files.rs | A variable named `make` in a CI script turns a test red | graph/knowledge/ci-scripts.md § K-ci-061 |
+| K-ci-062 | GitHub order, ##[, error, printed name | GitHub obeys `##[command]` anywhere in a line | graph/knowledge/ci-scripts.md § K-ci-062 |
+| K-ci-063 | make, shell, folder name, expand | make expands what stands in `make "m=$name"` | graph/knowledge/ci-scripts.md § K-ci-063 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
