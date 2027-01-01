@@ -17,10 +17,10 @@ The agent edits this. "close session" adds a dated entry.
 
 **State of barpraza-server**
 
-- `dev` = 3c0c97c (2027-01-01, 10:55 UTC), CI green: T001, T002, T003, T010, T019, T029, the CI core with t-911, t-913, t-915 and t-907 (`make ci`, pull request 353). `main` = 5f009ed. 6 of 341 issues are closed.
+- `dev` = ccd0797 (2027-01-01, 13:21 UTC), CI green: T001, T002, T003, T006, T010, T019, T029, the CI core with t-911, t-913, t-915 and t-907 (`make ci`, pull request 353). `main` = 5f009ed. 7 of 341 issues are closed.
 - t-037: done with t-911 and t-913. Issue 37 stays open: the rest of T037 (hook before a push, source check, reports, contracts checksums) comes in its old place. Extra test cases: t-914.
 - T029 (local stack): done, pull request 347. `make secrets`, `make up only=infra`, `make down`. T030 brings the server, T020 the migrations.
-- T006 (workers): tests on its branch (c265457), 18 red, no code yet. One panic hook for the whole process (K-barpraza-002).
+- T006 (workers): done, pull request 355. Notes for T007, T008, T023, T025, T026, T046 in K-barpraza-002 (59); two extra rows in t-922, with T007.
 - T012 (order contracts): tests on its branch (adbd899). Open: each event schema of asyncapi.yaml checked alone, a missing `patch` in METHODS, the dummy key joined at run time (the leak scan takes it for a real one).
 - T001, T002, T010, T019: no late checks any more (D-018).
 - Branches from before 2816bff merge the newest dev first, or the commit check is red.
@@ -28,8 +28,8 @@ The agent edits this. "close session" adds a dated entry.
 
 **Order of the work**
 
-1. t-919 (T006 workers), at work since 12:10 UTC.
-2. Product first: T012, then T011, T013 to T016, T018, T020, T030, T031. T042 closes the phase with a pull request dev -> main.
+1. t-921 (T012 order and payment contracts), at work since 13:22 UTC.
+2. Product first: then T011, T013 to T016, T018, T020, T030, T031. T042 closes the phase with a pull request dev -> main.
 3. Scripts in between, one after two product tasks at most: t-905 Prettier, t-918, t-902, t-901, t-906, t-914.
 4. In one batch later: a plan author works the lines of graph/knowledge/barpraza.md into the plan, then the issues and the page are made anew.
 
@@ -39,7 +39,7 @@ The agent edits this. "close session" adds a dated entry.
 - Harness: `agents/tools/ci.sh` before each push, all five steps ok; the check `ci` runs on each push (t-904). Documents pass `npx prettier@3.10.3 --write <file>`.
 - Merge: R-coordinator and S-002. A merge commit made here with the noreply address, pushed to `dev`; GitHub then marks the pull request as merged. Never the button: it writes the private address of the account.
 - The logs of GitHub Actions are not readable from here; `commits/<sha>/check-runs` and the annotations are.
-- A worker can push only its own branch. A message to a worker at work arrives after its turn. Never interrupt one.
+- Workers run as helpers inside the session of the Coordinator (Agent tool) since 2027-01-01: they report the moment they end. A clone for the task lies in the scratchpad; `make ci` runs here by the proxy recipe (t-907) in /srv/ci, beside the audit. Messages to another cloud session are refused by the service: do not try again.
 
 **Open with the Owner** (told, no answer yet)
 

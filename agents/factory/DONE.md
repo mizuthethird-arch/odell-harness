@@ -15,3 +15,4 @@ The Owner reads exceptions here, not steps (agents/factory/FACTORY.md).
 - 2027-01-01 t-907 make ci: every step of the workflow in Docker on the own machine, on the merge with dev — pruned; distillation recorded in graph
 - 2027-01-01 t-917 T003 finish: the request id for the handler and the decided rows of the log lines — pruned; distillation recorded in graph
 - 2027-01-01 t-904 CI of the harness itself: tests, graph lint, format with Prettier, commit check, leak scan — pruned; distillation recorded in graph
+- 2027-01-01 t-919 T006: workers that survive a panic — pruned; distillation recorded in graph
