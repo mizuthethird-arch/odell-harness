@@ -284,3 +284,13 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: auditor 1 of t-911
 - Detail: `failed to open .../.cargo-ok: File exists (os error 17)`; the step is red for the wrong reason. Start parallel runs only after Lint or Build has filled the volume.
+
+## K-ci-058 — A search for `^error: test failed` misses the line when a test leaves an unfinished line before it
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: security check of t-911
+- Detail: the output becomes `xerror: test failed`. Search anywhere in the line.
+
+## K-ci-059 — `find -L` follows a link of a stranger out of the repository
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: security check of t-911
+- Detail: a committed link to `/` makes it walk the whole machine; only names come out, but the run ends by its time limit.

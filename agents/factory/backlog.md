@@ -18,3 +18,4 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-910 | a second mode of `make ci` with failing tools, which counts the checks that stay green (split from t-907) | medium | low | queued |
 | t-911 | Close the gaps that the audit of the CI core found (T037c) | - | - | active |
 | t-912 | six test cases of the CI scripts that the audit of t-911 missed; the scripts are right | low | low | queued |
+| t-913 | three small hardenings of the CI scripts from the security check of t-911, in one pull request with t-912 | low | low | queued |

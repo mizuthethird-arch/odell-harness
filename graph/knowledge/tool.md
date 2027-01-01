@@ -14,3 +14,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: attacker 1 of t-911; the same refusal hit the Coordinator when writing to a worker
 - Detail: send_message was refused ("cannot tell which conversation this session belongs to"), so nothing wakes the Coordinator. The report stays the last message of the worker's session. The Coordinator sets a timer of a few minutes with every start, looks at the state of the session and reads the report there.
+
+## K-tool-004 — Any call of cargo in a checkout with rust-toolchain.toml lets rustup download that toolchain
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: three workers of t-911; also with `--offline` and `--version`
+- Detail: set `RUSTUP_AUTO_INSTALL=0` where nothing may be installed.
