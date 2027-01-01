@@ -30,4 +30,5 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-923 | T011, T013, T014, T015, T016: the other contracts, in one pull request | high | low | done |
 | t-924 | T017, T018: all contracts at once, and the ports between modules | high | medium | done |
 | t-925 | T020, T021: pools, transactions, and the migration command | high | medium | done |
-| t-926 | T022, T025, T034: outbox, relay, and the test databases | high | medium | active |
+| t-926 | T022, T025, T034: outbox, relay, and the test databases | high | medium | done |
+| t-927 | T005, T008, T004: router base, limits on heavy work, telemetry | high | medium | active |
