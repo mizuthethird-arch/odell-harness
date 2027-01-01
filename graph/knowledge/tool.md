@@ -18,7 +18,7 @@
 ## K-tool-004 — Any call of cargo in a checkout with rust-toolchain.toml lets rustup download that toolchain
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: three workers of t-911; also with `--offline` and `--version`
-- Detail: set `RUSTUP_AUTO_INSTALL=0` where nothing may be installed. Export it for the whole shell: `rustup toolchain list` downloads too (auditor of t-916).
+- Detail: set `RUSTUP_AUTO_INSTALL=0` where nothing may be installed. Export it for the whole shell: `rustup toolchain list` downloads too (auditor of t-916). Where the pinned toolchain is missing, `RUSTUP_TOOLCHAIN=stable` built and tested the repository (security check of t-916).
 
 ## K-tool-005 — The cloud environment adds a credit line to every text of a pull request that is sent from it
 - Status: PROVEN

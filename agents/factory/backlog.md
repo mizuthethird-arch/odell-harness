@@ -12,7 +12,6 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-904 | CI of the harness itself: tests, graph lint, format with Prettier, commit check, leak scan | high | medium | queued |
 | t-905 | Prettier and a JavaScript lint for the web files, JSON, YAML and Markdown of barpraza-server, as steps of its job `ci` | medium | low | queued |
 | t-906 | a runner for broken rules: file, old text, new text, tests -> red or GREEN, in a clean copy without target/ | high | low | queued |
-| t-907 | `make ci`: run every step of the workflow in Docker on the own machine, on the merge with dev; sheet written | highest: right after the findings of t-037 | medium | queued |
 | t-908 | compare the old and the new scrub() on random texts and list what only the new one shows | medium | low | queued |
 | t-909 | compare a merged Cargo.lock with both parents: new, missing and changed entries | medium | low | queued |
 | t-910 | a second mode of `make ci` with failing tools, which counts the checks that stay green (split from t-907) | medium | low | queued |
@@ -20,4 +19,5 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-915 | barpraza-server: `.claude/settings.json` that turns off the credit lines of the tool (Owner, 2027-01-01) | right after t-913 | low | done |
 | t-914 | Extra test cases that the audits of t-913 named, and `has_code` without links; sheet written | low | low | queued |
 | t-913 | The nine points that t-911 left open (holds t-912) | - | - | done |
-| t-916 | T029 The local stack: make secrets, make up, make down | - | - | active |
+| t-916 | T029 The local stack: make secrets, make up, make down | - | - | done |
+| t-907 | make ci: every step of the workflow in Docker on the own machine, on the merge with dev | - | - | active |
