@@ -115,6 +115,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-057 | cargo-ok, File exists, os error 17, parallel containers, cargo-registry | Two containers that fill the empty cargo registry clash | graph/knowledge/ci.md § K-ci-057 |
 | K-ci-058 | error: test failed, unfinished line, anchor, coverage | A search for `^error: test failed` misses an unfinished line | graph/knowledge/ci.md § K-ci-058 |
 | K-ci-059 | find -L, link, out of the repository, stranger | `find -L` follows a link out of the repository | graph/knowledge/ci.md § K-ci-059 |
+| K-ci-060 | cargo test, exit code, process::exit, 101, 1 | `cargo test` ends with the number of a test program that calls `exit(n)` | graph/knowledge/ci.md § K-ci-060 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |

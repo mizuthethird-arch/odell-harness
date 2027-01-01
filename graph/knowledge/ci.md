@@ -288,9 +288,14 @@
 ## K-ci-058 — A search for `^error: test failed` misses the line when a test leaves an unfinished line before it
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: security check of t-911
-- Detail: the output becomes `xerror: test failed`. Searching for words of a failure is the wrong way: a build error, a failing build.rs (both 101) and a killed run (137) say other words. Ask for the one good sign instead: the last `*** [` line of make ends with `Error 1` (planted by the attacker of t-913).
+- Detail: the output becomes `xerror: test failed`. Searching for words of a failure is the wrong way: a build error, a failing build.rs (both 101) and a killed run (137) say other words. Ask for the good sign: the last `*** [` line of make ends with `Error 1`, and `error: test failed, to rerun pass` stands nowhere (planted by the attackers of t-913).
 
 ## K-ci-059 — `find -L` follows a link of a stranger out of the repository
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: security check of t-911
 - Detail: a committed link to `/` makes it walk the whole machine; only names come out, but the run ends by its time limit.
+
+## K-ci-060 — `cargo test` ends with the number of a test program that calls `exit(n)`, not always with 101
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker of the plan of t-913, cargo 1.101.0 ended with 1
+- Detail: with `--no-fail-fast`, or with a red test file before it, it ended with 101. An exit code alone does not tell a failing test from a crate under its limit.
