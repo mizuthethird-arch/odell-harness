@@ -124,3 +124,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: attacker of the tests of t-916, a script that opened or dropped the secrets stayed green
 - Detail: plant files first, and compare content, modes and the list of files afterwards. In the same way a check of single words lets `|| true` through: compare the whole text.
+
+## K-test-026 — A test that starts our program without any variable is red under cargo llvm-cov
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: auditor 1 of t-916, the step Coverage was red every time
+- Detail: `env_clear()` takes LLVM_PROFILE_FILE away too, so the program writes `default_*.profraw` into its own folder. Pass this one variable on. `cargo test` shows nothing of it: a test writer runs `cargo llvm-cov` once before the tests are frozen.

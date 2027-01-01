@@ -49,3 +49,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: attacker of the plan of t-916, secrets/.gitkeep
 - Detail: use `git add -f`, and let a test ask `git ls-files`. A tmpfs over the folder hides the file in the container too, so a test never asks the disk.
+
+## K-tool-011 — A `for` loop in `sh -c` returns only the result of its last round
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: auditor 1 of t-916, a bucket that could not be made stayed hidden
+- Detail: write `set -e` before the loop.

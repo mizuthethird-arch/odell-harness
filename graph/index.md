@@ -60,6 +60,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-tool-008 | cargo-registry, volume, user number, permission denied | A volume of cargo that one user filled is closed to another | graph/knowledge/tool.md § K-tool-008 |
 | K-tool-009 | make, exit code, 2, script ends with 1 | make turns every failing script into the exit code 2 | graph/knowledge/tool.md § K-tool-009 |
 | K-tool-010 | git add, gitkeep, ignored folder, ls-files, tmpfs | `git add -A` leaves out a file in an ignored folder without a word | graph/knowledge/tool.md § K-tool-010 |
+| K-tool-011 | for loop, sh -c, exit code, set -e, compose command | A `for` loop in `sh -c` returns only the result of its last round | graph/knowledge/tool.md § K-tool-011 |
 | K-barpraza-001 | barpraza, every task, standing rule, Cargo.toml, mod line, threads, Debug, secret, E0432, E0433 | Standing rules for every task | graph/knowledge/barpraza.md § K-barpraza-001 |
 | K-barpraza-002 | barpraza, kernel, config, errors, logging, workers, request id, T002, T003, T004, T005, T006, T007, T009 | Corrections of the kernel tasks T002 to T009 | graph/knowledge/barpraza.md § K-barpraza-002 |
 | K-barpraza-003 | barpraza, contracts, openapi, asyncapi, events, saphyr, T010, T011, T012, T017 | Corrections of the contract tasks T010 to T018 | graph/knowledge/barpraza.md § K-barpraza-003 |
@@ -160,6 +161,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-023 | libtest, printed line, planted output, nocapture, line end | A line that a test prints itself needs a line end before it | graph/knowledge/testing.md § K-test-023 |
 | K-test-024 | file unchanged, marker, same content, written again | A marker text shows that a file was not written again | graph/knowledge/testing.md § K-test-024 |
 | K-test-025 | stand-in, recorded calls, files, health check, or true | A stand-in that records calls does not see what the script does to files | graph/knowledge/testing.md § K-test-025 |
+| K-test-026 | env_clear, LLVM_PROFILE_FILE, profraw, coverage red | A test that starts our program without any variable is red under llvm-cov | graph/knowledge/testing.md § K-test-026 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |
