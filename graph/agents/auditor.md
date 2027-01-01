@@ -19,3 +19,4 @@
 - Hit: 2027-01-01 · By: both auditors of t-919
 - Situation: a test that blocks in the round said nothing about work that blocks inside `guarded`; and after one task became two, an `abort()` on the wrong one stayed green.
 - Lesson: plant each fault in the inner case as well, and when a repair splits something in two, swap the two parts as a fault.
+- Lesson 2: a planted fault that hangs goes on after the time limit of `cargo test`: the test program is a child of cargo. One of them grew to 6.8 GB in 25 minutes. Run the program itself with `timeout`, and look with `ps` at the end.
