@@ -154,3 +154,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: t-926, crates/testkit/src/db.rs
 - Detail: a task that nobody stopped writes into the next test through its clone of the pool: close the pool in the `Drop` of the database. A TRUNCATE waits up to a year for an open transaction: set `lock_wait_timeout`. INSERT triggers fire again when kept rows come back. Two tests that run one after the other need a limit in the lock and a clear text, or a fault shows as a hang.
+
+## K-test-032 — A limit is proven by what was taken, not by the answer
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: t-927, json_body.rs and pictures.rs of the kernel
+- Detail: "read all, then compare" answered 413 as well: a body stream that counts what was taken shows it, and it ends by itself after 20 MB, else the wrong solution fills the memory. `tokio::time::pause()` tests a body that hangs for 30 s in milliseconds. Flat pictures do not see the encoder: 18 tests were green at 573 MB, noise shows it. Ask each builder for its rules that no test holds: 17 rows came out of it and two real faults.

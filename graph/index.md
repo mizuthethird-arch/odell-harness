@@ -124,6 +124,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-rust-011 | sqlx, mysql, pool, begin, cancel, dropped, after_release, transaction, sql_mode, ring | sqlx 0.9.1 with MySQL: a dropped caller dirties the pool, and five smaller traps | graph/knowledge/rust.md § K-rust-011 |
 | K-rust-012 | mysql, deadlock, 1213, 1064, 1411, GET_LOCK, migration, ledger, CREATE right | MySQL 8.4: what its errors and locks really do | graph/knowledge/rust.md § K-rust-012 |
 | K-rust-013 | mysql 1038, sort_buffer_size, ORDER BY, JSON, TEXT, outbox, statistics | ORDER BY with a JSON or TEXT column fails as soon as one value is over 256 KB | graph/knowledge/rust.md § K-rust-013 |
+| K-rust-014 | image, picture, photo, memory, Lanczos3, WebP, JPEG, progressive, iCCP, VmHWM | The memory of a picture: `image` 0.25 and its decoders count only a part of it | graph/knowledge/rust.md § K-rust-014 |
+| K-rust-015 | axum, Allow, 405, MatchedPath, opentelemetry, otlp, traceparent, panic, spawn_blocking | axum 0.8 and OpenTelemetry 0.33 behind one router | graph/knowledge/rust.md § K-rust-015 |
 | K-test-001 | false green, table test, overlap, mutant | A test is green because another rule hides the fault | graph/knowledge/testing.md § K-test-001 |
 | K-test-002 | type, number, list, null, false green | A secret is not always a text | graph/knowledge/testing.md § K-test-002 |
 | K-test-003 | contains, exact, assertion, weakened | contains(..) hides noise and doubled output | graph/knowledge/testing.md § K-test-003 |
@@ -155,6 +157,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-029 | dropped future, cancel, poll, waker, SIGNAL, trigger | A dropped future is tested at every place where it waits | graph/knowledge/testing.md § K-test-029 |
 | K-test-030 | proxy, COMMIT, GET_LOCK, trigger, outage, TLS, planted faults, attempts | Cut a connection at an exact place without a sleep | graph/knowledge/testing.md § K-test-030 |
 | K-test-031 | test database, pool, Drop, lock_wait_timeout, trigger, hang | The pool of a test outlives the test | graph/knowledge/testing.md § K-test-031 |
+| K-test-032 | limit, body stream, memory, noise, pause, rule without a test | A limit is proven by what was taken, not by the answer | graph/knowledge/testing.md § K-test-032 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |
