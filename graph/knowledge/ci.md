@@ -63,7 +63,7 @@
 ## K-ci-018 — docker compose run builds a missing image
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: fourth spec attacker of the CI core
-- Detail: also with `--pull never` and `pull_policy: never`. Do not promise that a step never builds.
+- Detail: also with `--pull never` and `pull_policy: never`. Do not promise that a step never builds. After a red `ci-image` the next step builds the committed Dockerfile without a word, and later steps are `ok` on another image (builder of t-907).
 
 ## K-ci-020 — cargo llvm-cov ends with 1 on a crate without code
 - Status: PROVEN
