@@ -14,3 +14,8 @@
 - Hit: 2027-01-01 · By: security of t-926
 - Situation: one event of 300 KB alone passed every test. With 10 to 99 small ones beside it, no event of the module left any more.
 - Lesson: the plan of a query changes with the number of rows. Try the large value with 10, 99 and 300 neighbours.
+
+## R-security-specialist-004 — When our code reads a header before a library does, build files that the two read differently
+- Hit: 2027-01-01 · By: security of t-927
+- Situation: our check of a WebP was right for every file that follows the rules. The decoder also took a frame behind the named end, and the first of two pixel chunks: 505 MB from 19 KB.
+- Lesson: try data behind the named end, two parts where one is expected, a flag without its part.
