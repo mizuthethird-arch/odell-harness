@@ -79,3 +79,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: attacker of the plan of t-913, cargo 1.101.0 ended with 1
 - Detail: with `--no-fail-fast`, or with a red test file before it, it ended with 101. An exit code alone does not tell a failing test from a crate under its limit.
+
+## K-ci-061 — A variable named `make` in a CI script turns `scripts_stop_at_the_first_fault` red
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: test writer 3 of t-913, green after the new name
+- Detail: the test reads `make ` as a call of make without `-f Makefile`, also inside awk. Give the variable another name.

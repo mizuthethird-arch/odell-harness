@@ -34,3 +34,8 @@
 - Hit: 2027-01-01 · By: test writer 1 of t-913
 - Situation: a new check calls the same tool as an old one; a stand-in that fails every call lets the new check hide the old one.
 - Lesson: tell the calls apart by their words, and give each its own test.
+
+## R-test-writer-008 — A wrong solution is wrong in one point only
+- Hit: 2027-01-01 · By: test writer 3 of t-913
+- Situation: a planted fault broke a second rule too, and the test noticed it for that one.
+- Lesson: read the message of the red test. It must name the rule that you broke.

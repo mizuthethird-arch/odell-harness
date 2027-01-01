@@ -22,6 +22,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-test-writer-005 | planted repository, copied script, exclude, red for the wrong reason | Keep the scripts of a planted run out of the planted commits | graph/agents/test-writer.md § R-test-writer-005 |
 | R-test-writer-006 | table test, rows, first fault, seen red | A new row behind red rows is not seen red | graph/agents/test-writer.md § R-test-writer-006 |
 | R-test-writer-007 | stand-in, find, two searches, hidden failure | Let a stand-in fail one search at a time | graph/agents/test-writer.md § R-test-writer-007 |
+| R-test-writer-008 | planted fault, mutation, wrong solution, message | A wrong solution is wrong in one point only | graph/agents/test-writer.md § R-test-writer-008 |
 | R-auditor-001 | regression, second round, compare | Compare with the version before, not only with the original | graph/agents/auditor.md § R-auditor-001 |
 | R-auditor-002 | planted fault, red for the wrong reason, log | Read the log of a planted red before you count it | graph/agents/auditor.md § R-auditor-002 |
 | R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
@@ -117,6 +118,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-058 | error: test failed, unfinished line, anchor, coverage | A search for `^error: test failed` misses an unfinished line | graph/knowledge/ci-scripts.md § K-ci-058 |
 | K-ci-059 | find -L, link, out of the repository, stranger | `find -L` follows a link out of the repository | graph/knowledge/ci-scripts.md § K-ci-059 |
 | K-ci-060 | cargo test, exit code, process::exit, 101, 1 | `cargo test` ends with the number of a test program that calls `exit(n)` | graph/knowledge/ci-scripts.md § K-ci-060 |
+| K-ci-061 | make, variable name, awk, files.rs | A variable named `make` in a CI script turns a test red | graph/knowledge/ci-scripts.md § K-ci-061 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
