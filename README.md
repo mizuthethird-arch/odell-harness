@@ -162,7 +162,7 @@ The harness has no `projects/` requirement. A project is a separate git reposito
 
 ## 7. Tools
 
-All tools are Python 3 standard library only (RULES rule 5), except the Lean check, which calls `lean` when it is installed.
+All tools are Python 3 standard library only (RULES rule 5), with two exceptions. The Lean check calls `lean` when it is installed. `ci.sh` is a Bash script and downloads Prettier and gitleaks in fixed versions. `ci.sh` and the hook belong to this repository; `install.py` does not copy them into a project.
 
 | Tool                                                                         | Purpose                                                                                                    |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -196,7 +196,7 @@ This section lists what is **not** enforced by code yet. It is kept honest on pu
 - **Judgement flags are self-set.** `tests_green`, `merged` and `distilled` are set by the agent running the step. The factory does not yet check them against a pull request or commit.
 - **No per-run lock.** Two processes writing the same run can race. Run one agent at a time (RULES rule 24).
 - **Round caps are not enforced in code.** The two-round limit on attack steps depends on the Coordinator.
-- **The Lean check is not a pipeline step.** It runs from `factory.py report` and the pre-commit hook only.
+- **The Lean check is not a pipeline step.** It runs from `factory.py report`, from the pre-commit hook and from the step `graph` of the CI.
 - **The pre-commit hook protects only clones that set `core.hooksPath`.** Other clones are unprotected until the setting is applied.
 - **The blueprint gate checks only part of the design.** Attempt ladders, hidden tests, coverage and the docker-only rule are not enforced by `blueprint.py`. See `agents/blueprint/README.md`.
 

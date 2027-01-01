@@ -17,7 +17,8 @@ Before research, the Coordinator checks the graph: `python3 agents/tools/graph.p
 
 - A **cached Research Brief** (`K-brief-<n>`, status PROVEN, verified < 90 days) exists → **skip Steps 1–2**; run a confirm-attack (2 attackers, 1 round) against the cached brief. Any new finding → fall back to full research.
 - No cached brief → full research. Never improvise a brief from memory: memoryless means the graph is the only memory.
-  The factory gets faster the more it ships; the cache is the compounding asset.
+
+The factory gets faster the more it ships; the cache is the compounding asset.
 
 ## Steps and gates
 
@@ -57,7 +58,8 @@ For a small script of the harness that replaces work of a model. One agent at a 
 3. **Script:** another agent writes it, small and with the standard library.
 4. **Attack:** an independent attacker compares it with the work done without it and ends with `verdict: PASS` or `verdict: FAIL`. A FAIL goes back to step 2 or 3, at most 2 rounds, then it is dropped.
 5. **Use:** the Coordinator adds the skill to the graph and names the script in the briefs.
-   Scripts of a product, and scripts that delete, publish, spend or touch a live system, run the full pipeline instead.
+
+Scripts of a product, and scripts that delete, publish, spend or touch a live system, run the full pipeline instead.
 
 ## Zero-waste contract (Step 8, mandatory)
 

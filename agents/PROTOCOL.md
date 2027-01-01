@@ -15,7 +15,8 @@ Project tasks keep a ledger at `research/ledgers/<your-role>.md` inside the proj
 - Error → ledger (project tasks, agent writes) + a graph knowledge entry routed by its error signature, when it generalizes (agent proposes it in the report; the Coordinator writes the graph entry).
 - Decision → `graph/decisions.md` (company-wide, Coordinator writes) or a dated `memory.md` line (role-local note, agent writes).
 - Behaviour, strikes, delivery results → `record.md` (agent writes).
-  Each written once, cross-referenced by id. A lesson found in two stores with different wording is corrected to one. **Graph entries are written only by the Coordinator** (rule 8): agents deliver the proposed entry and routing line in their report.
+
+Each written once, cross-referenced by id. A lesson found in two stores with different wording is corrected to one. **Graph entries are written only by the Coordinator** (rule 8): agents deliver the proposed entry and routing line in their report.
 
 ## 2. Memory and skill graph (memoryless)
 
@@ -46,9 +47,10 @@ apply to numeric claims only; prose and interpretive claims run passes 1, 3, 5:
 3. **Counter-example** — find a case where the claim fails.
 4. **Edge cases** — extremes, zero, negative, boundary values (numeric claims).
 5. **Adversarial question** — argue the claim is wrong, then answer the argument.
-   Record each pass run and its outcome (ledger, or graph for non-project tasks). A claim
-   surviving all applicable passes is `PROVEN`. Anything weaker is `REPORTED-ONLY` and must
-   be labelled as such.
+
+Record each pass run and its outcome (ledger, or graph for non-project tasks). A claim
+surviving all applicable passes is `PROVEN`. Anything weaker is `REPORTED-ONLY` and must
+be labelled as such.
 
 ## 4. Evidence standard
 
@@ -70,13 +72,16 @@ Two report types, one message to the Coordinator, then stop (rule 14):
   top 3 risks · recommended next step.
 - `BLOCKED` · the single question blocking you, with the context needed to answer it.
   Stop; the Coordinator answers in a new brief. Never wait silently, never guess past a costly error.
-  Every report carries a line `Graph:` — the entry ids that were used, and the proposed new
-  entries with proof (fact, trap, skill, decision, lesson of the role), or `nothing new`.
-  A report without it is sent back (RULES.md rule 14).
-  Every report carries a line `Script:` — repeated or mechanical work that a script would do
-  better than a model, with the reason, or `none` (RULES.md rule 5).
-  Every report carries a line `Deviations:` —
-  what was done differently from the brief and who said yes, or `none`. A false `none` is a strike.
+
+Every report carries a line `Graph:` — the entry ids that were used, and the proposed new
+entries with proof (fact, trap, skill, decision, lesson of the role), or `nothing new`.
+A report without it is sent back (RULES.md rule 14).
+
+Every report carries a line `Script:` — repeated or mechanical work that a script would do
+better than a model, with the reason, or `none` (RULES.md rule 5).
+
+Every report carries a line `Deviations:` —
+what was done differently from the brief and who said yes, or `none`. A false `none` is a strike.
 
 ## 7. Persona, hire and fire
 
