@@ -108,7 +108,7 @@
 ## K-ci-069 — `cp file target` follows a link at the target and in its folders
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: security check of t-907
-- Detail: In a checkout of a stranger compare `realpath -m` of the target with the expected path first.
+- Detail: In a checkout of a stranger compare `realpath -m` of the target with the expected path first, and ask `[ -f ]` too: when the target is a folder, `cp` copies into it and follows a link of the same name inside.
 
 ## K-ci-070 — `env -i NAME=value program` shows every value in the list of processes
 - Status: PROVEN

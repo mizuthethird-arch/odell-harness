@@ -16,3 +16,9 @@ With `CI_DOCKERFILE` set, `cp` follows a link at `docker/workspace.Dockerfile` o
 - **Code:** instead of `env -i` with values, name only what must go: read the names of all exported variables from `env -0` (it also shows exported functions, as `BASH_FUNC_make%%`, and `SHELLOPTS`), and give `env` one `--unset=<name>` for each that is not in `allowed_variables`, then the four values of the script itself. The list of allowed names stays the only list.
 
 The other tests stay as they are. `only_the_allowed_variables_reach_a_step` holds the rest.
+
+## Round 2 (target f1e9a00)
+- **F1b, medium:** the branch makes `docker/workspace.Dockerfile` a folder, and in it lies a link with the file name of the given `CI_DOCKERFILE` to a file of the developer. `realpath` of the folder is the right path, and `cp` copies into the folder, through the link.
+  - Behaviour: when `CI_DOCKERFILE` is set, the path in the copy must be a regular file that is no link and has no link above it. Else: exit 2, before the first step, `docker/workspace.Dockerfile is not a plain file` (one message for all cases, it replaces `is a link`).
+  - Test: a third row in `a_link_at_the_place_of_the_image_file_ends_with_2` (image.rs), and the new message in all rows. Code: one more condition, `[ ! -f … ]`.
+- **N1, low:** with `SHELLOPTS=allexport` of the caller, variables that the script makes later reach a step. Test: `("SHELLOPTS", "allexport")` in the refused list of `only_the_allowed_variables_reach_a_step`. Code: `set +a` at the start.
