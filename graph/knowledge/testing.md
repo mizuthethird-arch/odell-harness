@@ -144,3 +144,13 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: t-925, security and test writer, crates/kernel/tests/db/dropped.rs
 - Detail: poll it n times by its waker, drop it, look at what the next caller gets, and count n up until it ends by itself. `tokio::time::timeout` is too coarse: it lost 0 rows where the drop by poll showed the fault each time. Open and warm everything first, so that n always means the same place. Once COMMIT is sent nobody knows the result: do not ask that the row is absent. `SIGNAL SQLSTATE 'HY000' SET MYSQL_ERRNO = n` gives any error of MySQL; a trigger with it on the ledger tests a failed write; a user without CREATE proves that code only reads.
+
+## K-test-030 — Cut a connection at an exact place without a sleep
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: t-926, crates/kernel/tests/relay_restart.rs
+- Detail: a trigger with GET_LOCK holds the last statement; the test waits until MySQL shows `User lock`, tells its TCP proxy to drop the next bytes of the client, and frees the lock: the COMMIT is lost, also through TLS. A proxy that accepts and closes at once shows an outage in milliseconds; at a refused port sqlx tries for its whole 5 s. Count lost, double and out of order apart from each other. Where a counter grows with each failure, give a test a row with a very high count: a limit of 10 attempts stayed green. All planted faults stand in one build behind one variable: 32 faults in 4 minutes.
+
+## K-test-031 — The pool of a test outlives the test
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: t-926, crates/testkit/src/db.rs
+- Detail: a task that nobody stopped writes into the next test through its clone of the pool: close the pool in the `Drop` of the database. A TRUNCATE waits up to a year for an open transaction: set `lock_wait_timeout`. INSERT triggers fire again when kept rows come back. Two tests that run one after the other need a limit in the lock and a clear text, or a fault shows as a hang.

@@ -9,3 +9,8 @@
 - Hit: 2027-01-01 · By: security of t-925
 - Situation: two green tests dropped a transaction in its work. The fault sat in BEGIN and in the first prepare, where nobody had looked.
 - Lesson: ask for each await. And after the repair of a pool, count the connections on the side of the server too: the pool showed 3, MySQL held 21.
+
+## R-security-specialist-003 — Try a large value among many small ones, not alone
+- Hit: 2027-01-01 · By: security of t-926
+- Situation: one event of 300 KB alone passed every test. With 10 to 99 small ones beside it, no event of the module left any more.
+- Lesson: the plan of a query changes with the number of rows. Try the large value with 10, 99 and 300 neighbours.

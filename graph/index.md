@@ -42,10 +42,12 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-attacker-008 | starts with, pattern, prefix, regex, comment | For each "starts with" rule, plant a valid start with the searched words behind it | graph/agents/attacker.md § R-attacker-008 |
 | R-attacker-009 | decided case, sheet, after the tests, missing row | Hold the cases that were decided after the tests against the tests | graph/agents/attacker.md § R-attacker-009 |
 | R-backend-engineer-001 | untested rule, report | Name what no test covers | graph/agents/backend-engineer.md § R-backend-engineer-001 |
+| R-backend-engineer-002 | comment, only, never, every, audit | Read each "only", "never", "every" and "nothing" of a new comment against the code | graph/agents/backend-engineer.md § R-backend-engineer-002 |
 | R-test-writer-011 | kill, PATH, workspace image, missing program, always red | Run the tests once without the programs that the CI image lacks | graph/agents/test-writer.md § R-test-writer-011 |
 | R-test-writer-012 | signature, stub, throwaway solution, all and one | Try the signature with a real body before you write many tests against the stub | graph/agents/test-writer.md § R-test-writer-012 |
 | R-security-specialist-001 | link, folder, bypass, second path, repair | Try a repair with the neighbours of the fault, not only with the fault | graph/agents/security-specialist.md § R-security-specialist-001 |
 | R-security-specialist-002 | dropped future, pool, cancel, await | A test of a dropped future proves only the moment at which it drops | graph/agents/security-specialist.md § R-security-specialist-002 |
+| R-security-specialist-003 | large value, query plan, number of rows, 1038 | Try a large value among many small ones, not alone | graph/agents/security-specialist.md § R-security-specialist-003 |
 | R-reviewer-001 | pull request text, numbers, the rest, all, limits | Hold each "the rest" and each "all" of a pull request text against the list in the code | graph/agents/reviewer.md § R-reviewer-001 |
 
 ## Skills
@@ -136,6 +138,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-rust-010 | tracing, set_default, multi_thread, test log, paused clock | Catch the log of a tokio runtime with many threads in a test | graph/knowledge/rust.md § K-rust-010 |
 | K-rust-011 | sqlx, mysql, pool, begin, cancel, dropped, after_release, transaction, sql_mode, ring | sqlx 0.9.1 with MySQL: a dropped caller dirties the pool, and five smaller traps | graph/knowledge/rust.md § K-rust-011 |
 | K-rust-012 | mysql, deadlock, 1213, 1064, 1411, GET_LOCK, migration, ledger, CREATE right | MySQL 8.4: what its errors and locks really do | graph/knowledge/rust.md § K-rust-012 |
+| K-rust-013 | mysql 1038, sort_buffer_size, ORDER BY, JSON, TEXT, outbox, statistics | ORDER BY with a JSON or TEXT column fails as soon as one value is over 256 KB | graph/knowledge/rust.md § K-rust-013 |
 | K-test-001 | false green, table test, overlap, mutant | A test is green because another rule hides the fault | graph/knowledge/testing.md § K-test-001 |
 | K-test-002 | type, number, list, null, false green | A secret is not always a text | graph/knowledge/testing.md § K-test-002 |
 | K-test-003 | contains, exact, assertion, weakened | contains(..) hides noise and doubled output | graph/knowledge/testing.md § K-test-003 |
@@ -165,6 +168,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-027 | current_exe, child process, test name, round trip, serialize, enum, sample, contract | A test that starts itself again must prove that the child saw the same data | graph/knowledge/testing.md § K-test-027 |
 | K-test-028 | helper, filter_map, fallback, null in enum, list or object, port of tests, contracts, CONTRACTS_DIR | A test helper that reads a document stops at a wrong kind of value | graph/knowledge/testing.md § K-test-028 |
 | K-test-029 | dropped future, cancel, poll, waker, SIGNAL, trigger | A dropped future is tested at every place where it waits | graph/knowledge/testing.md § K-test-029 |
+| K-test-030 | proxy, COMMIT, GET_LOCK, trigger, outage, TLS, planted faults, attempts | Cut a connection at an exact place without a sleep | graph/knowledge/testing.md § K-test-030 |
+| K-test-031 | test database, pool, Drop, lock_wait_timeout, trigger, hang | The pool of a test outlives the test | graph/knowledge/testing.md § K-test-031 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |

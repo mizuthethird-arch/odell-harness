@@ -59,3 +59,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: t-925, attacker, security and builder on a real server
 - Detail: after 1213 the transaction has ended, and what the same work writes then is saved at once. 1411 shows the value of a row, 1064 quotes the file from the fault on. `CREATE TABLE IF NOT EXISTS` needs the CREATE right also when the table is there (1142). A migration file that leaves a transaction open loses its rows and its ledger line, and the run still says applied. GET_LOCK stays until the running statement of a lost client ends; KILL QUERY on a waiting GET_LOCK gives 1317, not NULL.
+
+## K-rust-013 — ORDER BY with a JSON or TEXT column fails as soon as one value is over 256 KB
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: t-926, security, auditor; crates/kernel/src/messaging/relay.rs `read_batch`
+- Detail: signature `mysql 1038`. When MySQL sorts instead of reading by the key, a value larger than `sort_buffer_size` cannot be sorted. Whether it sorts depends on the number of rows and the statistics: one large row alone is green, 10 or 99 small ones beside it are red. Repair: read the ids in their order first (with the lock), then the rows of these ids. It works without the key too. A test fixes the statistics with `STATS_AUTO_RECALC = 0`, or it is green by luck. Also proven there: the ROLLBACK at the release clears a lone SET TRANSACTION; `Pool::close()` closes at the call, so a `Drop` can use it; sqlx `json` and `time` add sqlx-postgres and sqlx-sqlite to Cargo.lock without building them; `derive(FromRow)` needs the feature `derive`.
