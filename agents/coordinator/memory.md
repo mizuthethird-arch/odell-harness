@@ -17,7 +17,7 @@ The agent edits this. "close session" adds a dated entry.
 
 **State of barpraza-server**
 
-- `dev` = 69db4e5 (2027-01-01, 17:03 UTC), CI green: T001, T002, T003, T006, T010 to T019, T029, the CI core with t-911, t-913, t-915 and t-907 (`make ci`, pull request 353). `main` = 5f009ed. 15 of 341 issues are closed.
+- `dev` = 16b545d (2027-01-01, 18:47 UTC), CI green: T001, T002, T003, T006, T010 to T021, T029, the CI core with t-911, t-913, t-915 and t-907 (`make ci`, pull request 353). `main` = 5f009ed. 17 of 341 issues are closed.
 - t-037: done with t-911 and t-913. Issue 37 stays open: the rest of T037 (hook before a push, source check, reports, contracts checksums) comes in its old place. Extra test cases: t-914.
 - T029 (local stack): done, pull request 347. `make secrets`, `make up only=infra`, `make down`. T030 brings the server, T020 the migrations.
 - T006 (workers): done, pull request 355. Notes for T007, T008, T023, T025, T026, T046 in K-barpraza-002 (59); two extra rows in t-922, with T007.
@@ -28,9 +28,9 @@ The agent edits this. "close session" adds a dated entry.
 
 **Order of the work**
 
-1. t-925 (T020 with T021), at work since 17:05 UTC.
+1. t-926 (T022 with T025 and T034), at work since 18:55 UTC.
 2. Product first, plan tasks of one shape in one run with one pull request (D-021). The runs to the end of the foundation, in this order:
-   T022 with T025 and T034 · T004 with T005 and T008 · T026 with T027 and T028 · T007 with T009 and t-922 · T023 with T024 · T030 with T031 · T032 with T033 · T035 with T036 · the rest of T037 with T038, T039, T040, T041 · T042, a pull request dev -> main.
+   T004 with T005 and T008 · T026 with T027 and T028 · T007 with T009 and t-922 · T023 with T024 · T030 with T031 · T032 with T033 · T035 with T036 · the rest of T037 with T038, T039, T040, T041 · T042, a pull request dev -> main.
 3. Scripts in between, one after two product tasks at most: t-905 Prettier, t-918, t-902, t-901, t-906, t-914.
 4. In one batch later: a plan author works the lines of graph/knowledge/barpraza.md into the plan, then the issues and the page are made anew.
 
