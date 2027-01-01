@@ -119,3 +119,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: test writer 2 of t-916, the wrong solution "SQL first" was noticed by 7 tests
 - Detail: the program can write the same text again, so equal content proves nothing. Put a text of your own into the file before the run.
+
+## K-test-025 — A stand-in that records calls does not see what the script itself does to files
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker of the tests of t-916, a script that opened or dropped the secrets stayed green
+- Detail: plant files first, and compare content, modes and the list of files afterwards. In the same way a check of single words lets `|| true` through: compare the whole text.

@@ -159,6 +159,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-022 | left out, not called, stand-in, calls, hidden output | "Left out" is proven by the calls, not by the text | graph/knowledge/testing.md § K-test-022 |
 | K-test-023 | libtest, printed line, planted output, nocapture, line end | A line that a test prints itself needs a line end before it | graph/knowledge/testing.md § K-test-023 |
 | K-test-024 | file unchanged, marker, same content, written again | A marker text shows that a file was not written again | graph/knowledge/testing.md § K-test-024 |
+| K-test-025 | stand-in, recorded calls, files, health check, or true | A stand-in that records calls does not see what the script does to files | graph/knowledge/testing.md § K-test-025 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |
