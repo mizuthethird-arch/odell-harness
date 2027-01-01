@@ -171,3 +171,4 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | D-016 | role, devops-engineer, roster, 20 minutes, time limit, stop, progress | The right agent for each step; no agent longer than 20 minutes without a result | graph/decisions.md § D-016 |
 | D-017 | pull request, open, edit, credit line, read back | The Coordinator opens the pull request and edits the credit line out of it | graph/decisions.md § D-017 |
 | D-018 | merged code, attack, audit, after the merge, late check | No check on merged code | graph/decisions.md § D-018 |
+| D-019 | pull request, who opens, Owner, wait, credit line | The Coordinator opens every pull request, the Owner is not asked | graph/decisions.md § D-019 |

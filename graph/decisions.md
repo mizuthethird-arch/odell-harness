@@ -119,3 +119,9 @@ Format:
 - Why: a check after the merge means that the merge came too early.
 - How: RULES.md rule 20. T001, T002, T010 and T019 get no late attackers and no late auditor any more. t-913 is finished first: its checks run on its own branch, before its merge.
 - Supersedes: the late checks of T001, T002, T010 and T019 in agents/coordinator/memory.md.
+
+## D-019 — The Coordinator opens every pull request, the Owner is not asked
+- Date: 2027-01-01 · By: Owner ("I cannot be paying attention to open every PR, do it")
+- Why: the work must not wait for the Owner. The Owner knows that the line of the cloud then stands in the text (K-tool-005).
+- How: agents and the Coordinator still write no credit line anywhere. The edit that takes the line out is not repeated: it came back after every edit so far.
+- Supersedes: the edit and the read-back of D-017.
