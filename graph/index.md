@@ -18,6 +18,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-coordinator-010 | repair of a repair, new gap, drop, take back, looks | When a second repair of a wish for looks opens a new gap, drop the wish | graph/agents/coordinator.md § R-coordinator-010 |
 | R-coordinator-011 | ci, exit code, green line, notice, mod line, #[path], helper file of tests | Only the line "green: <sha> on dev <sha>" says that the CI is green | graph/agents/coordinator.md § R-coordinator-011 |
 | R-coordinator-012 | order of steps, review, full ci, lost run, new head | The reviewer reads before the last full CI, not beside it | graph/agents/coordinator.md § R-coordinator-012 |
+| R-coordinator-013 | session, reuse, resume, SendMessage, second order, third round | A helper that has reported gets no second order | graph/agents/coordinator.md § R-coordinator-013 |
 | R-test-writer-001 | second writer, blind spot, gap | A second writer finds what the first one cannot see | graph/agents/test-writer.md § R-test-writer-001 |
 | R-test-writer-002 | commit, push, lost work | Commit whole files early | graph/agents/test-writer.md § R-test-writer-002 |
 | R-test-writer-003 | too strict, second solution, style | Build a second correct solution in another style | graph/agents/test-writer.md § R-test-writer-003 |

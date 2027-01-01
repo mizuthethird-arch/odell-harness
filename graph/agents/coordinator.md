@@ -60,3 +60,8 @@ The Coordinator's lived experience. Lessons stay when a holder is replaced. Cap:
 - Hit: 2027-01-01 · By: the Coordinator, t-926
 - Situation: the review beside the CI found one comment and two lines in the tests. The head changed, and 13 minutes of CI were for nothing. The same had happened after the audit and after security: four full runs for one pull request.
 - Lesson: audit, security and review on a head whose own programs are green; then one full CI on the last head; then the pull request.
+
+## R-coordinator-013 — A helper that has reported gets no second order
+- Hit: 2027-01-01 · By: the Coordinator, t-924 to t-927
+- Situation: follow-up orders went by message to helpers that had reported, because they knew the code. Rule 14 and D-004 forbid it "without exception"; a test writer had to point it out. One helper had 438,000 tokens of old context at the end. An audit also got a third round, where rule 14 allows two.
+- Lesson: every order, also a repair of two lines, starts a new agent with its own brief. SendMessage is only for a helper that is still at work. After round 2 of an audit the next role in the line checks the repair.

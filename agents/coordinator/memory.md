@@ -40,7 +40,7 @@ The agent edits this. "close session" adds a dated entry.
 - Harness: `agents/tools/ci.sh` before each push, all five steps ok; the check `ci` runs on each push (t-904). Documents pass `npx prettier@3.10.3 --write <file>`.
 - Merge: R-coordinator and S-002. A merge commit made here with the noreply address, pushed to `dev`; GitHub then marks the pull request as merged. Never the button: it writes the private address of the account.
 - The logs of GitHub Actions are not readable from here; `commits/<sha>/check-runs` and the annotations are.
-- Workers run as helpers inside the session of the Coordinator (Agent tool) since 2027-01-01: they report the moment they end. A clone for the task lies in the scratchpad; `make ci` runs here by the proxy recipe (t-907) in /srv/ci, once, on the last head after the review (R-coordinator-012); only its line `green:` counts (R-coordinator-011). Messages to another cloud session are refused by the service: do not try again.
+- Workers run as helpers inside the session of the Coordinator (Agent tool) since 2027-01-01: they report the moment they end. Each order, also a small repair, gets a new helper (R-coordinator-013). A clone for the task lies in the scratchpad; `make ci` runs here by the proxy recipe (t-907) in /srv/ci, once, on the last head after the review (R-coordinator-012); only its line `green:` counts (R-coordinator-011). Messages to another cloud session are refused by the service: do not try again.
 
 **Open with the Owner** (told, no answer yet)
 
