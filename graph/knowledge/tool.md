@@ -13,7 +13,7 @@
 ## K-tool-003 — A worker session cannot send its report to the Coordinator
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: attacker 1 of t-911; the same refusal hit the Coordinator when writing to a worker
-- Detail: send_message was refused ("cannot tell which conversation this session belongs to"), so nothing wakes the Coordinator. The report stays the last message of the worker's session. The Coordinator sets a timer of a few minutes with every start, looks at the state of the session and reads the report there.
+- Detail: send_message was refused ("cannot tell which conversation this session belongs to"), so nothing wakes the Coordinator. The report stays the last message of the worker's session. The Coordinator sets a timer of a few minutes with every start, looks at the state of the session and reads the report there. Read at least 40 entries: when somebody has the session open, entries of the viewer push the report off a short page (two and a half minutes lost in t-913).
 
 ## K-tool-004 — Any call of cargo in a checkout with rust-toolchain.toml lets rustup download that toolchain
 - Status: PROVEN

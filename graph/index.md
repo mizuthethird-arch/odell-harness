@@ -21,6 +21,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-test-writer-004 | git config, author, committer, export, address, commit | Set author and committer in the git config of the checkout | graph/agents/test-writer.md § R-test-writer-004 |
 | R-test-writer-005 | planted repository, copied script, exclude, red for the wrong reason | Keep the scripts of a planted run out of the planted commits | graph/agents/test-writer.md § R-test-writer-005 |
 | R-test-writer-006 | table test, rows, first fault, seen red | A new row behind red rows is not seen red | graph/agents/test-writer.md § R-test-writer-006 |
+| R-test-writer-007 | stand-in, find, two searches, hidden failure | Let a stand-in fail one search at a time | graph/agents/test-writer.md § R-test-writer-007 |
 | R-auditor-001 | regression, second round, compare | Compare with the version before, not only with the original | graph/agents/auditor.md § R-auditor-001 |
 | R-auditor-002 | planted fault, red for the wrong reason, log | Read the log of a planted red before you count it | graph/agents/auditor.md § R-auditor-002 |
 | R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
