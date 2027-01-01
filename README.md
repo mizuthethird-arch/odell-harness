@@ -162,7 +162,7 @@ The harness has no `projects/` requirement. A project is a separate git reposito
 
 ## 7. Tools
 
-All tools are Python 3 standard library only (RULES rule 5), with two exceptions. The Lean check calls `lean` when it is installed. `ci.sh` is a Bash script and downloads Prettier and gitleaks in fixed versions. `ci.sh` and the hook belong to this repository; `install.py` does not copy them into a project.
+All tools are Python 3 standard library only (RULES rule 5), with three exceptions. The Lean check calls `lean` when it is installed. `ci.sh` is a Bash script and downloads Prettier and gitleaks in fixed versions. The hook is a small shell script that calls `ci.sh`. `ci.sh` and the hook belong to this repository; `install.py` does not copy them into a project.
 
 | Tool                                                                         | Purpose                                                                                                    |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
