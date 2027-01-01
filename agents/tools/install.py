@@ -33,7 +33,8 @@ BEGIN = "<!-- harness:begin -->"
 END = "<!-- harness:end -->"
 GI_BEGIN = "# harness:begin"
 GI_END = "# harness:end"
-SKIP = {"__pycache__", ".DS_Store", "runs"}
+# ci.sh, test_ci.py and hooks are the CI of the harness repository; an installed project has its own hook.
+SKIP = {"__pycache__", ".DS_Store", "runs", "ci.sh", "test_ci.py", "hooks"}
 COPY_FILES = ["RULES.md", "README.md"]
 COPY_DIRS = ["agents", "graph"]
 COPY_TEMP = ["temp-data/README.md", "temp-data/_templates"]

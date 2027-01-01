@@ -176,7 +176,7 @@ All tools are Python 3 standard library only (RULES rule 5), except the Lean che
 | `agents/tools/factory.py new / next / status / gate / flag / prune / report` | task queue, gates and run state                                                                            |
 | `agents/tools/lean_check.py`                                                 | compile `temp-data/lean/*.lean`, reject `sorry`, check labels                                              |
 | `agents/tools/ci.sh [step]`                                                  | run the checks of the CI: all steps with a table, or one of `tests`, `graph`, `commits`, `format`, `leaks` |
-| `agents/tools/hooks/pre-commit`                                              | runs the tests, graph lint and Lean check before a commit                                                  |
+| `agents/tools/hooks/pre-commit`                                              | runs the steps `tests` and `graph` of `ci.sh` before a commit                                              |
 
 The factory's gates enforce:
 
