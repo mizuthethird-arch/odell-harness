@@ -40,3 +40,8 @@ The Coordinator's lived experience. Lessons stay when a holder is replaced. Cap:
 - Hit: 2027-01-01 · By: Coordinator
 - Situation: a permission check blocked the reviewer from opening the pull request; the signal waited for an open pull request, so five minutes were lost.
 - Lesson: look at the state of the session itself every few minutes. The Coordinator opens the pull request, with a text that says only what changes: no inner process, and no list of leftovers that the Owner has not heard of before.
+
+## R-coordinator-009 — A fault that the change itself brings in is repaired before the merge
+- Hit: 2027-01-01 · By: Coordinator, t-911
+- Situation: security found a new, small hole in the coverage step; it was put into a later task, so the same scripts were opened again two minutes after the merge, and the Owner learned of it from the text of the pull request.
+- Lesson: repair it in the same task. Name each open point to the Owner before asking for the merge.
