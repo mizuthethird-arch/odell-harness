@@ -12,6 +12,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-coordinator-004 | brief, rule, regression, scrubber | A rule in a brief can cause the fault; have it attacked first | graph/agents/coordinator.md § R-coordinator-004 |
 | R-coordinator-005 | spec, task sheet, interface, exit code | A task sheet needs names, places and exit codes | graph/agents/coordinator.md § R-coordinator-005 |
 | R-coordinator-006 | message, running session, late, check the report | A message to a working session comes too late | graph/agents/coordinator.md § R-coordinator-006 |
+| R-coordinator-007 | green, merge, waiting, owner | Green means merge | graph/agents/coordinator.md § R-coordinator-007 |
 | R-test-writer-001 | second writer, blind spot, gap | A second writer finds what the first one cannot see | graph/agents/test-writer.md § R-test-writer-001 |
 | R-test-writer-002 | commit, push, lost work | Commit whole files early | graph/agents/test-writer.md § R-test-writer-002 |
 | R-test-writer-003 | too strict, second solution, style | Build a second correct solution in another style | graph/agents/test-writer.md § R-test-writer-003 |
@@ -130,3 +131,4 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | D-012 | rounds, attackers, limit, two | Two attackers, two rounds, no more | graph/decisions.md § D-012 |
 | D-013 | coverage, minimum, 75, 80, 95, limit | Coverage: 75 % is the floor, 80 % the aim | graph/decisions.md § D-013 |
 | D-014 | local CI, make ci, act, before pull request, docker | The CI is green on the own machine before a pull request opens | graph/decisions.md § D-014 |
+| D-015 | merge, green, pull request, at once | A green pull request is merged at once | graph/decisions.md § D-015 |

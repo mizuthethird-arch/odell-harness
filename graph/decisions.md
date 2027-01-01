@@ -95,3 +95,9 @@ Format:
 - Why: GitHub should see only work that is already green.
 - How: RULES.md rule 20; t-907 brings `make ci`. No copy of GitHub Actions (such as `act`): our workflow is one checkout and fifteen words of make that already run in our own containers, so the same commands run here without an image of several GB. `act` comes back on the table when a workflow uses more actions of others.
 - Supersedes: -
+
+## D-015 — A green pull request is merged at once
+- Date: 2027-01-01 · By: Owner ("im seeing the pr in green. WHY THE HELL IS NOT MERGE?")
+- Why: a green pull request that waits is finished work that nobody has.
+- How: audit, security check and review come before the pull request opens (RULES.md rule 20).
+- Supersedes: -

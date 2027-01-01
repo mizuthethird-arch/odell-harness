@@ -30,3 +30,8 @@ The Coordinator's lived experience. Lessons stay when a holder is replaced. Cap:
 - Hit: 2026-12-31 · By: Coordinator
 - Situation: a new limit was sent to a tester at work; the message waits for the end of the turn, and the report came without it.
 - Lesson: put a change into the order of the next agent. After every report, check that each point of the order is really there.
+
+## R-coordinator-007 — Green means merge
+- Hit: 2027-01-01 · By: Coordinator, fired for it
+- Situation: pull request 348 was green, and the coordinator started an audit instead of merging; the Owner saw green and no merge.
+- Lesson: put every check before the pull request opens. When it is green, merge it in the same minute and say so in one line.
