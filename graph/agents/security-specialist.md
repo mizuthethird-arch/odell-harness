@@ -4,3 +4,8 @@
 - Hit: 2027-01-01 · By: rounds 1 to 3 of t-907
 - Situation: the check against a link at the file and its folder let a folder with a link inside through.
 - Lesson: for a path try: link at the file, link at each folder above, a folder in its place, missing, a named pipe.
+
+## R-security-specialist-002 — A test of a dropped future proves only the moment at which it drops
+- Hit: 2027-01-01 · By: security of t-925
+- Situation: two green tests dropped a transaction in its work. The fault sat in BEGIN and in the first prepare, where nobody had looked.
+- Lesson: ask for each await. And after the repair of a pool, count the connections on the side of the server too: the pool showed 3, MySQL held 21.

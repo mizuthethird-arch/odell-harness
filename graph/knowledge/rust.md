@@ -49,3 +49,13 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: crates/kernel/tests/workers/tools.rs, 20 runs
 - Detail: `on_thread_start` with `mem::forget(dispatcher::set_default(..))` gives each thread the log of this one test, without a global subscriber. With a paused clock never act in the millisecond in which a round ends.
+
+## K-rust-011 — sqlx 0.9.1 with MySQL: a dropped caller dirties the pool, and five smaller traps
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: t-925 (T020), security, attacker, test writer; crates/kernel/tests/db/dropped.rs
+- Detail: (1) sqlx knows of a transaction only after the answer of BEGIN. A future dropped before gives back a connection with an open transaction, and the next write of another caller is answered Ok and lost (27 of 400). Dropped in the first prepare, the place never comes back. `after_release` with ROLLBACK and a limit of 1 second repairs both; it gives a fixed error text, because sqlx logs it and the late answer of MySQL can hold a row. (2) After that the limit of the pool no longer counts a statement that MySQL still runs: `MAX_USER_CONNECTIONS` for each user (answers 1226, not 1203). (3) The session gets PIPES_AS_CONCAT and IGNORE_SPACE: set `sql_mode` again in `after_connect`; there is one such hook, a second call replaces the first. (4) `AsyncFnOnce` with borrowed values is not `Send` enough for `tokio::spawn`: take a boxed future. (5) `tls-rustls` means ring, aws-lc-rs needs `tls-rustls-aws-lc-rs`. (6) `{:?}` of `connect_options()` shows the password. A session variable and GET_LOCK stay for the next caller: `detach()` for both.
+
+## K-rust-012 — MySQL 8.4: what its errors and locks really do
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: t-925, attacker, security and builder on a real server
+- Detail: after 1213 the transaction has ended, and what the same work writes then is saved at once. 1411 shows the value of a row, 1064 quotes the file from the fault on. `CREATE TABLE IF NOT EXISTS` needs the CREATE right also when the table is there (1142). A migration file that leaves a transaction open loses its rows and its ledger line, and the run still says applied. GET_LOCK stays until the running statement of a lost client ends; KILL QUERY on a waiting GET_LOCK gives 1317, not NULL.

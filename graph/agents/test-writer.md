@@ -54,3 +54,8 @@
 - Hit: 2027-01-01 · By: test writer 2 of t-907
 - Situation: a test started the program `kill`, which the image does not have; it would have been red on every run.
 - Lesson: start the built test program with a PATH that leaves those programs out.
+
+## R-test-writer-012 — Try the signature with a real body before you write many tests against the stub
+- Hit: 2027-01-01 · By: test writer of t-925
+- Situation: an async closure compiled with a stub that never awaited it, and failed in a spawned task. "Takes back all" was green for a fault that takes back one, because there was only one.
+- Lesson: one throwaway solution first. "All" needs at least two.

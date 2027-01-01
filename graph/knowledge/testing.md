@@ -139,3 +139,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: attacker, writers C and D of t-923, 327 ported cases
 - Detail: `filter_map(as_str)` hid a null in an enum in three cases, a fallback without `items` hid an object in place of a list in three. `value["key"] == null` is green when the key is gone: use `.get("key")`. A struct behind the schema hides a rule that the contract has lost: a refusal test asks who refused. Plant one wrong kind of value for each helper, it takes seconds with CONTRACTS_DIR. A check that holds for every table goes into the shared assertion and not into a test of its own, then no table forgets it.
+
+## K-test-029 — A dropped future is tested at every place where it waits
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: t-925, security and test writer, crates/kernel/tests/db/dropped.rs
+- Detail: poll it n times by its waker, drop it, look at what the next caller gets, and count n up until it ends by itself. `tokio::time::timeout` is too coarse: it lost 0 rows where the drop by poll showed the fault each time. Open and warm everything first, so that n always means the same place. Once COMMIT is sent nobody knows the result: do not ask that the row is absent. `SIGNAL SQLSTATE 'HY000' SET MYSQL_ERRNO = n` gives any error of MySQL; a trigger with it on the ledger tests a failed write; a user without CREATE proves that code only reads.

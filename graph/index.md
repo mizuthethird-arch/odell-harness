@@ -30,6 +30,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-auditor-002 | planted fault, red for the wrong reason, log | Read the log of a planted red before you count it | graph/agents/auditor.md § R-auditor-002 |
 | R-auditor-003 | copied target, CARGO_MANIFEST_DIR, old path, false green | A copied target/ keeps the old path of the repository | graph/agents/auditor.md § R-auditor-003 |
 | R-auditor-004 | nested case, abort handle, swap, planted fault, green break | Break the nested case and swap the two handles too | graph/agents/auditor.md § R-auditor-004 |
+| R-auditor-005 | planted fault, text twice, count by script | A planted fault hits the first place of a text that stands twice | graph/agents/auditor.md § R-auditor-005 |
 | R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
 | R-attacker-002 | spec, interface, guess, tester and builder | Walk through the sheet as two strangers | graph/agents/attacker.md § R-attacker-002 |
 | R-attacker-003 | guard, bypass, what starts it | Ask what starts the check | graph/agents/attacker.md § R-attacker-003 |
@@ -41,7 +42,10 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-attacker-009 | decided case, sheet, after the tests, missing row | Hold the cases that were decided after the tests against the tests | graph/agents/attacker.md § R-attacker-009 |
 | R-backend-engineer-001 | untested rule, report | Name what no test covers | graph/agents/backend-engineer.md § R-backend-engineer-001 |
 | R-test-writer-011 | kill, PATH, workspace image, missing program, always red | Run the tests once without the programs that the CI image lacks | graph/agents/test-writer.md § R-test-writer-011 |
+| R-test-writer-012 | signature, stub, throwaway solution, all and one | Try the signature with a real body before you write many tests against the stub | graph/agents/test-writer.md § R-test-writer-012 |
 | R-security-specialist-001 | link, folder, bypass, second path, repair | Try a repair with the neighbours of the fault, not only with the fault | graph/agents/security-specialist.md § R-security-specialist-001 |
+| R-security-specialist-002 | dropped future, pool, cancel, await | A test of a dropped future proves only the moment at which it drops | graph/agents/security-specialist.md § R-security-specialist-002 |
+| R-reviewer-001 | pull request text, numbers, the rest, all, limits | Hold each "the rest" and each "all" of a pull request text against the list in the code | graph/agents/reviewer.md § R-reviewer-001 |
 
 ## Skills
 | id | keywords / signature | one-line | fetch |
@@ -129,6 +133,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-rust-008 | tracing, ?field, plain field, quotes, scrub, line break, JSON, password | The quotes of `?text` protect a secret in a log line: do not remove them for looks | graph/knowledge/rust.md § K-rust-008 |
 | K-rust-009 | tokio, supervisor, guarded, panic hook, task_local, abort, JoinHandle, stop, watch, worker | A supervisor on tokio: six traps | graph/knowledge/rust.md § K-rust-009 |
 | K-rust-010 | tracing, set_default, multi_thread, test log, paused clock | Catch the log of a tokio runtime with many threads in a test | graph/knowledge/rust.md § K-rust-010 |
+| K-rust-011 | sqlx, mysql, pool, begin, cancel, dropped, after_release, transaction, sql_mode, ring | sqlx 0.9.1 with MySQL: a dropped caller dirties the pool, and five smaller traps | graph/knowledge/rust.md § K-rust-011 |
+| K-rust-012 | mysql, deadlock, 1213, 1064, 1411, GET_LOCK, migration, ledger, CREATE right | MySQL 8.4: what its errors and locks really do | graph/knowledge/rust.md § K-rust-012 |
 | K-test-001 | false green, table test, overlap, mutant | A test is green because another rule hides the fault | graph/knowledge/testing.md § K-test-001 |
 | K-test-002 | type, number, list, null, false green | A secret is not always a text | graph/knowledge/testing.md § K-test-002 |
 | K-test-003 | contains, exact, assertion, weakened | contains(..) hides noise and doubled output | graph/knowledge/testing.md § K-test-003 |
@@ -157,6 +163,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-026 | env_clear, LLVM_PROFILE_FILE, profraw, coverage red | A test that starts our program without any variable is red under llvm-cov | graph/knowledge/testing.md § K-test-026 |
 | K-test-027 | current_exe, child process, test name, round trip, serialize, enum, sample, contract | A test that starts itself again must prove that the child saw the same data | graph/knowledge/testing.md § K-test-027 |
 | K-test-028 | helper, filter_map, fallback, null in enum, list or object, port of tests, contracts, CONTRACTS_DIR | A test helper that reads a document stops at a wrong kind of value | graph/knowledge/testing.md § K-test-028 |
+| K-test-029 | dropped future, cancel, poll, waker, SIGNAL, trigger | A dropped future is tested at every place where it waits | graph/knowledge/testing.md § K-test-029 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |
