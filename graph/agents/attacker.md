@@ -29,3 +29,8 @@
 - Hit: 2026-12-31 · By: pipeline of barpraza-server
 - Situation: t-037, the blocker showed only when all steps ran with GitHub's own variables and failing tools.
 - Lesson: start the whole chain once as the real place does, with every tool failing, and count what is still green.
+
+## R-attacker-007 — Test each rule about a commit once on a merge
+- Hit: 2027-01-01 · By: attacker of the tests of t-911
+- Situation: all planted links stood in plain commits; two wrong solutions that see nothing in a merge stayed green.
+- Lesson: a pull request on GitHub is a merge, so plant each fault there too. A tool that breaks rules must fail when no test ran: a wrong path showed 30 false greens.

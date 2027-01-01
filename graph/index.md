@@ -25,6 +25,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-attacker-004 | foreign code, order, build script, trust | Ask at which step foreign code runs first | graph/agents/attacker.md § R-attacker-004 |
 | R-attacker-005 | comment, promise, assertion | Hold each comment of a test against its assertions | graph/agents/attacker.md § R-attacker-005 |
 | R-attacker-006 | whole chain, real environment, failing tools | Run the wrong solution the way the real place runs it | graph/agents/attacker.md § R-attacker-006 |
+| R-attacker-007 | merge, pull request, commit rule, mutants, no test ran | Test each rule about a commit once on a merge | graph/agents/attacker.md § R-attacker-007 |
 | R-backend-engineer-001 | untested rule, report | Name what no test covers | graph/agents/backend-engineer.md § R-backend-engineer-001 |
 
 ## Skills
@@ -101,6 +102,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-051 | llvm-cov, left out, tests.rs, examples, benches | cargo llvm-cov leaves out more files than those in `tests/` | graph/knowledge/ci.md § K-ci-051 |
 | K-ci-052 | mod line, crate root, tests, sibling | In a crate root, `mod x;` means the file beside it | graph/knowledge/ci.md § K-ci-052 |
 | K-ci-053 | bash, command substitution, set -e, swallowed error, git | Inside `$( a; b )` bash goes on when `a` fails | graph/knowledge/ci.md § K-ci-053 |
+| K-ci-054 | merge, diff-tree, git show, raw, pull request, nothing listed | `git diff-tree HEAD` and `git show --raw HEAD` list nothing for a clean merge | graph/knowledge/ci.md § K-ci-054 |
+| K-ci-055 | TOTAL, output of a failing test, parsed line, false green | A failing test can print the line that a script looks for | graph/knowledge/ci.md § K-ci-055 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
