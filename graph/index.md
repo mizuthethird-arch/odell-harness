@@ -142,6 +142,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-018 | broken bytes, commit message, i18n.commitEncoding | git repairs broken bytes of a commit message by itself | graph/knowledge/testing.md § K-test-018 |
 | K-test-019 | retry, stand-in, once | A planted fault that is used up after one use also catches every retry | graph/knowledge/testing.md § K-test-019 |
 | K-test-020 | exit code, bad output, table test, find -L, mutant | A table of bad outputs with one exit code proves only the exit code | graph/knowledge/testing.md § K-test-020 |
+| K-test-021 | last, first, loop, state, reset, entry before | A rule about the last one needs one before and one behind | graph/knowledge/testing.md § K-test-021 |
+| K-test-022 | left out, not called, stand-in, calls, hidden output | "Left out" is proven by the calls, not by the text | graph/knowledge/testing.md § K-test-022 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |

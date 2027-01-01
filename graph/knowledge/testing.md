@@ -99,3 +99,13 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: auditor 2 of t-911
 - Detail: the check of the output was removed and no test noticed, because each bad output came with exit 2. Plant each bad output with exit 0 too. In the same way a link to a file does not prove `find -L`; only a linked folder does.
+
+## K-test-021 — A rule about the last one needs one before and one behind
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker of the tests of t-913
+- Detail: `test result:` stood only before or only behind the row, so a solution that took the first one passed. In the same way a loop needs a good entry right before a broken one: a value kept from the entry before stayed unseen.
+
+## K-test-022 — "Left out" is proven by the calls, not by the text
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker of the tests of t-913
+- Detail: a search that ran and whose output was held back stayed green. Record the calls of the stand-in and look there.
