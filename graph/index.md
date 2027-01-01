@@ -37,6 +37,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-attacker-007 | merge, pull request, commit rule, mutants, no test ran | Test each rule about a commit once on a merge | graph/agents/attacker.md § R-attacker-007 |
 | R-attacker-008 | starts with, pattern, prefix, regex, comment | For each "starts with" rule, plant a valid start with the searched words behind it | graph/agents/attacker.md § R-attacker-008 |
 | R-backend-engineer-001 | untested rule, report | Name what no test covers | graph/agents/backend-engineer.md § R-backend-engineer-001 |
+| R-test-writer-011 | kill, PATH, workspace image, missing program, always red | Run the tests once without the programs that the CI image lacks | graph/agents/test-writer.md § R-test-writer-011 |
+| R-security-specialist-001 | link, folder, bypass, second path, repair | Try a repair with the neighbours of the fault, not only with the fault | graph/agents/security-specialist.md § R-security-specialist-001 |
 
 ## Skills
 | id | keywords / signature | one-line | fetch |
@@ -127,6 +129,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-069 | cp, link, symlink, overwrite, checkout of a stranger | `cp file target` follows a link at the target and in its folders | graph/knowledge/ci-scripts.md § K-ci-069 |
 | K-ci-070 | env -i, argv, /proc, cmdline, proxy, password | `env -i NAME=value program` shows every value in the list of processes | graph/knowledge/ci-scripts.md § K-ci-070 |
 | K-ci-071 | wait, process substitution, mapfile, flaky, fails by chance | `wait $!` after `mapfile < <(program)` can fail although the program ended well | graph/knowledge/ci-scripts.md § K-ci-071 |
+| K-ci-072 | make ci, local CI, whole CI, docker, proxy, worker machine, CI_DOCKERFILE | `make ci` of barpraza-server: how to run it, and what it does not do | graph/knowledge/ci-scripts.md § K-ci-072 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |

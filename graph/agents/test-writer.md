@@ -49,3 +49,8 @@
 - Hit: 2027-01-01 · By: test writer 1 of t-916
 - Situation: 16 tests moved from one YAML reader to another.
 - Lesson: compare which tests are red. 29 faults showed in one second that no check got lost.
+
+## R-test-writer-011 — Run the tests once without the programs that the CI image lacks
+- Hit: 2027-01-01 · By: test writer 2 of t-907
+- Situation: a test started the program `kill`, which the image does not have; it would have been red on every run.
+- Lesson: start the built test program with a PATH that leaves those programs out.

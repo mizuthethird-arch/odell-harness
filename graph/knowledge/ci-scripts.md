@@ -119,3 +119,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: test writer 5 of t-907, 3 of 6000 runs, bash 5.2.21
 - Detail: a script stops now and then for no reason. Write the output into a file, check the exit code, then read the file. A rare red test is a reason to run the suite a hundred times, not to start it again.
+
+## K-ci-072 — `make ci` of barpraza-server: how to run it, and what it does not do
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: t-907, six real runs
+- Detail: On a worker machine of the cloud follow agents/factory/tasks/t-907-proxy-recipe.md (about 7 minutes, one run at a time). Only the last line `green: …` proves a run. It does not apply an `env:` line of a workflow step, and the workspace image has no program `kill`.
