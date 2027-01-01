@@ -63,7 +63,7 @@
 ## K-tool-013 — Hooks of the caller run in every clone
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: auditor 1 of t-907, run with real git
-- Detail: A hook that ends with 0 can change the merge, and one that fails gives `git merge` the exit code 1, the same as a conflict. Clone with `--config core.hooksPath=/dev/null`. `git merge --no-verify` is not enough: `prepare-commit-msg` and `post-merge` still run.
+- Detail: A hook that ends with 0 can change the merge, and one that fails gives `git merge` the exit code 1, the same as a conflict. Clone with `--config core.hooksPath=/dev/null`. `git merge --no-verify` is not enough: `prepare-commit-msg` and `post-merge` still run. The setting also stops hooks that `init.templateDir` copies in.
 
 ## K-tool-014 — `mktemp -d` gives a relative path when TMPDIR is relative
 - Status: PROVEN

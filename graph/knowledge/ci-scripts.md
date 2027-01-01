@@ -113,4 +113,4 @@
 ## K-ci-070 — `env -i NAME=value program` shows every value in the list of processes
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: security check of t-907
-- Detail: Give `env` only names, as `--unset=<name>`, and let the allowed variables be inherited.
+- Detail: Give `env` only names, as `--unset=<name>`, and let the allowed variables be inherited. Read the names from `env -0`: it also shows `SHELLOPTS`, exported functions and names that bash cannot use. Compare whole names, or `PATH HOME` gets through.
