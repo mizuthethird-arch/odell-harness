@@ -125,3 +125,8 @@ Format:
 - Why: the work must not wait for the Owner. The Owner knows that the line of the cloud then stands in the text (K-tool-005).
 - How: agents and the Coordinator still write no credit line anywhere. The edit that takes the line out is not repeated: it came back after every edit so far.
 - Supersedes: the edit and the read-back of D-017.
+
+## D-020 — Only dev and main are long-term branches
+- Date: 2027-01-01 · By: Owner ("do a cleanup of branches, only dev and main are long term branches")
+- Why: a branch that stays after its merge hides what is still open.
+- How: RULES.md rule 20. GitHub deletes the branch of a pull request at the merge. A branch without a pull request is not pushed any more (`review/…`, `audit/…`). A cloud session cannot delete a branch (403), so the Owner deletes the three old ones: feature/T001-foundation-workspace, feature/T002-foundation-kernel-config, review/barpraza.
