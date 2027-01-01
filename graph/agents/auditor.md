@@ -20,3 +20,8 @@
 - Situation: a test that blocks in the round said nothing about work that blocks inside `guarded`; and after one task became two, an `abort()` on the wrong one stayed green.
 - Lesson: plant each fault in the inner case as well, and when a repair splits something in two, swap the two parts as a fault.
 - Lesson 2: a planted fault that hangs goes on after the time limit of `cargo test`: the test program is a child of cargo. One of them grew to 6.8 GB in 25 minutes. Run the program itself with `timeout`, and look with `ps` at the end.
+
+## R-auditor-005 — A planted fault hits the first place of a text that stands twice
+- Hit: 2027-01-01 · By: the auditor of t-924
+- Situation: two faults for a new operation of a YAML file landed in an old one. The hash test of the old parts turned red and looked like the proof.
+- Lesson: plant only in a text that stands once, or in the last match, and read which test failed. Count red and green from the log with a script, never by hand.

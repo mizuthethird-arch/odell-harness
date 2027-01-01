@@ -18,3 +18,4 @@ The Owner reads exceptions here, not steps (agents/factory/FACTORY.md).
 - 2027-01-01 t-919 T006: workers that survive a panic — pruned; distillation recorded in graph
 - 2027-01-01 t-921 T012: the order and payment contracts — pruned; distillation recorded in graph
 - 2027-01-01 t-923 T011, T013, T014, T015, T016: the other contracts, in one pull request — pruned; distillation recorded in graph
+- 2027-01-01 t-924 T017, T018: all contracts at once, and the ports between modules — pruned; distillation recorded in graph
