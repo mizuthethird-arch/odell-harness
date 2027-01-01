@@ -129,3 +129,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: auditor 1 of t-916, the step Coverage was red every time
 - Detail: `env_clear()` takes LLVM_PROFILE_FILE away too, so the program writes `default_*.profraw` into its own folder. Pass this one variable on. `cargo test` shows nothing of it: a test writer runs `cargo llvm-cov` once before the tests are frozen.
+
+## K-test-027 — A test that starts itself again must prove that the child saw the same data
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: reviewer, attacker and test writers of t-921 (T012)
+- Detail: with a copied test name the child checked another table and both were green. The child prints what it checks, the parent compares. Three more blind spots of one day: a round trip that compares the raw value says nothing about the struct, so write the struct itself; one sample for each text lets a closed enum through, so send every allowed value; when the child reads an opened contract, expectations read from it are empty, so keep the real one beside it and let an unknown place panic.

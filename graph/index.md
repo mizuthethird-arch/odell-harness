@@ -155,6 +155,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-024 | file unchanged, marker, same content, written again | A marker text shows that a file was not written again | graph/knowledge/testing.md § K-test-024 |
 | K-test-025 | stand-in, recorded calls, files, health check, or true | A stand-in that records calls does not see what the script does to files | graph/knowledge/testing.md § K-test-025 |
 | K-test-026 | env_clear, LLVM_PROFILE_FILE, profraw, coverage red | A test that starts our program without any variable is red under llvm-cov | graph/knowledge/testing.md § K-test-026 |
+| K-test-027 | current_exe, child process, test name, round trip, serialize, enum, sample, contract | A test that starts itself again must prove that the child saw the same data | graph/knowledge/testing.md § K-test-027 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |
