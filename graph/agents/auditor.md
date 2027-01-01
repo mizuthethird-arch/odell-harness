@@ -29,4 +29,4 @@
 ## R-auditor-006 — A copied target/ holds several builds of a test program, and a child prints "ok" into a red log
 - Hit: 2027-01-01 · By: the auditor of t-927
 - Situation: the first round of faults ran old programs, and only the run without a fault showed it. Later a child's `test result: ok` made a red look green.
-- Lesson: take the program from the `Executable` lines of cargo, and count red by the exit code. A limit is tested at the largest size that is still accepted: a row above it is refused and proves nothing.
+- Lesson: take the program from the `Executable` lines of cargo, and count red by the exit code. A limit is tested at the largest size that is still accepted: a row above it is refused and proves nothing. When a sum has two parts, the largest accepted pair is another size than the largest single one: work it out from the formula and measure it at the highest quality too.
