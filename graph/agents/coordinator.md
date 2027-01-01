@@ -35,3 +35,8 @@ The Coordinator's lived experience. Lessons stay when a holder is replaced. Cap:
 - Hit: 2027-01-01 · By: Coordinator, fired for it
 - Situation: pull request 348 was green, and the coordinator started an audit instead of merging; the Owner saw green and no merge.
 - Lesson: put every check before the pull request opens. When it is green, merge it in the same minute and say so in one line.
+
+## R-coordinator-008 — Watch for the worker that stops, not only for its success
+- Hit: 2027-01-01 · By: Coordinator
+- Situation: a permission check blocked the reviewer from opening the pull request; the signal waited for an open pull request, so five minutes were lost.
+- Lesson: look at the state of the session itself every few minutes. The Coordinator opens the pull request, with a text that says only what changes: no inner process, and no list of leftovers that the Owner has not heard of before.

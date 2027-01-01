@@ -16,6 +16,5 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-908 | compare the old and the new scrub() on random texts and list what only the new one shows | medium | low | queued |
 | t-909 | compare a merged Cargo.lock with both parents: new, missing and changed entries | medium | low | queued |
 | t-910 | a second mode of `make ci` with failing tools, which counts the checks that stay green (split from t-907) | medium | low | queued |
-| t-911 | Close the gaps that the audit of the CI core found (T037c) | - | - | active |
-| t-912 | six test cases of the CI scripts that the audit of t-911 missed; the scripts are right | low | low | queued |
-| t-913 | three small hardenings of the CI scripts from the security check of t-911, in one pull request with t-912 | low | low | queued |
+| t-911 | Close the gaps that the audit of the CI core found (T037c) | - | - | done |
+| t-913 | The nine points that t-911 left open (holds t-912) | - | - | active |

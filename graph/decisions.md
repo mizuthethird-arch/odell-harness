@@ -107,3 +107,9 @@ Format:
 - Why: an auditor worked 37 minutes on a merged pull request, at the end on a test of the far future, and gave no report; roles in `agents/` were not chosen by the task.
 - How: RULES.md rule 14; the first line of a report names the loaded AGENT.md; the Coordinator looks after 10 and 20 minutes and stops at 20.
 - Supersedes: R-coordinator-002 where it says to wait for the report: after 20 minutes without a result the agent is stopped.
+
+## D-017 — The Coordinator opens the pull request and edits the credit line out of it
+- Date: 2027-01-01 · By: Owner ("you should do it and edit it to remove it in the same PR")
+- Why: no credit line in a pull request.
+- How: RULES.md rule 10; read the text back after the edit and say so when the line came back (K-tool-005).
+- Supersedes: the exception of 2026-12-31 in rule 10.
