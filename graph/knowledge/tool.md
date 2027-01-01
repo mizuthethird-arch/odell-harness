@@ -8,7 +8,7 @@
 ## K-tool-002 — A coverage image fails behind a proxy with UnknownIssuer
 - Status: REPORTED-ONLY
 - Verified: 2026-12-31 · Source: reports of the T003 builder and auditor
-- Detail: rustup inside the image build does not know the certificate of the proxy. A copy of the Dockerfile outside the repository with the CA bundle added builds; the Dockerfile in the repository stays unchanged. Start `dockerd` first. The proxy also refuses plain http with 405: in the copy, change `http:` to `https:` in `/etc/apt/sources.list.d/debian.sources` before `apt-get update` (PROVEN 2027-01-01, auditor 1 of t-911). The copy also needs `SSL_CERT_FILE` and `CARGO_HTTP_CAINFO` as ENV, and apt needs `Acquire::https::CAInfo`; with these all 15 steps were green (PROVEN 2027-01-01, auditor 1 of t-913).
+- Detail: rustup inside the image build does not know the certificate of the proxy. A copy of the Dockerfile outside the repository with the CA bundle added builds; the Dockerfile in the repository stays unchanged. Start `dockerd` first. The proxy also refuses plain http with 405: in the copy, change `http:` to `https:` in `/etc/apt/sources.list.d/debian.sources` before `apt-get update` (PROVEN 2027-01-01, auditor 1 of t-911). The copy also needs `SSL_CERT_FILE` and `CARGO_HTTP_CAINFO` as ENV, and apt needs `Acquire::https::CAInfo`; with these all 15 steps were green (PROVEN 2027-01-01, auditor 1 of t-913). Since T029 `docker/.dockerignore` is `*`, so COPY cannot bring in the certificate; a heredoc `COPY <<'EOF'` in the copy of the Dockerfile works (PROVEN 2027-01-01, auditor of t-916).
 
 ## K-tool-003 — A worker session cannot send its report to the Coordinator
 - Status: PROVEN
@@ -18,7 +18,7 @@
 ## K-tool-004 — Any call of cargo in a checkout with rust-toolchain.toml lets rustup download that toolchain
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: three workers of t-911; also with `--offline` and `--version`
-- Detail: set `RUSTUP_AUTO_INSTALL=0` where nothing may be installed.
+- Detail: set `RUSTUP_AUTO_INSTALL=0` where nothing may be installed. Export it for the whole shell: `rustup toolchain list` downloads too (auditor of t-916).
 
 ## K-tool-005 — The cloud environment adds a credit line to every text of a pull request that is sent from it
 - Status: PROVEN
@@ -53,4 +53,4 @@
 ## K-tool-011 — A `for` loop in `sh -c` returns only the result of its last round
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: auditor 1 of t-916, a bucket that could not be made stayed hidden
-- Detail: write `set -e` before the loop.
+- Detail: write `set -e` before the loop. `weed shell` 4.59 ends with 1 when it refuses a bucket name, so `set -e` stops there; a name with a blank makes a bucket of its first word and ends with 0.
