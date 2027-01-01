@@ -20,7 +20,7 @@ The agent edits this. "close session" adds a dated entry.
 - T029 (local stack): built on its branch (cecc23d), pull request 347. Open: merge dev, docker/.dockerignore, secrets hidden from the workspace container, tests to saphyr, K-barpraza-004. Then audit, security, review.
 - T006 (workers): tests on its branch (c265457), 18 red, no code yet. One panic hook for the whole process (K-barpraza-002).
 - T012 (order contracts): tests on its branch (adbd899). Open: each event schema of asyncapi.yaml checked alone, a missing `patch` in METHODS, the dummy key joined at run time (the leak scan takes it for a real one).
-- T001, T002, T010, T019 still get their attackers and second auditor before dev goes into main.
+- T001, T002, T010, T019: no late checks any more (D-018).
 - Branches from before 2816bff merge the newest dev first, or the commit check is red.
 - Two merged branches could not be deleted from here (T001, T002); the Owner can do it.
 

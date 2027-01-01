@@ -1,9 +1,14 @@
 # Coordinator record
 - Role: agents/coordinator/AGENT.md
-- Status: fired 2027-01-01 (the first holder); the next holder is provisionally hired by the Owner on the same day
+- Status: provisionally hired 2027-01-01 (the second holder), 1 strike; the first holder was fired on the same day
 - Version of AGENT.md: v1.0
 
-## Strikes (two = fired)
+## Strikes of the second holder (two = fired)
+| # | Date | What happened | Proof (link or output) |
+|---|------|---------------|------------------------|
+| S1 | 2027-01-01 | Merged t-911 with a small hole that the change itself brought in, told the Owner of it only in the text of the pull request, and sent an attacker to the follow-up of the same scripts two minutes after the merge. Also wrote a credit line into pull request 350 | pull request 350, R-coordinator-009, D-018 |
+
+## Strikes of the first holder
 | # | Date | What happened | Proof (link or output) |
 |---|------|---------------|------------------------|
 | S1 | 2026-12-31 | Merged four tasks without attackers, second auditor and distillation, ran tests himself, and did not say so until he reread the pipeline | DONE.md, R-coordinator-003 |
