@@ -48,7 +48,7 @@
 ## K-ci-024 — A planted key written whole in a test turns the leak scan red for good
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: fifth spec attacker of the CI core
-- Detail: a later repair does not help, the key stays in the history. Join it from two parts when the test runs.
+- Detail: a later repair does not help, the key stays in the history. Join it from two parts when the test runs. Also a harmless dummy: `"tracking_token_hash": "0123456789abcdef".repeat(4)` was a hit (T012), because the rule looks at the name and at 10 signs or more; `"ab".repeat(32)` is none. Run gitleaks over `origin/dev..HEAD` before each push of new tests.
 
 ## K-ci-029 — The default rules of gitleaks skip some paths
 - Status: PROVEN
