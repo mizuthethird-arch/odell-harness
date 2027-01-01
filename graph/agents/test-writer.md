@@ -28,7 +28,7 @@
 ## R-test-writer-006 — A new row behind red rows is not seen red
 - Hit: 2027-01-01 · By: test writer 3 of t-911
 - Situation: a table test stops at its first fault, so new rows behind it never ran.
-- Lesson: run each new row alone in a scratch copy and read its own message.
+- Lesson: run each new row alone in a scratch copy and read its own message. Or break the rule so narrowly that only the new row turns red (t-913).
 
 ## R-test-writer-007 — Let a stand-in fail one search at a time
 - Hit: 2027-01-01 · By: test writer 1 of t-913
