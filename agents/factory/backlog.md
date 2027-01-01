@@ -20,3 +20,4 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-915 | barpraza-server: `.claude/settings.json` that turns off the credit lines of the tool (Owner, 2027-01-01) | right after t-913 | low | active |
 | t-914 | Extra test cases that the audits of t-913 named, and `has_code` without links; sheet written | low | low | queued |
 | t-913 | The nine points that t-911 left open (holds t-912) | - | - | done |
+| t-916 | T029 The local stack: make secrets, make up, make down | - | - | active |
