@@ -25,3 +25,8 @@
 - Hit: 2027-01-01 · By: the auditor of t-924
 - Situation: two faults for a new operation of a YAML file landed in an old one. The hash test of the old parts turned red and looked like the proof.
 - Lesson: plant only in a text that stands once, or in the last match, and read which test failed. Count red and green from the log with a script, never by hand.
+
+## R-auditor-006 — A copied target/ holds several builds of a test program, and a child prints "ok" into a red log
+- Hit: 2027-01-01 · By: the auditor of t-927
+- Situation: the first round of faults ran old programs, and only the run without a fault showed it. Later a child's `test result: ok` made a red look green.
+- Lesson: take the program from the `Executable` lines of cargo, and count red by the exit code. A limit is tested at the largest size that is still accepted: a row above it is refused and proves nothing.

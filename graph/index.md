@@ -34,6 +34,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-auditor-003 | copied target, CARGO_MANIFEST_DIR, old path, false green | A copied target/ keeps the old path of the repository | graph/agents/auditor.md § R-auditor-003 |
 | R-auditor-004 | nested case, abort handle, swap, planted fault, green break | Break the nested case and swap the two handles too | graph/agents/auditor.md § R-auditor-004 |
 | R-auditor-005 | planted fault, text twice, count by script | A planted fault hits the first place of a text that stands twice | graph/agents/auditor.md § R-auditor-005 |
+| R-auditor-006 | copied target, Executable, exit code, child test, largest accepted size | A copied target/ holds several builds of a test program, and a child prints "ok" into a red log | graph/agents/auditor.md § R-auditor-006 |
 | R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
 | R-attacker-002 | spec, interface, guess, tester and builder | Walk through the sheet as two strangers | graph/agents/attacker.md § R-attacker-002 |
 | R-attacker-003 | guard, bypass, what starts it | Ask what starts the check | graph/agents/attacker.md § R-attacker-003 |
