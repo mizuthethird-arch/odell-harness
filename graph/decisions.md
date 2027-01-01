@@ -130,3 +130,9 @@ Format:
 - Date: 2027-01-01 · By: Owner ("do a cleanup of branches, only dev and main are long term branches")
 - Why: a branch that stays after its merge hides what is still open.
 - How: RULES.md rule 20. GitHub deletes the branch of a pull request at the merge. A branch without a pull request is not pushed any more (`review/…`, `audit/…`). A cloud session cannot delete a branch (403), so the Owner deletes the three old ones: feature/T001-foundation-workspace, feature/T002-foundation-kernel-config, review/barpraza.
+
+## D-021 — Plan tasks of one shape go through the pipeline in one run
+- Date: 2027-01-01 · By: Coordinator
+- Why: the steps around a task (attack, audit, security, full CI twice, review, merge) take about 50 minutes, whether it is 13 tests or 300. T011 and T013 to T016 have the same shape and the same files.
+- How: one sheet, one branch, one pull request that names each issue; each commit starts with its own plan task; each issue closes with its own atoms. At most about 350 cases or 60 tests of new behaviour in a run, so that the audit still reads all of it. Nothing of the pipeline is left out.
+- Also: the workers run as helpers inside the session of the Coordinator and report at once; the full CI runs beside the audit or the security check.

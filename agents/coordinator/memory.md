@@ -29,7 +29,8 @@ The agent edits this. "close session" adds a dated entry.
 **Order of the work**
 
 1. t-923 (T011, T013 to T016 in one pull request), at work since 14:20 UTC.
-2. Product first: T017, T018, T020, T030, T031. T042 closes the phase with a pull request dev -> main.
+2. Product first, plan tasks of one shape in one run with one pull request (D-021). The runs to the end of the foundation, in this order:
+   T017 with T018 · T020 with T021 · T022 with T025 and T034 · T004 with T005 and T008 · T026 with T027 and T028 · T007 with T009 and t-922 · T023 with T024 · T030 with T031 · T032 with T033 · T035 with T036 · the rest of T037 with T038, T039, T040, T041 · T042, a pull request dev -> main.
 3. Scripts in between, one after two product tasks at most: t-905 Prettier, t-918, t-902, t-901, t-906, t-914.
 4. In one batch later: a plan author works the lines of graph/knowledge/barpraza.md into the plan, then the issues and the page are made anew.
 
