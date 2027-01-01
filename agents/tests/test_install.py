@@ -1,6 +1,7 @@
 """Tests for agents/tools/install.py: install, verify, drift, upgrade, and the hook."""
 import importlib.util
 import io
+import json
 import subprocess
 import tempfile
 import unittest
@@ -94,6 +95,34 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
         kept = (self.target / ".githooks" / "pre-commit.local").read_text(encoding="utf-8")
         self.assertIn("team-check", kept)
+
+    def test_ci_of_the_harness_is_not_installed(self):
+        code, out = quiet(install.install, self.target, "new", "demo", False)
+        self.assertEqual(code, 0, out)
+        agents = self.target / "harness" / "agents"
+        found = [name for name in ("tools/ci.sh", "tests/test_ci.py", "tools/hooks") if (agents / name).exists()]
+        self.assertEqual(found, [], "the CI belongs to the harness repository only")
+        for neighbour in ("tools/install.py", "tests/test_install.py"):
+            self.assertTrue((agents / neighbour).exists(), f"{neighbour} is missing")
+
+    def test_old_hook_folder_stays_clean_after_a_new_install(self):
+        quiet(install.install, self.target, "new", "demo", False)
+        # An older installer copied this file and wrote it into the manifest.
+        name = "agents/tools/hooks/pre-commit"
+        old = self.target / "harness" / name
+        old.parent.mkdir(exist_ok=True)
+        old.write_text("#!/bin/sh\necho old-hook\n", encoding="utf-8")
+        manifest = self.target / ".harness" / "manifest.json"
+        content = json.loads(manifest.read_text(encoding="utf-8"))
+        content["files"][name] = install.sha256(old)
+        manifest.write_text(json.dumps(content), encoding="utf-8")
+
+        code, out = quiet(install.install, self.target, "existing", "demo", False)
+        self.assertEqual(code, 0, out)
+        code, out = quiet(install.verify, self.target)
+        self.assertEqual(code, 0, out)
+        files = json.loads(manifest.read_text(encoding="utf-8"))["files"]
+        self.assertFalse(name in files, "the new manifest still holds the old hook")
 
 
 if __name__ == "__main__":

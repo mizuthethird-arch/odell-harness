@@ -424,9 +424,9 @@ class DownloadedProgramsTests(PlantedRepository):
 
 
 class HookTests(PlantedRepository):
-    def test_hook_calls_the_steps_without_a_download_and_keeps_their_fault(self):
+    def test_hook_calls_only_tests_and_graph_and_keeps_their_fault(self):
         shutil.copy(REPO / "agents/tools/hooks/pre-commit", self.repo / "agents/tools/hooks/pre-commit")
-        steps = ["tests", "graph", "commits"]
+        steps = ["tests", "graph"]
         for red in [None, *steps]:
             with self.subTest(red=red):
                 calls = self.tmp / "calls"
@@ -436,7 +436,7 @@ class HookTests(PlantedRepository):
                 run = subprocess.run(["sh", "agents/tools/hooks/pre-commit"], cwd=self.repo, env=self.env,
                                      capture_output=True)
                 if red is None:
-                    self.assertEqual(sorted(calls.read_text().split()), sorted(steps), "the steps of the hook")
+                    self.assertEqual(sorted(calls.read_text().splitlines()), sorted(steps), "the steps of the hook")
                 self.assertEqual(run.returncode != 0, red is not None, f"the hook ends with {run.returncode}")
 
 
@@ -459,11 +459,10 @@ class SettingsTests(unittest.TestCase):
         lines = [line.split("#")[0].strip() for line in read(".gitleaks.toml").splitlines()]
         self.assertEqual([line for line in lines if line], ["[extend]", "useDefault = true"])
 
-    def test_gitleaks_ignores_only_the_two_dummy_keys_of_the_template(self):
+    def test_gitleaks_ignores_only_the_dummy_key_of_the_template(self):
         lines = [line.split("#")[0].strip() for line in read(".gitleaksignore").splitlines()]
-        place = "b5bb34751491edda3038a2355562a02693aea3a6:agents/blueprint/atomic-blueprint-template.html"
-        self.assertEqual(sorted(line for line in lines if line),
-                         [f"{place}:aws-access-token:1529", f"{place}:github-pat:1529"])
+        place = "177d2bdb17e09c9ed69bcfa22045e6551f7c22bd:agents/blueprint/atomic-blueprint-template.html"
+        self.assertEqual([line for line in lines if line], [f"{place}:aws-access-token:1529"])
 
 
 class WorkflowTests(unittest.TestCase):
