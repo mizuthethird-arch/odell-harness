@@ -25,16 +25,6 @@
 - Verified: 2026-12-31 · Source: second spec attacker of the CI core
 - Detail: `gitleaks:allow` in the line, `.gitattributes` with `-diff`, an own allowlist, or a fingerprint without a commit. Use `--ignore-gitleaks-allow`, `--remerge-diff --text` in `--log-opts`, a fixed config and ignore lines that start with 40 digits. `-v` prints the key: add `--redact`.
 
-## K-ci-008 — Settings files can switch cargo tools off
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: second spec attacker of the CI core
-- Detail: an alias in `.cargo/config.toml` for fmt, clippy, llvm-cov or audit ends with 0; so does `disable_all_formatting`. A test holds that such files do not exist.
-
-## K-ci-010 — cargo llvm-cov does not count some files
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: second spec attacker of the CI core
-- Detail: undeclared files, code behind a feature, `src/tests/` and `*_tests.rs` give 0 countable lines. Take "no code yet" only when no file in `src/` contains `fn `.
-
 ## K-ci-012 — One job is simpler and safer than several with a guard job
 - Status: DERIVED
 - Verified: 2026-12-31 · Source: second spec attacker of the CI core
@@ -50,31 +40,6 @@
 - Verified: 2026-12-31 · Source: third spec attacker of the CI core
 - Detail: an ignore line for the first commit does not cover it. Use `--remerge-diff --text`: only what the merge itself changed is shown, a key planted in a merge is still found.
 
-## K-ci-015 — cargo llvm-cov started inside cargo llvm-cov multiplies without end
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: third spec attacker of the CI core
-- Detail: the inherited RUSTC_WRAPPER calls itself: 3267 processes after 3.5 s. Tests use stand-ins for cargo and docker.
-
-## K-ci-016 — test = false or a cargo runner switches tests off with exit 0
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: third spec attacker of the CI core
-- Detail: demand for each test file a line `Running tests/...` and its own `test result:` line.
-
-## K-ci-018 — docker compose run builds a missing image
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: fourth spec attacker of the CI core
-- Detail: also with `--pull never` and `pull_policy: never`. Do not promise that a step never builds. After a red `ci-image` the next step builds the committed Dockerfile without a word, and later steps are `ok` on another image (builder of t-907).
-
-## K-ci-020 — cargo llvm-cov ends with 1 on a crate without code
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: fourth spec attacker of the CI core
-- Detail: the message is `no coverage data found`. Do not call it for a crate without `fn `.
-
-## K-ci-021 — A committed .env or a link named .cargo goes around a list of forbidden paths
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: fourth spec attacker of the CI core
-- Detail: `COMPOSE_FILE` in `.env` takes another Dockerfile; a link gives cargo a config that git lists under another name. Forbid the name itself, whatever it is.
-
 ## K-ci-022 — gitleaks ends with 0 after a git error
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: fourth spec attacker of the CI core
@@ -85,75 +50,30 @@
 - Verified: 2026-12-31 · Source: fifth spec attacker of the CI core
 - Detail: a later repair does not help, the key stays in the history. Join it from two parts when the test runs.
 
-## K-ci-026 — A make target that is not phony is switched off by a file of its name
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: sixth spec attacker of the CI core
-- Detail: also a helper such as FORCE: `make: ... is up to date`, exit 0. Put every plain target and helper in `.PHONY` and test it with planted empty files.
-
-## K-ci-027 — build.rs runs from clippy on, without a line in Cargo.toml
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: sixth spec attacker of the CI core
-- Detail: it can rewrite scripts and later steps on the mounted checkout. Checks that run no foreign code come first; the reviewer reads every build.rs.
-
 ## K-ci-029 — The default rules of gitleaks skip some paths
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: sixth spec attacker of the CI core
 - Detail: svg, pdf, bin, node_modules and foreign lock files: a key there gives `no leaks found`. In the mode `git` it also misses commit messages, file names, UTF-16 and gzip (8.30.1, security step of t-904).
-
-## K-ci-031 — Doc-tests print a result line without a Running line
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: tester 1 of t-037
-- Detail: a check that pairs `Running` with `test result:` must not count the result of the doc tests for a missing file.
 
 ## K-ci-032 — A script in a container cannot write the summary of GitHub by itself
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: tester 2 of t-037
 - Detail: `docker compose run` knows neither `GITHUB_STEP_SUMMARY` nor its file. Hand over both with `--env` and `--volume`.
 
-## K-ci-033 — MAKEFLAGS=-n in a workflow makes every make word green and runs nothing
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: tester 2 and the second attacker of round 2 of t-037, run with make
-- Detail: a test refuses MAKEFLAGS, COMPOSE_FILE and PATH in the env of the workflow.
-
-## K-ci-034 — Options of docker compose run can make every check in a container green
-- Status: ASSUMED for docker's exit code (from its help text), PROVEN that the tests did not see it
-- Verified: 2026-12-31 · Source: test attacker 1 of t-037
-- Detail: `--detach`, `--entrypoint true`, or `entrypoint` and `command` in compose.yaml. Allow only `--rm`, `--user`, `--env`, `--volume`.
-
 ## K-ci-035 — --first-parent hides every commit of a pull request from the leak scan
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: test attacker 3 of t-037
 - Detail: HEAD of a pull request is GitHub's merge; only its first parent is read. No option may narrow the history: also `--max-count`, `--since`, `--diff-filter`, paths, `--enable-rule`.
-
-## K-ci-036 — SHELLOPTS=noexec or a function BASH_FUNC_make makes each bash step green
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: test attacker 3 of t-037
-- Detail: one variable in the env of the workflow is enough. Allow only the variables the workflow needs.
-
-## K-ci-037 — RUSTFLAGS=--cap-lints=allow beats clippy -D warnings
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: test attacker 3 of t-037
-- Detail: exit 101 became 0. GITLEAKS_CONFIG_TOML replaces the rules of gitleaks when `--config` is missing. Name the allowed variables of the image and of compose.yaml.
 
 ## K-ci-038 — printf into grep -q loses a hit in a long output under pipefail
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: test attacker of round 2 of t-037
 - Detail: grep stops at its hit, printf dies by SIGPIPE, and the hit counts as none: an ignored test before 300 KB of output was `ok`. Use `grep ... <<< "$output"` or a file.
 
-## K-ci-039 — A step can change all later ones through GITHUB_ENV
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: second attacker of round 2 of t-037
-- Detail: `MAKEFLAGS=-n` written there made 14 of 15 steps green. Plant the files of GITHUB_ENV, GITHUB_PATH and GITHUB_OUTPUT and hold them empty.
-
 ## K-ci-040 — gitleaks reads no commit messages, and --verbose prints names of files raw
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: second attacker of round 2 of t-037
 - Detail: a file name with a line end and `::` becomes an order to GitHub in the log.
-
-## K-ci-042 — A .package-cache of root makes cargo audit skip the index with exit 0
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: builder of t-037
-- Detail: `couldn't update crates.io index` is only a warning; packages that were taken back are then not checked. Only a .package-cache that cannot be opened gives it; a registry folder without the right to write does not (0.23.0). Remove the lock files after `cargo install` in the image, and be red on that line.
 
 ## K-ci-043 — clippy -D warnings does not cover the manifest warnings of cargo
 - Status: PROVEN

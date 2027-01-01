@@ -14,3 +14,8 @@
 - Hit: 2027-01-01 · By: auditor 2 of t-916
 - Situation: 15 breaks in files that a test reads at run time looked unnoticed; the program read the old folder.
 - Lesson: force a new build in each copy, and see one known break turn red before you believe a green one.
+
+## R-auditor-004 — Break the nested case and swap the two handles too
+- Hit: 2027-01-01 · By: both auditors of t-919
+- Situation: a test that blocks in the round said nothing about work that blocks inside `guarded`; and after one task became two, an `abort()` on the wrong one stayed green.
+- Lesson: plant each fault in the inner case as well, and when a repair splits something in two, swap the two parts as a fault.

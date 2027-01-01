@@ -39,3 +39,13 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: audit, two security rounds, three builders and writers of t-917
 - Detail: `?` writes a line break as two signs, so a rule that ends at white space hides the whole secret, and it keeps a text that is JSON from being read as JSON. As a plain field both show a password. Two repairs each opened a new gap: a wider rule swallowed the name of a later secret, and writing the breaks out missed a cause that is JSON. When the way a text is written changes, run old and new side by side: the break before, inside and behind the secret, and the whole text as a JSON object and list.
+
+## K-rust-009 — A supervisor on tokio: six traps
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: t-919 (T006), attacker, two audits, security step
+- Detail: (1) A dropped or aborted outer task lets its inner task go on; abort it in a `Drop`, and wait for it by a sender that each inner task holds. (2) A panic hook set at each call makes a chain that overflows the stack: `Once`. (3) "Is this panic mine" belongs in a `task_local`; a thread flag over an await leaks the text, `task::try_id()` silences all. It does not reach `spawn_blocking`. (4) When the hook is silent, the log line must not depend on the caller that waits: after a timeout nobody waits. Log in a small task, never in the hook or a `Drop`. (5) The supervisor can die too: `watch::Sender::is_closed()` shows it. (6) `stop()` by `watch` and `closed()` works for each call, `Notify` and a taken JoinHandle do not.
+
+## K-rust-010 — Catch the log of a tokio runtime with many threads in a test
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: crates/kernel/tests/workers/tools.rs, 20 runs
+- Detail: `on_thread_start` with `mem::forget(dispatcher::set_default(..))` gives each thread the log of this one test, without a global subscriber. With a paused clock never act in the millisecond in which a round ends.

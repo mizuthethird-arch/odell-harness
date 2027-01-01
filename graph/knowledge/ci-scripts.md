@@ -28,7 +28,7 @@
 ## K-ci-051 — cargo llvm-cov leaves out more files than those in `tests/`
 - Status: REPORTED-ONLY
 - Verified: 2027-01-01 · Source: attacker 2 of t-911, src/report.rs of cargo-llvm-cov 0.9.4
-- Detail: also `examples/`, `benches/`, `tests.rs`, `*_tests.rs` and `*-tests.rs`, inside `src/` too. Adds to K-ci-010.
+- Detail: also `examples/`, `benches/`, `tests.rs`, `*_tests.rs` and `*-tests.rs`, inside `src/` too. Adds to number 010 in graph/archive/ci-core.md.
 
 ## K-ci-052 — In a crate root such as `tests/a.rs`, `mod x;` means `tests/x.rs`, not `tests/a/x.rs`
 - Status: ASSUMED (rules of Rust, not run)
@@ -100,10 +100,10 @@
 - Verified: 2027-01-01 · Source: attacker of the plan of t-907, run with git, bash and make
 - Detail: Without an identity, with a signature that fails or in a shallow clone it ends with 128. Do not call every failure a conflict.
 
-## K-ci-068 — Fourteen small traps of the CI core are already held by its tests
+## K-ci-068 — Thirty small traps of the CI core are already held by its tests
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: t-037, t-911, t-913
-- Detail: read graph/archive/ci-core.md before a change of `scripts/make/ci/` or of the workflow. It holds the numbers 003, 005, 009, 011, 017, 019, 023, 025, 028, 030, 041, 046, 054, 056.
+- Detail: read graph/archive/ci-core.md before a change of `scripts/make/ci/` or of the workflow. It holds the numbers 003, 005, 009, 011, 017, 019, 023, 025, 028, 030, 041, 046, 054, 056, and since t-919 008, 010, 015, 016, 018, 020, 021, 026, 027, 031, 033, 034, 036, 037, 039, 042.
 
 ## K-ci-069 — `cp file target` follows a link at the target and in its folders
 - Status: PROVEN

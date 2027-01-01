@@ -39,3 +39,8 @@
 - Hit: 2027-01-01 · By: second attacker of the tests of t-911
 - Situation: `pub mod other; // mod vat;` was taken for `mod vat;` and no test noticed.
 - Lesson: comment lines alone do not prove the rule; the words must also stand behind another good start.
+
+## R-attacker-009 — Hold the cases that were decided after the tests against the tests
+- Hit: 2027-01-01 · By: attacker of t-919
+- Situation: the sheet got five decided cases after the tests were written. Four had no test, and a wrong solution passed in each of the four.
+- Lesson: read the last part of the sheet first and look for the row of each line.

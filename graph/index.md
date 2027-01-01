@@ -29,6 +29,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-auditor-001 | regression, second round, compare | Compare with the version before, not only with the original | graph/agents/auditor.md § R-auditor-001 |
 | R-auditor-002 | planted fault, red for the wrong reason, log | Read the log of a planted red before you count it | graph/agents/auditor.md § R-auditor-002 |
 | R-auditor-003 | copied target, CARGO_MANIFEST_DIR, old path, false green | A copied target/ keeps the old path of the repository | graph/agents/auditor.md § R-auditor-003 |
+| R-auditor-004 | nested case, abort handle, swap, planted fault, green break | Break the nested case and swap the two handles too | graph/agents/auditor.md § R-auditor-004 |
 | R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
 | R-attacker-002 | spec, interface, guess, tester and builder | Walk through the sheet as two strangers | graph/agents/attacker.md § R-attacker-002 |
 | R-attacker-003 | guard, bypass, what starts it | Ask what starts the check | graph/agents/attacker.md § R-attacker-003 |
@@ -37,6 +38,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-attacker-006 | whole chain, real environment, failing tools | Run the wrong solution the way the real place runs it | graph/agents/attacker.md § R-attacker-006 |
 | R-attacker-007 | merge, pull request, commit rule, mutants, no test ran | Test each rule about a commit once on a merge | graph/agents/attacker.md § R-attacker-007 |
 | R-attacker-008 | starts with, pattern, prefix, regex, comment | For each "starts with" rule, plant a valid start with the searched words behind it | graph/agents/attacker.md § R-attacker-008 |
+| R-attacker-009 | decided case, sheet, after the tests, missing row | Hold the cases that were decided after the tests against the tests | graph/agents/attacker.md § R-attacker-009 |
 | R-backend-engineer-001 | untested rule, report | Name what no test covers | graph/agents/backend-engineer.md § R-backend-engineer-001 |
 | R-test-writer-011 | kill, PATH, workspace image, missing program, always red | Run the tests once without the programs that the CI image lacks | graph/agents/test-writer.md § R-test-writer-011 |
 | R-security-specialist-001 | link, folder, bypass, second path, repair | Try a repair with the neighbours of the fault, not only with the fault | graph/agents/security-specialist.md § R-security-specialist-001 |
@@ -78,32 +80,16 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-004 | uid, 1001, Permission denied, docker, volume | The number of the user decides about target/ and the registry | graph/knowledge/ci.md § K-ci-004 |
 | K-ci-006 | ignored, cargo audit, deny warnings, exit 0 | cargo test ends with 0 when a test is ignored, cargo audit when a warning is found | graph/knowledge/ci.md § K-ci-006 |
 | K-ci-007 | gitleaks, allow, gitattributes, redact, bypass | A leak scan can be switched off inside the same pull request | graph/knowledge/ci.md § K-ci-007 |
-| K-ci-008 | cargo alias, rustfmt.toml, clippy.toml, bypass | Settings files can switch cargo tools off | graph/knowledge/ci.md § K-ci-008 |
-| K-ci-010 | coverage, llvm-cov, not counted, no code yet | cargo llvm-cov does not count some files | graph/knowledge/ci.md § K-ci-010 |
 | K-ci-012 | one job, needs, required check, simple | One job is simpler and safer than several with a guard job | graph/knowledge/ci.md § K-ci-012 |
 | K-ci-013 | guard files, reviewer, workflow changed, bypass | A pull request can rewrite its own guards | graph/knowledge/ci.md § K-ci-013 |
 | K-ci-014 | gitleaks, merge, false alarm, remerge-diff, ignore | -m repeats a false alarm of gitleaks under each merge id | graph/knowledge/ci.md § K-ci-014 |
-| K-ci-015 | llvm-cov, RUSTC_WRAPPER, out of memory, process | cargo llvm-cov started inside cargo llvm-cov multiplies without end | graph/knowledge/ci.md § K-ci-015 |
-| K-ci-016 | test = false, runner, not run, exit 0, bypass | test = false or a cargo runner switches tests off with exit 0 | graph/knowledge/ci.md § K-ci-016 |
-| K-ci-018 | docker compose run, build, pull never | docker compose run builds a missing image | graph/knowledge/ci.md § K-ci-018 |
-| K-ci-020 | no coverage data found, llvm-cov, empty crate | cargo llvm-cov ends with 1 on a crate without code | graph/knowledge/ci.md § K-ci-020 |
-| K-ci-021 | .env, COMPOSE_FILE, symlink, .cargo, bypass | A committed .env or a link named .cargo goes around a list of forbidden paths | graph/knowledge/ci.md § K-ci-021 |
 | K-ci-022 | gitleaks, git error, exit 0 | gitleaks ends with 0 after a git error | graph/knowledge/ci.md § K-ci-022 |
 | K-ci-024 | planted key, gitleaks, history, test | A planted key written whole in a test turns the leak scan red for good | graph/knowledge/ci.md § K-ci-024 |
-| K-ci-026 | make, phony, FORCE, up to date, bypass | A make target that is not phony is switched off by a file of its name | graph/knowledge/ci.md § K-ci-026 |
-| K-ci-027 | build.rs, foreign code, order of steps, bypass | build.rs runs from clippy on, without a line in Cargo.toml | graph/knowledge/ci.md § K-ci-027 |
 | K-ci-029 | gitleaks, default allowlist, svg, pdf | The default rules of gitleaks skip some paths | graph/knowledge/ci.md § K-ci-029 |
-| K-ci-031 | Doc-tests, test result, Running, not run | Doc-tests print a result line without a Running line | graph/knowledge/ci.md § K-ci-031 |
 | K-ci-032 | GITHUB_STEP_SUMMARY, docker compose run, env, volume | A script in a container cannot write the summary of GitHub by itself | graph/knowledge/ci.md § K-ci-032 |
-| K-ci-033 | MAKEFLAGS, -n, workflow env, bypass | MAKEFLAGS=-n in a workflow makes every make word green and runs nothing | graph/knowledge/ci.md § K-ci-033 |
-| K-ci-034 | docker compose run, detach, entrypoint, bypass | Options of docker compose run can make every check in a container green | graph/knowledge/ci.md § K-ci-034 |
 | K-ci-035 | first-parent, gitleaks, log-opts, max-count, narrow | --first-parent hides every commit of a pull request from the leak scan | graph/knowledge/ci.md § K-ci-035 |
-| K-ci-036 | SHELLOPTS, noexec, BASH_FUNC, env, bypass | SHELLOPTS=noexec or a function BASH_FUNC_make makes each bash step green | graph/knowledge/ci.md § K-ci-036 |
-| K-ci-037 | RUSTFLAGS, cap-lints, GITLEAKS_CONFIG_TOML, bypass | RUSTFLAGS=--cap-lints=allow beats clippy -D warnings | graph/knowledge/ci.md § K-ci-037 |
 | K-ci-038 | grep -q, pipefail, SIGPIPE, long output, printf | printf into grep -q loses a hit in a long output under pipefail | graph/knowledge/ci.md § K-ci-038 |
-| K-ci-039 | GITHUB_ENV, GITHUB_PATH, later steps, bypass | A step can change all later ones through GITHUB_ENV | graph/knowledge/ci.md § K-ci-039 |
 | K-ci-040 | gitleaks, commit message, verbose, file name | gitleaks reads no commit messages, and --verbose prints names of files raw | graph/knowledge/ci.md § K-ci-040 |
-| K-ci-042 | cargo audit, .package-cache, index, exit 0 | A .package-cache of root makes cargo audit skip the index with exit 0 | graph/knowledge/ci.md § K-ci-042 |
 | K-ci-043 | clippy, manifest warning, unused dependency | clippy -D warnings does not cover the manifest warnings of cargo | graph/knowledge/ci.md § K-ci-043 |
 | K-ci-044 | proxy, docker, relay, 172.17.0.1 | Containers reach a proxy on localhost through a relay on 172.17.0.1 | graph/knowledge/ci.md § K-ci-044 |
 | K-ci-045 | mod line, test file, not compiled, green, tests folder | A test file that no mod line names never runs | graph/knowledge/ci-scripts.md § K-ci-045 |
@@ -126,7 +112,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-065 | while read, stdin, docker compose run, one step, green | A loop `while read` loses its other rounds when a command in it reads the input | graph/knowledge/ci-scripts.md § K-ci-065 |
 | K-ci-066 | MAKEFILES, MAKEFLAGS, env -i, allowed variables, BASH_FUNC | `MAKEFILES` turns a failing make target green | graph/knowledge/ci-scripts.md § K-ci-066 |
 | K-ci-067 | git merge, exit code, 128, identity, gpgsign, shallow | `git merge` ends with 1 only for a conflict | graph/knowledge/ci-scripts.md § K-ci-067 |
-| K-ci-068 | change a CI script, workflow, force push, .mailmap, GNUmakefile, python3 -m, rust-toolchain, diff-tree, renames | Fourteen small traps of the CI core are already held by its tests | graph/knowledge/ci-scripts.md § K-ci-068 |
+| K-ci-068 | change a CI script, workflow, force push, .mailmap, GNUmakefile, python3 -m, rust-toolchain, diff-tree, renames, bypass, RUSTFLAGS, MAKEFLAGS, SHELLOPTS, GITHUB_ENV, build.rs, llvm-cov | Thirty small traps of the CI core are already held by its tests | graph/knowledge/ci-scripts.md § K-ci-068 |
 | K-ci-069 | cp, link, symlink, overwrite, checkout of a stranger | `cp file target` follows a link at the target and in its folders | graph/knowledge/ci-scripts.md § K-ci-069 |
 | K-ci-070 | env -i, argv, /proc, cmdline, proxy, password | `env -i NAME=value program` shows every value in the list of processes | graph/knowledge/ci-scripts.md § K-ci-070 |
 | K-ci-071 | wait, process substitution, mapfile, flaky, fails by chance | `wait $!` after `mapfile < <(program)` can fail although the program ended well | graph/knowledge/ci-scripts.md § K-ci-071 |
@@ -141,6 +127,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-rust-006 | serde_json, error text, secret, leak | The error text of serde_json can show the value that it refused | graph/knowledge/rust.md § K-rust-006 |
 | K-rust-007 | symlink, fs::write, set_permissions, create_new, secret | `fs::write` and `set_permissions` follow a link, `create_new` does not | graph/knowledge/rust.md § K-rust-007 |
 | K-rust-008 | tracing, ?field, plain field, quotes, scrub, line break, JSON, password | The quotes of `?text` protect a secret in a log line: do not remove them for looks | graph/knowledge/rust.md § K-rust-008 |
+| K-rust-009 | tokio, supervisor, guarded, panic hook, task_local, abort, JoinHandle, stop, watch, worker | A supervisor on tokio: six traps | graph/knowledge/rust.md § K-rust-009 |
+| K-rust-010 | tracing, set_default, multi_thread, test log, paused clock | Catch the log of a tokio runtime with many threads in a test | graph/knowledge/rust.md § K-rust-010 |
 | K-test-001 | false green, table test, overlap, mutant | A test is green because another rule hides the fault | graph/knowledge/testing.md § K-test-001 |
 | K-test-002 | type, number, list, null, false green | A secret is not always a text | graph/knowledge/testing.md § K-test-002 |
 | K-test-003 | contains, exact, assertion, weakened | contains(..) hides noise and doubled output | graph/knowledge/testing.md § K-test-003 |
