@@ -3,6 +3,7 @@
 For the builder: with CI_USE_PATH=1 ci.sh takes `prettier` and `gitleaks` from the PATH and downloads nothing.
 Without it ci.sh always downloads its fixed versions: prettier by npx or npm, gitleaks by curl.
 CI_END names the last commit for the step commits, HEAD without it. A fault reads `<rule>: <commit>`.
+The download branch of the format runs prettier through npx or `npm exec`, so its arguments can be seen.
 
 Credit lines and skip words are joined at run time, so no scan finds them in this file.
 Run: python3 -m unittest discover -s agents/tests -v
@@ -44,17 +45,21 @@ cat "$0.out"
 exit "$(cat "$0.code")"
 """
 
-# A git that fails at the call number FAIL_AT that reads the history.
+# A git that fails at the call number FAIL_AT that reads the history. With ANSWER=1 it prints the real answer first.
 GIT_FAILS_ONCE = """#!/bin/sh
-case " $* " in *" log "*|*" rev-list "*)
+case " $* " in *" log "*|*" rev-list "*|*" show "*|*" cat-file "*)
     echo call >> "$0.calls"
-    if [ "$(wc -l < "$0.calls")" -eq "$FAIL_AT" ]; then exit 128; fi
+    if [ "$(wc -l < "$0.calls")" -eq "$FAIL_AT" ]; then
+        if [ -n "$ANSWER" ]; then REAL_GIT "$@"; fi
+        exit 128
+    fi
 esac
 exec REAL_GIT "$@"
 """
 
-# A curl that gives another file than the one that was asked for.
+# A curl that gives another file than the one that was asked for. It writes its arguments down like STAND_IN.
 WRONG_CURL = """#!/bin/sh
+printf '%s\\n' "$@" >> "$0.args"
 target=/dev/stdout
 while [ $# -gt 0 ]; do
     case $1 in
@@ -159,6 +164,14 @@ class PlantedRepository(unittest.TestCase):
         self.assertNotEqual(code, 0, f"{step} is green: {what}\n{output[-2000:]}")
         return output
 
+    def assert_table(self, red_steps, **variables):
+        """ci.sh alone ends with one row for each step, in order."""
+        code, output = self.ci(**variables)
+        rows = re.findall(rf"^[|\s]*({'|'.join(STEPS)})[|:\s]+(ok|FAILED)\b", output, re.MULTILINE)
+        expected = [(step, "FAILED" if step in red_steps else "ok") for step in STEPS]
+        self.assertEqual(rows, expected, output[-2000:])
+        self.assertEqual(code != 0, bool(red_steps), f"the exit code is {code}")
+
     def assert_commits_refused(self, faults, **variables):
         """Exactly these faults are named, and nothing that a stranger wrote is printed."""
         output = self.assert_red("commits", **variables)
@@ -180,14 +193,6 @@ class StepsTests(PlantedRepository):
             self.stand_in("prettier", code=1)
         elif step == "leaks":
             self.stand_in("gitleaks", NO_LEAKS, code=1)
-
-    def assert_table(self, red_steps, **variables):
-        """ci.sh alone ends with one row for each step, in order."""
-        code, output = self.ci(**variables)
-        rows = re.findall(rf"^[|\s]*({'|'.join(STEPS)})[|:\s]+(ok|FAILED)\b", output, re.MULTILINE)
-        expected = [(step, "FAILED" if step in red_steps else "ok") for step in STEPS]
-        self.assertEqual(rows, expected, output[-2000:])
-        self.assertEqual(code != 0, bool(red_steps), f"the exit code is {code}")
 
     def test_all_steps_are_green(self):
         self.assert_table([])
@@ -259,7 +264,10 @@ class CommitsTests(PlantedRepository):
 
     def test_credit_lines_are_refused(self):
         faults = []
+        start = self.git("rev-parse", "HEAD")
         for credit in CREDITS:
+            merge = [self.commit(), start]
+            faults.append("credit-line: " + self.commit(f"Merge {TEXT}\n\n{credit} {TEXT}", parents=merge))
             for signs in ("", " \t", "- ", "* ", "> ", "**", "__", "> - _", "_ -*> "):
                 faults.append("credit-line: " + self.commit(f"{TEXT}\n\n{signs}{credit} {TEXT}\nMore text."))
             for line in (credit, credit.upper(), credit.lower()):
@@ -270,7 +278,10 @@ class CommitsTests(PlantedRepository):
 
     def test_skip_words_are_refused(self):
         faults = []
+        start = self.git("rev-parse", "HEAD")
         for word in SKIP_WORDS:
+            merge = [self.commit(), start]
+            faults.append("skip-word: " + self.commit(f"Merge {TEXT} {word}", parents=merge))
             for message in (f"{TEXT} {word}", f"{TEXT}\n\nText.\n{word.upper()} true"):
                 faults.append("skip-word: " + self.commit(message))
         self.assert_commits_refused(faults)
@@ -308,11 +319,23 @@ class CommitsTests(PlantedRepository):
         write_program(self.bin / "git", GIT_FAILS_ONCE.replace("REAL_GIT", shutil.which("git")))
         calls = self.bin / "git.calls"
         self.assert_green("commits", "git works", FAIL_AT="0")
-        self.assertTrue(calls.exists(), "ci.sh reads the history with git log or git rev-list")
+        self.assertTrue(calls.exists(), "ci.sh reads the history with git log, rev-list, show or cat-file")
         for number in range(1, len(calls.read_text().splitlines()) + 1):
-            with self.subTest(call=number):
-                calls.write_text("")
-                self.assert_red("commits", "git failed", FAIL_AT=str(number))
+            for answer in ("", "1"):
+                with self.subTest(call=number, answer=answer):
+                    calls.write_text("")
+                    self.assert_red("commits", "git failed", FAIL_AT=str(number), ANSWER=answer)
+                with self.subTest("without a step", call=number, answer=answer):
+                    calls.write_text("")
+                    self.assert_table(["commits"], FAIL_AT=str(number), ANSWER=answer)
+
+    def test_shallow_clone_is_red(self):
+        self.commit()
+        self.assert_green("commits", "the repository is whole")
+        # Only by file:// does git obey --depth for a folder.
+        self.git("clone", "--quiet", "--depth", "1", f"file://{self.repo}", str(self.tmp / "shallow"))
+        self.repo = self.tmp / "shallow"
+        self.assertIn("shallow-clone: run git fetch --unshallow", self.assert_red("commits", "the clone is shallow"))
 
 
 class DownloadedProgramsTests(PlantedRepository):
@@ -324,9 +347,11 @@ class DownloadedProgramsTests(PlantedRepository):
     def test_gitleaks_reads_the_whole_history_and_hides_the_keys(self):
         self.assert_green("leaks")
         words = " ".join(self.arguments("gitleaks")).replace("=", " ").split()
-        only_looks = ("--no-banner", "--no-color", ".", "100")
+        only_looks = ("--no-banner", ".", "100")
         words = [word for word in words if word not in only_looks]
-        expected = "git --config .gitleaks.toml --redact --ignore-gitleaks-allow --log-opts --remerge-diff --text HEAD"
+        # With colors ` ERR ` is not found in the output.
+        expected = ("git --no-color --config .gitleaks.toml --redact --ignore-gitleaks-allow "
+                    "--log-opts --remerge-diff --text HEAD")
         self.assertEqual(sorted(words), sorted(expected.split()))
 
     def test_error_code_of_prettier_is_not_lost(self):
@@ -368,8 +393,9 @@ class DownloadedProgramsTests(PlantedRepository):
         self.stand_in("npx", code=1)
         self.stand_in("npm", code=1)
         self.assert_red("format", "no network", CI_USE_PATH="")
-        words = " ".join(self.arguments("npx") + self.arguments("npm"))
-        self.assertRegex(words, r"(^| |=)prettier@\d+\.\d+\.\d+( |$)")
+        arguments = self.arguments("npx") + self.arguments("npm")
+        self.assertRegex(" ".join(arguments), r"(^| |=)prettier@\d+\.\d+\.\d+( |$)")
+        self.assertEqual(sorted(arguments[-2:]), ["--check", "."], "the downloaded prettier does not check")
 
     def test_gitleaks_without_network_is_red(self):
         self.stand_in("curl", code=6)
@@ -384,7 +410,17 @@ class DownloadedProgramsTests(PlantedRepository):
             archive.addfile(entry, io.BytesIO(program))
         write_program(self.bin / "curl", WRONG_CURL)
         self.assert_red("leaks", "the sha256 is wrong", CI_USE_PATH="")
+        # The other download of a run without a step is good.
+        self.stand_in("npx")
+        self.stand_in("npm")
+        self.assert_table(["leaks"], CI_USE_PATH="")
         self.assertFalse((self.tmp / "was-run").exists(), "ci.sh ran a file with a wrong sha256")
+
+        # A sum that comes from the same place as the program proves nothing.
+        code = re.sub(r"(?m)(^|\s)#.*", "", read("agents/tools/ci.sh"))
+        self.assertRegex(code, r"\b[0-9a-f]{64}\b", "the sha256 does not stand in ci.sh")
+        addresses = {word for word in self.arguments("curl") if "://" in word}
+        self.assertEqual(len(addresses), 1, f"ci.sh downloads more than the program: {addresses}")
 
 
 class HookTests(PlantedRepository):
@@ -408,6 +444,11 @@ class SettingsTests(unittest.TestCase):
     def test_prettier_keeps_the_line_ends_of_a_text(self):
         self.assertEqual(json.loads(read(".prettierrc.json")).get("proseWrap"), "preserve")
 
+    def test_prettier_settings_leave_no_file_out(self):
+        settings = json.loads(read(".prettierrc.json"))
+        for name in ("requirePragma", "overrides"):
+            self.assertNotIn(name, settings)
+
     def test_only_the_named_files_stay_out_of_the_format(self):
         lines = [line.strip("/ ") for line in read(".prettierignore").splitlines()]
         found = sorted(line for line in lines if line and not line.startswith("#"))
@@ -417,6 +458,12 @@ class SettingsTests(unittest.TestCase):
     def test_gitleaks_uses_all_its_own_rules(self):
         lines = [line.split("#")[0].strip() for line in read(".gitleaks.toml").splitlines()]
         self.assertEqual([line for line in lines if line], ["[extend]", "useDefault = true"])
+
+    def test_gitleaks_ignores_only_the_two_dummy_keys_of_the_template(self):
+        lines = [line.split("#")[0].strip() for line in read(".gitleaksignore").splitlines()]
+        place = "b5bb34751491edda3038a2355562a02693aea3a6:agents/blueprint/atomic-blueprint-template.html"
+        self.assertEqual(sorted(line for line in lines if line),
+                         [f"{place}:aws-access-token:1529", f"{place}:github-pat:1529"])
 
 
 class WorkflowTests(unittest.TestCase):
@@ -461,6 +508,10 @@ class WorkflowTests(unittest.TestCase):
     def test_checkout_has_the_whole_history_and_leaves_no_token(self):
         self.assertRegex(self.text, r"(?m)^ +fetch-depth: 0$")
         self.assertRegex(self.text, r"(?m)^ +persist-credentials: false$")
+
+    def test_checkout_takes_the_commit_of_the_run(self):
+        # Each of these words would check another commit, another repository or another folder.
+        self.assertNotRegex(self.text, r"\b(ref|repository|path)[\"']?:")
 
     def test_calls_each_step_and_nothing_else(self):
         # This also keeps every text of a stranger, which comes as ${{ }}, out of the commands.
