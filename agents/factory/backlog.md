@@ -17,5 +17,6 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-909 | compare a merged Cargo.lock with both parents: new, missing and changed entries | medium | low | queued |
 | t-910 | a second mode of `make ci` with failing tools, which counts the checks that stay green (split from t-907) | medium | low | queued |
 | t-911 | Close the gaps that the audit of the CI core found (T037c) | - | - | done |
+| t-915 | barpraza-server: `.claude/settings.json` that turns off the credit lines of the tool (Owner, 2027-01-01) | right after t-913 | low | queued |
 | t-914 | Extra test cases that the audits of t-913 named, and `has_code` without links; sheet written | low | low | queued |
 | t-913 | The nine points that t-911 left open (holds t-912) | - | - | active |
