@@ -279,3 +279,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: second attacker of the tests of t-911
 - Detail: a moved file gets two paths in one line; a simple reader takes the first. With `--no-renames` it is one removed and one added file.
+
+## K-ci-057 — Two containers that fill the empty volume `cargo-registry` at the same time clash
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: auditor 1 of t-911
+- Detail: `failed to open .../.cargo-ok: File exists (os error 17)`; the step is red for the wrong reason. Start parallel runs only after Lint or Build has filled the volume.
