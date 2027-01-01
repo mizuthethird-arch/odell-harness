@@ -13,7 +13,7 @@ The agent edits this. "close session" adds a dated entry.
 - `barpraza-server` and this harness are public: no secret, no personal data, no weakness of the running system.
 
 **State of barpraza-server**
-- `dev` = 758941e (2027-01-01, 06:42 UTC), CI green: T001, T002, T010, T019, T029, T003 (not finished), the CI core with t-911, t-913 and t-915. `main` = 5f009ed. 5 of 341 issues are closed.
+- `dev` = 70aebf2 (2027-01-01, 09:38 UTC), CI green: T001, T002, T010, T019, T029, T003 (not finished), the CI core with t-911, t-913, t-915 and t-907 (`make ci`, pull request 353). `main` = 5f009ed. 5 of 341 issues are closed.
 - t-037: done with t-911 and t-913. Issue 37 stays open: the rest of T037 (hook before a push, source check, reports, contracts checksums) comes in its old place. Extra test cases: t-914.
 - T003 (logging): code on dev is green, issue 3 is open. Findings of two attackers wait in agents/factory/tasks/t-003-attacks.md, with the decisions; K-barpraza-002 (57) names rules without a test.
 - T029 (local stack): done, pull request 347. `make secrets`, `make up only=infra`, `make down`. T030 brings the server, T020 the migrations.
@@ -24,9 +24,9 @@ The agent edits this. "close session" adds a dated entry.
 - Two merged branches could not be deleted from here (T001, T002); the Owner can do it.
 
 **Order of the work**
-1. t-907 `make ci`, at work since 06:46 UTC. 2. t-917 finish T003. 3. t-904 CI of this harness. 4. t-905 Prettier, t-901, t-902, t-906 (scripts). t-914 is small and can go in between.
-5. T003, T006, T012, then new tasks: T011, T013 to T016, T018, T020, T030, T031. T042 closes the phase with a pull request dev -> main.
-6. In one batch later: a plan author works the lines of graph/knowledge/barpraza.md into the plan, then the issues and the page are made anew.
+1. t-917 finish T003, at work since 09:40 UTC. 2. t-904 CI of this harness. 3. t-905 Prettier, t-901, t-902, t-906, t-918 (scripts). t-914 is small and can go in between.
+4. T006, T012, then new tasks: T011, T013 to T016, T018, T020, T030, T031. T042 closes the phase with a pull request dev -> main.
+5. In one batch later: a plan author works the lines of graph/knowledge/barpraza.md into the plan, then the issues and the page are made anew.
 
 **How things are done here**
 - Closing a task: `python3 blueprint/tools/sync.py tick <atom>` and `complete <task>`, then the state file goes to the page's database, and it is read back.

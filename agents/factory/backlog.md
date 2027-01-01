@@ -20,5 +20,6 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-914 | Extra test cases that the audits of t-913 named, and `has_code` without links; sheet written | low | low | queued |
 | t-913 | The nine points that t-911 left open (holds t-912) | - | - | done |
 | t-916 | T029 The local stack: make secrets, make up, make down | - | - | done |
-| t-907 | make ci: every step of the workflow in Docker on the own machine, on the merge with dev | - | - | active |
-| t-917 | Finish T003 (log lines): request id for the handler, the decided rows; sheet written | highest: closes an issue | low | queued |
+| t-907 | make ci: every step of the workflow in Docker on the own machine, on the merge with dev | - | - | done |
+| t-918 | The recipe for `make ci` behind the proxy as two files in agents/tools/ with a test, in place of text to copy (auditors, builders) | medium | low | queued |
+| t-917 | T003 finish: the request id for the handler and the decided rows of the log lines | - | - | active |
