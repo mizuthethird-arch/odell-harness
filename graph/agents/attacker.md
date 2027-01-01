@@ -34,3 +34,8 @@
 - Hit: 2027-01-01 · By: attacker of the tests of t-911
 - Situation: all planted links stood in plain commits; two wrong solutions that see nothing in a merge stayed green.
 - Lesson: a pull request on GitHub is a merge, so plant each fault there too. A tool that breaks rules must fail when no test ran: a wrong path showed 30 false greens.
+
+## R-attacker-008 — For each "starts with" rule, plant a valid start with the searched words behind it
+- Hit: 2027-01-01 · By: second attacker of the tests of t-911
+- Situation: `pub mod other; // mod vat;` was taken for `mod vat;` and no test noticed.
+- Lesson: comment lines alone do not prove the rule; the words must also stand behind another good start.

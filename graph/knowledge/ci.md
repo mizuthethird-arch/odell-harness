@@ -274,3 +274,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: attacker of the tests of t-911; our own tests print an empty TOTAL row when they fail
 - Detail: look for the failure first (`test result: FAILED`, `error: test failed`), and take the last row, not the first.
+
+## K-ci-056 — `git diff --raw` without `--no-renames` names a moved link by its old path
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: second attacker of the tests of t-911
+- Detail: a moved file gets two paths in one line; a simple reader takes the first. With `--no-renames` it is one removed and one added file.
