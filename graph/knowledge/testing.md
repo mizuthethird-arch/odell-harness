@@ -134,3 +134,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: reviewer, attacker and test writers of t-921 (T012)
 - Detail: with a copied test name the child checked another table and both were green. The child prints what it checks, the parent compares. Three more blind spots of one day: a round trip that compares the raw value says nothing about the struct, so write the struct itself; one sample for each text lets a closed enum through, so send every allowed value; when the child reads an opened contract, expectations read from it are empty, so keep the real one beside it and let an unknown place panic.
+
+## K-test-028 — A test helper that reads a document stops at a wrong kind of value
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker, writers C and D of t-923, 327 ported cases
+- Detail: `filter_map(as_str)` hid a null in an enum in three cases, a fallback without `items` hid an object in place of a list in three. `value["key"] == null` is green when the key is gone: use `.get("key")`. A struct behind the schema hides a rule that the contract has lost: a refusal test asks who refused. Plant one wrong kind of value for each helper, it takes seconds with CONTRACTS_DIR. A check that holds for every table goes into the shared assertion and not into a test of its own, then no table forgets it.

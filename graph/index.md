@@ -156,6 +156,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-025 | stand-in, recorded calls, files, health check, or true | A stand-in that records calls does not see what the script does to files | graph/knowledge/testing.md § K-test-025 |
 | K-test-026 | env_clear, LLVM_PROFILE_FILE, profraw, coverage red | A test that starts our program without any variable is red under llvm-cov | graph/knowledge/testing.md § K-test-026 |
 | K-test-027 | current_exe, child process, test name, round trip, serialize, enum, sample, contract | A test that starts itself again must prove that the child saw the same data | graph/knowledge/testing.md § K-test-027 |
+| K-test-028 | helper, filter_map, fallback, null in enum, list or object, port of tests, contracts, CONTRACTS_DIR | A test helper that reads a document stops at a wrong kind of value | graph/knowledge/testing.md § K-test-028 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |

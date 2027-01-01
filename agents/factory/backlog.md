@@ -27,5 +27,5 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-920 | The hook and the tests of the installer without GIT_DIR: in a linked worktree they set core.bare in the shared config (old fault, found at t-904) | medium | low | queued |
 | t-921 | T012: the order and payment contracts | high | low | done |
 | t-922 | Two extra rows for the worker tests, with T007 | low | low | queued |
-| t-923 | T011, T013, T014, T015, T016: the other contracts, in one pull request | high | low | active |
-| t-924 | T017, T018: all contracts at once, and the ports between modules | high | medium | queued |
+| t-923 | T011, T013, T014, T015, T016: the other contracts, in one pull request | high | low | done |
+| t-924 | T017, T018: all contracts at once, and the ports between modules | high | medium | active |
