@@ -9,3 +9,8 @@
 - Status: REPORTED-ONLY
 - Verified: 2026-12-31 · Source: reports of the T003 builder and auditor
 - Detail: rustup inside the image build does not know the certificate of the proxy. A copy of the Dockerfile outside the repository with the CA bundle added builds; the Dockerfile in the repository stays unchanged. Start `dockerd` first.
+
+## K-tool-003 — A worker session cannot send its report to the Coordinator
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker 1 of t-911; the same refusal hit the Coordinator when writing to a worker
+- Detail: send_message was refused ("cannot tell which conversation this session belongs to"), so nothing wakes the Coordinator. The report stays the last message of the worker's session. The Coordinator sets a timer of a few minutes with every start, looks at the state of the session and reads the report there.

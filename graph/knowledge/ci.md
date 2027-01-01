@@ -234,3 +234,13 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: auditor 1 of t-037, run with the real tools
 - Detail: `fn ` stands in the source, but there is no line to measure: `TOTAL ... 0 0 -`. A module that has only its ports would turn the CI red.
+
+## K-ci-048 — A search for `test]` misses tests, and git names a link only by its mode
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker 1 of t-911, planted in scratch
+- Detail: `#[tokio::test(flavor = ..)]` and a lost parent file hold no `test]`, so check every `.rs` file for its mod line. A pathspec without a slash at its end lists the whole folder; find links by mode 120000 in `git diff --raw`.
+
+## K-ci-049 — `git rev-parse HEAD^1` ends with 1 in a shallow clone as for a first commit
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker 1 of t-911
+- Detail: `git cat-file commit HEAD` still names the parent; read only the lines above the first empty one.

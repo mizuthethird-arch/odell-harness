@@ -40,6 +40,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-brief-2 | CI, github, rust, workflow, gitleaks, coverage | CI core of a Rust workspace on GitHub | graph/knowledge/briefs.md § K-brief-2 |
 | K-tool-001 | merge, pull request, email, noreply | GitHub's own merge writes the account's email into the commit | graph/knowledge/tool.md § K-tool-001 |
 | K-tool-002 | coverage, docker, rustup, UnknownIssuer, proxy | The coverage image needs the proxy's CA | graph/knowledge/tool.md § K-tool-002 |
+| K-tool-003 | report, send_message, refused, @parent, wake, timer | A worker session cannot send its report to the Coordinator; use a timer | graph/knowledge/tool.md § K-tool-003 |
 | K-barpraza-001 | barpraza, every task, standing rule, Cargo.toml, mod line, threads, Debug, secret, E0432, E0433 | Standing rules for every task | graph/knowledge/barpraza.md § K-barpraza-001 |
 | K-barpraza-002 | barpraza, kernel, config, errors, logging, workers, request id, T002, T003, T004, T005, T006, T007, T009 | Corrections of the kernel tasks T002 to T009 | graph/knowledge/barpraza.md § K-barpraza-002 |
 | K-barpraza-003 | barpraza, contracts, openapi, asyncapi, events, saphyr, T010, T011, T012, T017 | Corrections of the contract tasks T010 to T018 | graph/knowledge/barpraza.md § K-barpraza-003 |
@@ -92,6 +93,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-045 | mod line, test file, not compiled, green, tests folder | A test file that no mod line names never runs | graph/knowledge/ci.md § K-ci-045 |
 | K-ci-046 | gitleaks, octopus, three parents, merge, remerge-diff | gitleaks sees nothing that a merge with three parents adds | graph/knowledge/ci.md § K-ci-046 |
 | K-ci-047 | coverage, trait, ports, TOTAL 0, false red | llvm-cov ends with 1 on a crate that holds only traits | graph/knowledge/ci.md § K-ci-047 |
+| K-ci-048 | mod line, tokio::test, link, symlink, mode 120000, pathspec | A search for `test]` misses tests, and git names a link only by its mode | graph/knowledge/ci.md § K-ci-048 |
+| K-ci-049 | shallow clone, HEAD^1, first commit, cat-file | `git rev-parse HEAD^1` ends with 1 in a shallow clone as for a first commit | graph/knowledge/ci.md § K-ci-049 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
