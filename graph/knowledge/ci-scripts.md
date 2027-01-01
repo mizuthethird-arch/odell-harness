@@ -73,7 +73,7 @@
 ## K-ci-059 — `find -L` follows a link of a stranger out of the repository
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: security check of t-911
-- Detail: a committed link to `/` makes it walk the whole machine; only names come out, but the run ends by its time limit.
+- Detail: a committed link to `/` makes it walk the whole machine; only names come out, but the run ends by its time limit. `grep -R` does the same; `grep -r` does not follow a link that it meets inside the folder (auditor 1 of t-913).
 
 ## K-ci-060 — `cargo test` ends with the number of a test program that calls `exit(n)`, not always with 101
 - Status: PROVEN

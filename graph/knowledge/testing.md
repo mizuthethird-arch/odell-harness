@@ -109,3 +109,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: attacker of the tests of t-913
 - Detail: a search that ran and whose output was held back stayed green. Record the calls of the stand-in and look there.
+
+## K-test-023 — A line that a test prints itself needs a line end before it
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: auditor 1 of t-913, the first planted test proved nothing
+- Detail: with one thread libtest writes `test <name> ... ` without a line end. So a planted `TOTAL` was never the first word of its line. Print `\n` first, and look at the output.

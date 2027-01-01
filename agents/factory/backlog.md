@@ -17,4 +17,5 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-909 | compare a merged Cargo.lock with both parents: new, missing and changed entries | medium | low | queued |
 | t-910 | a second mode of `make ci` with failing tools, which counts the checks that stay green (split from t-907) | medium | low | queued |
 | t-911 | Close the gaps that the audit of the CI core found (T037c) | - | - | done |
+| t-914 | `has_code` in ci-coverage.sh follows links with `grep -R`; older than t-913, the unit and integration steps are red for such a link, so it only costs time | low | low | queued |
 | t-913 | The nine points that t-911 left open (holds t-912) | - | - | active |

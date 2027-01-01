@@ -8,7 +8,7 @@
 ## K-tool-002 — A coverage image fails behind a proxy with UnknownIssuer
 - Status: REPORTED-ONLY
 - Verified: 2026-12-31 · Source: reports of the T003 builder and auditor
-- Detail: rustup inside the image build does not know the certificate of the proxy. A copy of the Dockerfile outside the repository with the CA bundle added builds; the Dockerfile in the repository stays unchanged. Start `dockerd` first. The proxy also refuses plain http with 405: in the copy, change `http:` to `https:` in `/etc/apt/sources.list.d/debian.sources` before `apt-get update` (PROVEN 2027-01-01, auditor 1 of t-911).
+- Detail: rustup inside the image build does not know the certificate of the proxy. A copy of the Dockerfile outside the repository with the CA bundle added builds; the Dockerfile in the repository stays unchanged. Start `dockerd` first. The proxy also refuses plain http with 405: in the copy, change `http:` to `https:` in `/etc/apt/sources.list.d/debian.sources` before `apt-get update` (PROVEN 2027-01-01, auditor 1 of t-911). The copy also needs `SSL_CERT_FILE` and `CARGO_HTTP_CAINFO` as ENV, and apt needs `Acquire::https::CAInfo`; with these all 15 steps were green (PROVEN 2027-01-01, auditor 1 of t-913).
 
 ## K-tool-003 — A worker session cannot send its report to the Coordinator
 - Status: PROVEN
