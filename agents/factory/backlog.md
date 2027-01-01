@@ -23,3 +23,4 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-907 | make ci: every step of the workflow in Docker on the own machine, on the merge with dev | - | - | done |
 | t-918 | The recipe for `make ci` behind the proxy as two files in agents/tools/ with a test, in place of text to copy (auditors, builders) | medium | low | queued |
 | t-917 | T003 finish: the request id for the handler and the decided rows of the log lines | - | - | done |
+| t-919 | T006: workers that survive a panic | high | medium | queued |

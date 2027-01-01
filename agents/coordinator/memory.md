@@ -29,8 +29,8 @@ The agent edits this. "close session" adds a dated entry.
 **Order of the work**
 
 1. t-904 CI of this harness, at work since 11:00 UTC.
-2. t-905 Prettier, t-901, t-902, t-906, t-918 (scripts). t-914 is small and can go in between.
-3. T006, T012, then new tasks: T011, T013 to T016, T018, T020, T030, T031. T042 closes the phase with a pull request dev -> main.
+2. Product first: t-919 (T006 workers, sheet ready), T012, then T011, T013 to T016, T018, T020, T030, T031. T042 closes the phase with a pull request dev -> main.
+3. Scripts in between, one after two product tasks at most: t-905 Prettier, t-918, t-902, t-901, t-906, t-914.
 4. In one batch later: a plan author works the lines of graph/knowledge/barpraza.md into the plan, then the issues and the page are made anew.
 
 **How things are done here**
