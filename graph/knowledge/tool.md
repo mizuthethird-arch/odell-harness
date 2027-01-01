@@ -54,3 +54,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: auditor 1 of t-916, a bucket that could not be made stayed hidden
 - Detail: write `set -e` before the loop. `weed shell` 4.59 ends with 1 when it refuses a bucket name, so `set -e` stops there; a name with a blank makes a bucket of its first word and ends with 0.
+
+## K-tool-012 — With `GIT_DIR` set, `git -C <copy>` works on the other repository
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker of the plan of t-907, run with git, bash and make
+- Detail: Git sets it in hooks. A checkout in the copy changed the repository of the caller. Unset every `GIT_*` before the first git command.

@@ -99,3 +99,18 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: researcher of t-916, 120 commits scanned after the repair
 - Detail: in ci-leaks.sh export `GIT_ALTERNATE_OBJECT_DIRECTORIES=$PWD/.git/objects` and `GIT_OBJECT_DIRECTORY=$(mktemp -d)`. Mount .git in the long form with `create_host_path: false`. `--volume …:rw` does not lift a read-only mount.
+
+## K-ci-065 — A loop `while read` loses its other rounds when a command in it reads the input
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker of the plan of t-907, run with git, bash and make
+- Detail: A list of 15 steps ended green after the first. Read the list first, and give each command `< /dev/null`.
+
+## K-ci-066 — `MAKEFILES` turns a failing make target green
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker of the plan of t-907, run with git, bash and make
+- Detail: A list of forbidden variables always has a hole. Start with `env -i` and name the allowed ones.
+
+## K-ci-067 — `git merge` ends with 1 only for a conflict
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker of the plan of t-907, run with git, bash and make
+- Detail: Without an identity, with a signature that fails or in a shallow clone it ends with 128. Do not call every failure a conflict.
