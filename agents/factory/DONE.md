@@ -8,3 +8,4 @@ The Owner reads exceptions here, not steps (agents/factory/FACTORY.md).
 - 2026-12-31 T019 barpraza-server: test database — no durable value; attackers and second auditor still open (D-002)
 - 2027-01-01 t-911 Close the gaps that the audit of the CI core found (T037c) — pruned; distillation recorded in graph
 - 2027-01-01 t-913 The nine points that t-911 left open (holds t-912) — pruned; distillation recorded in graph
+- 2027-01-01 t-915 barpraza-server: turn off the credit lines of the tool — K-tool-005, D-019

@@ -9,15 +9,14 @@ The agent edits this. "close session" adds a dated entry.
 - feature -> dev -> main. The whole CI green in Docker on the own machine before a pull request opens; green on GitHub -> merge at once; the next task starts after the merge.
 - Every report feeds the graph; every brief carries its bundle. Mechanical work becomes a script that an independent agent attacks.
 - "Do your defaults, stop asking." Ask only before money, the live system, deleting data and the switch-over. Short, plain reports.
-- No credit of an AI, a tool or a person in commits, code and documents. Author and committer: mizuthethird-arch with the noreply address. Exception: issues, pull requests and comments of barpraza-server.
+- No credit of an AI, a tool or a person in commits, code and documents. Author and committer: mizuthethird-arch with the noreply address. In a pull request the cloud adds its line by itself; the Coordinator opens every pull request and does not ask the Owner (D-019).
 - `barpraza-server` and this harness are public: no secret, no personal data, no weakness of the running system.
 
 **State of barpraza-server**
-- `dev` = 292629e: T001, T002, T010, T019, T003 (not finished), the CI core (t-037). `main` = 5f009ed. 4 of 341 issues are closed.
-- The CI run on `dev` at 292629e was running at the handover: see that it is green.
-- t-037: merged on the Owner's word before the audit. Auditor 1 (code) is still at work; his findings, a second auditor (honesty of the tests) and the security check follow as a small pull request of their own. Issue 37 stays open: the rest of T037 (hook before a push, source check, reports, contract checksums, renovate).
+- `dev` = 464f0cb (2027-01-01, 04:25 UTC), CI green: T001, T002, T010, T019, T003 (not finished), the CI core with t-911, t-913 and t-915. `main` = 5f009ed. 4 of 341 issues are closed.
+- t-037: done with t-911 and t-913. Issue 37 stays open: the rest of T037 (hook before a push, source check, reports, contracts checksums) comes in its old place. Extra test cases: t-914.
 - T003 (logging): code on dev is green, issue 3 is open. Findings of two attackers wait in agents/factory/tasks/t-003-attacks.md, with the decisions; K-barpraza-002 (57) names rules without a test.
-- T029 (local stack): built on its branch (cecc23d), pull request 347. Open: merge dev, docker/.dockerignore, secrets hidden from the workspace container, tests to saphyr, K-barpraza-004. Then audit, security, review.
+- T029 (local stack): task t-916, started 04:26 UTC; sheet agents/factory/tasks/t-916.md. Branch feature/T029-foundation-compose (cecc23d), pull request 347.
 - T006 (workers): tests on its branch (c265457), 18 red, no code yet. One panic hook for the whole process (K-barpraza-002).
 - T012 (order contracts): tests on its branch (adbd899). Open: each event schema of asyncapi.yaml checked alone, a missing `patch` in METHODS, the dummy key joined at run time (the leak scan takes it for a real one).
 - T001, T002, T010, T019: no late checks any more (D-018).
@@ -25,9 +24,9 @@ The agent edits this. "close session" adds a dated entry.
 - Two merged branches could not be deleted from here (T001, T002); the Owner can do it.
 
 **Order of the work**
-1. CI on dev green; findings of the audit of t-037.
-2. t-907 `make ci`. 3. t-904 CI of this harness. 4. t-905 Prettier. 5. t-901, t-902, t-906 (scripts).
-6. T003, T029, T006, T012, then new tasks: T011, T013 to T016, T018, T020, T030, T031. T042 closes the phase with a pull request dev -> main.
+1. t-916 (T029, local stack), at work.
+2. t-907 `make ci`. 3. t-904 CI of this harness. 4. t-905 Prettier. 5. t-901, t-902, t-906 (scripts). t-914 is small and can go in between.
+6. T003, T006, T012, then new tasks: T011, T013 to T016, T018, T020, T030, T031. T042 closes the phase with a pull request dev -> main.
 7. In one batch later: a plan author works the lines of graph/knowledge/barpraza.md into the plan, then the issues and the page are made anew.
 
 **How things are done here**
