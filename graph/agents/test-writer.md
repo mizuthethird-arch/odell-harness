@@ -19,3 +19,8 @@
 - Hit: 2027-01-01 · By: test writer 1 of t-911
 - Situation: the names were set with export; the next shell had lost them, and a commit went out with the address of the container.
 - Lesson: `git config user.name` and `user.email` in the checkout before the first commit, and read `%ae %ce` before each push. This holds for every role.
+
+## R-test-writer-005 — Keep the scripts of a planted run out of the planted commits
+- Hit: 2027-01-01 · By: test writer 2 of t-911
+- Situation: each run copies the real scripts into the planted repository; the next planted commit took them in, and the test was red for the wrong reason.
+- Lesson: name them in `.git/info/exclude` of the planted repository, and read the message of each red test.

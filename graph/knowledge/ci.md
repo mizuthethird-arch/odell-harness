@@ -259,3 +259,8 @@
 - Status: ASSUMED (rules of Rust, not run)
 - Verified: 2027-01-01 · Source: test writer 1 of t-911
 - Detail: a check that takes `d.rs` as the parent of `d/x.rs` misses a lost file there.
+
+## K-ci-053 — Inside `$( a; b )` bash goes on when `a` fails, also under `set -euo pipefail`
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: test writer 2 of t-911, a failed call of git left ci-guards.sh green
+- Detail: the same holds for `<<< "$(git ...)"`. Join the calls with `&&`, or read each one into a variable of its own first.

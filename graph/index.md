@@ -17,6 +17,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-test-writer-002 | commit, push, lost work | Commit whole files early | graph/agents/test-writer.md § R-test-writer-002 |
 | R-test-writer-003 | too strict, second solution, style | Build a second correct solution in another style | graph/agents/test-writer.md § R-test-writer-003 |
 | R-test-writer-004 | git config, author, committer, export, address, commit | Set author and committer in the git config of the checkout | graph/agents/test-writer.md § R-test-writer-004 |
+| R-test-writer-005 | planted repository, copied script, exclude, red for the wrong reason | Keep the scripts of a planted run out of the planted commits | graph/agents/test-writer.md § R-test-writer-005 |
 | R-auditor-001 | regression, second round, compare | Compare with the version before, not only with the original | graph/agents/auditor.md § R-auditor-001 |
 | R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
 | R-attacker-002 | spec, interface, guess, tester and builder | Walk through the sheet as two strangers | graph/agents/attacker.md § R-attacker-002 |
@@ -99,6 +100,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-050 | git clone, depth, file://, shallow, SIGPIPE, 141, sed | `git clone --depth 1 <path>` makes a full clone | graph/knowledge/ci.md § K-ci-050 |
 | K-ci-051 | llvm-cov, left out, tests.rs, examples, benches | cargo llvm-cov leaves out more files than those in `tests/` | graph/knowledge/ci.md § K-ci-051 |
 | K-ci-052 | mod line, crate root, tests, sibling | In a crate root, `mod x;` means the file beside it | graph/knowledge/ci.md § K-ci-052 |
+| K-ci-053 | bash, command substitution, set -e, swallowed error, git | Inside `$( a; b )` bash goes on when `a` fails | graph/knowledge/ci.md § K-ci-053 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |
