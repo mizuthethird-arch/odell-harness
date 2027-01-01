@@ -288,7 +288,7 @@
 ## K-ci-058 — A search for `^error: test failed` misses the line when a test leaves an unfinished line before it
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: security check of t-911
-- Detail: the output becomes `xerror: test failed`. Search anywhere in the line.
+- Detail: the output becomes `xerror: test failed`. Searching for words of a failure is the wrong way: a build error, a failing build.rs (both 101) and a killed run (137) say other words. Ask for the one good sign instead: the last `*** [` line of make ends with `Error 1` (planted by the attacker of t-913).
 
 ## K-ci-059 — `find -L` follows a link of a stranger out of the repository
 - Status: PROVEN
