@@ -5,11 +5,6 @@
 - Verified: 2027-01-01 · Source: auditor 1 of t-037, run with the real tools
 - Detail: a red test in `tests/bills/vat.rs` (folder without main.rs) or in `tests/logging/lost.rs` (no `mod lost;`) is not compiled. All steps were green. The same holds for `src/lost.rs`.
 
-## K-ci-046 — gitleaks sees nothing that a merge with three parents adds
-- Status: PROVEN
-- Verified: 2027-01-01 · Source: auditor 1 of t-037, run with the real tools
-- Detail: `--remerge-diff` shows no change for a merge with more than two parents, so a key that was added in such a merge passed. Refuse such merges.
-
 ## K-ci-047 — llvm-cov has a TOTAL of 0 lines and ends with 1 on a crate that holds only traits
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: auditor 1 of t-037, run with the real tools
@@ -45,20 +40,10 @@
 - Verified: 2027-01-01 · Source: test writer 2 of t-911, a failed call of git left ci-guards.sh green
 - Detail: the same holds for `<<< "$(git ...)"`. Join the calls with `&&`, or read each one into a variable of its own first.
 
-## K-ci-054 — `git diff-tree HEAD` and `git show --raw HEAD` list nothing for a clean merge
-- Status: PROVEN
-- Verified: 2027-01-01 · Source: attacker of the tests of t-911
-- Detail: on a pull request HEAD is always a merge. Use `git diff HEAD^1 HEAD`; `diff-tree -m` also lists what only dev changed.
-
 ## K-ci-055 — A failing test can print the very line that a script looks for in the same output
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: attacker of the tests of t-911; our own tests print an empty TOTAL row when they fail
 - Detail: look for the failure first (`test result: FAILED`, `error: test failed`), and take the last row, not the first.
-
-## K-ci-056 — `git diff --raw` without `--no-renames` names a moved link by its old path
-- Status: PROVEN
-- Verified: 2027-01-01 · Source: second attacker of the tests of t-911
-- Detail: a moved file gets two paths in one line; a simple reader takes the first. With `--no-renames` it is one removed and one added file.
 
 ## K-ci-057 — Two containers that fill the empty volume `cargo-registry` at the same time clash
 - Status: PROVEN
@@ -114,3 +99,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: attacker of the plan of t-907, run with git, bash and make
 - Detail: Without an identity, with a signature that fails or in a shallow clone it ends with 128. Do not call every failure a conflict.
+
+## K-ci-068 — Fourteen small traps of the CI core are already held by its tests
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: t-037, t-911, t-913
+- Detail: read graph/archive/ci-core.md before a change of `scripts/make/ci/` or of the workflow. It holds the numbers 003, 005, 009, 011, 017, 019, 023, 025, 028, 030, 041, 046, 054, 056.

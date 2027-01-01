@@ -70,34 +70,24 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-barpraza-005 | barpraza, CI, Makefile, coverage, T037, T038 | Corrections of the CI and Makefile tasks T037 and T038 | graph/knowledge/barpraza.md § K-barpraza-005 |
 | K-ci-001 | CI, required check, skipped, always, needs, branch protection | A skipped required job counts as passed on GitHub | graph/knowledge/ci.md § K-ci-001 |
 | K-ci-002 | gitleaks, leak scan, 0 commits scanned, merge commit | gitleaks can be green after scanning nothing | graph/knowledge/ci.md § K-ci-002 |
-| K-ci-003 | commit check, force push, 128, 000000, HEAD^2 | A range before..after breaks after a force push | graph/knowledge/ci.md § K-ci-003 |
 | K-ci-004 | uid, 1001, Permission denied, docker, volume | The number of the user decides about target/ and the registry | graph/knowledge/ci.md § K-ci-004 |
-| K-ci-005 | concurrency, group, cancelled | cancel-in-progress false still cancels a waiting run | graph/knowledge/ci.md § K-ci-005 |
 | K-ci-006 | ignored, cargo audit, deny warnings, exit 0 | cargo test ends with 0 when a test is ignored, cargo audit when a warning is found | graph/knowledge/ci.md § K-ci-006 |
 | K-ci-007 | gitleaks, allow, gitattributes, redact, bypass | A leak scan can be switched off inside the same pull request | graph/knowledge/ci.md § K-ci-007 |
 | K-ci-008 | cargo alias, rustfmt.toml, clippy.toml, bypass | Settings files can switch cargo tools off | graph/knowledge/ci.md § K-ci-008 |
-| K-ci-009 | short hash, tag, range, 0 commits | A tag with the short hash as its name wins over the commit | graph/knowledge/ci.md § K-ci-009 |
 | K-ci-010 | coverage, llvm-cov, not counted, no code yet | cargo llvm-cov does not count some files | graph/knowledge/ci.md § K-ci-010 |
-| K-ci-011 | mailmap, author, email, commit check | .mailmap hides the real address with %aE | graph/knowledge/ci.md § K-ci-011 |
 | K-ci-012 | one job, needs, required check, simple | One job is simpler and safer than several with a guard job | graph/knowledge/ci.md § K-ci-012 |
 | K-ci-013 | guard files, reviewer, workflow changed, bypass | A pull request can rewrite its own guards | graph/knowledge/ci.md § K-ci-013 |
 | K-ci-014 | gitleaks, merge, false alarm, remerge-diff, ignore | -m repeats a false alarm of gitleaks under each merge id | graph/knowledge/ci.md § K-ci-014 |
 | K-ci-015 | llvm-cov, RUSTC_WRAPPER, out of memory, process | cargo llvm-cov started inside cargo llvm-cov multiplies without end | graph/knowledge/ci.md § K-ci-015 |
 | K-ci-016 | test = false, runner, not run, exit 0, bypass | test = false or a cargo runner switches tests off with exit 0 | graph/knowledge/ci.md § K-ci-016 |
-| K-ci-017 | rust-toolchain, rustfmt.toml, any folder, bypass | rust-toolchain wins over rust-toolchain.toml, rustfmt.toml works in any folder | graph/knowledge/ci.md § K-ci-017 |
 | K-ci-018 | docker compose run, build, pull never | docker compose run builds a missing image | graph/knowledge/ci.md § K-ci-018 |
-| K-ci-019 | Running tests, smoke.rs, not run, count | Running tests/<file> is relative to the crate | graph/knowledge/ci.md § K-ci-019 |
 | K-ci-020 | no coverage data found, llvm-cov, empty crate | cargo llvm-cov ends with 1 on a crate without code | graph/knowledge/ci.md § K-ci-020 |
 | K-ci-021 | .env, COMPOSE_FILE, symlink, .cargo, bypass | A committed .env or a link named .cargo goes around a list of forbidden paths | graph/knowledge/ci.md § K-ci-021 |
 | K-ci-022 | gitleaks, git error, exit 0 | gitleaks ends with 0 after a git error | graph/knowledge/ci.md § K-ci-022 |
-| K-ci-023 | make, GNUmakefile, makefile, bypass, replaced check | GNUmakefile and makefile win over Makefile | graph/knowledge/ci.md § K-ci-023 |
 | K-ci-024 | planted key, gitleaks, history, test | A planted key written whole in a test turns the leak scan red for good | graph/knowledge/ci.md § K-ci-024 |
-| K-ci-025 | git ls-files, quotes, non-ASCII, -z | git puts names with other letters in quotes | graph/knowledge/ci.md § K-ci-025 |
 | K-ci-026 | make, phony, FORCE, up to date, bypass | A make target that is not phony is switched off by a file of its name | graph/knowledge/ci.md § K-ci-026 |
 | K-ci-027 | build.rs, foreign code, order of steps, bypass | build.rs runs from clippy on, without a line in Cargo.toml | graph/knowledge/ci.md § K-ci-027 |
-| K-ci-028 | python, unittest.py, -P, shadow, bypass | python3 -m prefers a module in the current folder | graph/knowledge/ci.md § K-ci-028 |
 | K-ci-029 | gitleaks, default allowlist, svg, pdf | The default rules of gitleaks skip some paths | graph/knowledge/ci.md § K-ci-029 |
-| K-ci-030 | gitleaks, 0 commits scanned, 10 commits | `10 commits scanned` holds the text `0 commits scanned` | graph/knowledge/ci.md § K-ci-030 |
 | K-ci-031 | Doc-tests, test result, Running, not run | Doc-tests print a result line without a Running line | graph/knowledge/ci.md § K-ci-031 |
 | K-ci-032 | GITHUB_STEP_SUMMARY, docker compose run, env, volume | A script in a container cannot write the summary of GitHub by itself | graph/knowledge/ci.md § K-ci-032 |
 | K-ci-033 | MAKEFLAGS, -n, workflow env, bypass | MAKEFLAGS=-n in a workflow makes every make word green and runs nothing | graph/knowledge/ci.md § K-ci-033 |
@@ -108,12 +98,10 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-038 | grep -q, pipefail, SIGPIPE, long output, printf | printf into grep -q loses a hit in a long output under pipefail | graph/knowledge/ci.md § K-ci-038 |
 | K-ci-039 | GITHUB_ENV, GITHUB_PATH, later steps, bypass | A step can change all later ones through GITHUB_ENV | graph/knowledge/ci.md § K-ci-039 |
 | K-ci-040 | gitleaks, commit message, verbose, file name | gitleaks reads no commit messages, and --verbose prints names of files raw | graph/knowledge/ci.md § K-ci-040 |
-| K-ci-041 | cargo audit, stderr, output | cargo audit prints all its lines to stderr | graph/knowledge/ci.md § K-ci-041 |
 | K-ci-042 | cargo audit, .package-cache, index, exit 0 | A .package-cache of root makes cargo audit skip the index with exit 0 | graph/knowledge/ci.md § K-ci-042 |
 | K-ci-043 | clippy, manifest warning, unused dependency | clippy -D warnings does not cover the manifest warnings of cargo | graph/knowledge/ci.md § K-ci-043 |
 | K-ci-044 | proxy, docker, relay, 172.17.0.1 | Containers reach a proxy on localhost through a relay on 172.17.0.1 | graph/knowledge/ci.md § K-ci-044 |
 | K-ci-045 | mod line, test file, not compiled, green, tests folder | A test file that no mod line names never runs | graph/knowledge/ci-scripts.md § K-ci-045 |
-| K-ci-046 | gitleaks, octopus, three parents, merge, remerge-diff | gitleaks sees nothing that a merge with three parents adds | graph/knowledge/ci-scripts.md § K-ci-046 |
 | K-ci-047 | coverage, trait, ports, TOTAL 0, false red | llvm-cov ends with 1 on a crate that holds only traits | graph/knowledge/ci-scripts.md § K-ci-047 |
 | K-ci-048 | mod line, tokio::test, link, symlink, mode 120000, pathspec | A search for `test]` misses tests, and git names a link only by its mode | graph/knowledge/ci-scripts.md § K-ci-048 |
 | K-ci-049 | shallow clone, HEAD^1, first commit, cat-file | `git rev-parse HEAD^1` ends with 1 in a shallow clone as for a first commit | graph/knowledge/ci-scripts.md § K-ci-049 |
@@ -121,9 +109,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-051 | llvm-cov, left out, tests.rs, examples, benches | cargo llvm-cov leaves out more files than those in `tests/` | graph/knowledge/ci-scripts.md § K-ci-051 |
 | K-ci-052 | mod line, crate root, tests, sibling | In a crate root, `mod x;` means the file beside it | graph/knowledge/ci-scripts.md § K-ci-052 |
 | K-ci-053 | bash, command substitution, set -e, swallowed error, git | Inside `$( a; b )` bash goes on when `a` fails | graph/knowledge/ci-scripts.md § K-ci-053 |
-| K-ci-054 | merge, diff-tree, git show, raw, pull request, nothing listed | `git diff-tree HEAD` and `git show --raw HEAD` list nothing for a clean merge | graph/knowledge/ci-scripts.md § K-ci-054 |
 | K-ci-055 | TOTAL, output of a failing test, parsed line, false green | A failing test can print the line that a script looks for | graph/knowledge/ci-scripts.md § K-ci-055 |
-| K-ci-056 | git diff, raw, rename, moved link, no-renames | `git diff --raw` without `--no-renames` names a moved link by its old path | graph/knowledge/ci-scripts.md § K-ci-056 |
 | K-ci-057 | cargo-ok, File exists, os error 17, parallel containers, cargo-registry | Two containers that fill the empty cargo registry clash | graph/knowledge/ci-scripts.md § K-ci-057 |
 | K-ci-058 | error: test failed, unfinished line, anchor, coverage | A search for `^error: test failed` misses an unfinished line | graph/knowledge/ci-scripts.md § K-ci-058 |
 | K-ci-059 | find -L, link, out of the repository, stranger | `find -L` follows a link out of the repository | graph/knowledge/ci-scripts.md § K-ci-059 |
@@ -135,6 +121,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-065 | while read, stdin, docker compose run, one step, green | A loop `while read` loses its other rounds when a command in it reads the input | graph/knowledge/ci-scripts.md § K-ci-065 |
 | K-ci-066 | MAKEFILES, MAKEFLAGS, env -i, allowed variables, BASH_FUNC | `MAKEFILES` turns a failing make target green | graph/knowledge/ci-scripts.md § K-ci-066 |
 | K-ci-067 | git merge, exit code, 128, identity, gpgsign, shallow | `git merge` ends with 1 only for a conflict | graph/knowledge/ci-scripts.md § K-ci-067 |
+| K-ci-068 | change a CI script, workflow, force push, .mailmap, GNUmakefile, python3 -m, rust-toolchain, diff-tree, renames | Fourteen small traps of the CI core are already held by its tests | graph/knowledge/ci-scripts.md § K-ci-068 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |

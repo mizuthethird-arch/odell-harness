@@ -10,20 +10,10 @@
 - Verified: 2026-12-31 · Source: measured by the first spec attacker of the CI core
 - Detail: with a repository of another owner or a worktree mounted alone it ends with 0 and `0 commits scanned`. Red unless more than 0 commits were scanned. Merge commits need `--remerge-diff` in `--log-opts` (K-ci-014). It scans all fetched branches unless a range is given.
 
-## K-ci-003 — A range before..after breaks after a force push
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: measured by the first spec attacker of the CI core
-- Detail: git ends with 128 and a pipe can turn that into 0. Use one fixed start commit; on a pull request the end is `HEAD^2`, because HEAD is the test merge of GitHub.
-
 ## K-ci-004 — The number of the user decides about target/ and the registry
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: measured by the first spec attacker of the CI core
 - Detail: GitHub machine 1001, image 1000: `Permission denied` on target/. Run the container with the number of the machine and a registry folder that this user may write.
-
-## K-ci-005 — cancel-in-progress false still cancels a waiting run
-- Status: REPORTED-ONLY
-- Verified: 2026-12-31 · Source: GitHub docs, read by the spec attacker
-- Detail: give runs of dev and main their own group with the id of the run.
 
 ## K-ci-006 — cargo test ends with 0 when a test is ignored, cargo audit when a warning is found
 - Status: PROVEN
@@ -40,20 +30,10 @@
 - Verified: 2026-12-31 · Source: second spec attacker of the CI core
 - Detail: an alias in `.cargo/config.toml` for fmt, clippy, llvm-cov or audit ends with 0; so does `disable_all_formatting`. A test holds that such files do not exist.
 
-## K-ci-009 — A tag with the short hash as its name wins over the commit
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: second spec attacker of the CI core
-- Detail: the range had 0 commits instead of 2. Write all 40 digits and be red at 0.
-
 ## K-ci-010 — cargo llvm-cov does not count some files
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: second spec attacker of the CI core
 - Detail: undeclared files, code behind a feature, `src/tests/` and `*_tests.rs` give 0 countable lines. Take "no code yet" only when no file in `src/` contains `fn `.
-
-## K-ci-011 — .mailmap hides the real address with %aE
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: second spec attacker of the CI core
-- Detail: use `%ae` and `%ce` for a check of addresses.
 
 ## K-ci-012 — One job is simpler and safer than several with a guard job
 - Status: DERIVED
@@ -80,20 +60,10 @@
 - Verified: 2026-12-31 · Source: third spec attacker of the CI core
 - Detail: demand for each test file a line `Running tests/...` and its own `test result:` line.
 
-## K-ci-017 — rust-toolchain wins over rust-toolchain.toml, rustfmt.toml works in any folder
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: third spec attacker of the CI core
-- Detail: forbid such files in every folder, not only at the root.
-
 ## K-ci-018 — docker compose run builds a missing image
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: fourth spec attacker of the CI core
 - Detail: also with `--pull never` and `pull_policy: never`. Do not promise that a step never builds.
-
-## K-ci-019 — Running tests/<file> is relative to the crate
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: fourth spec attacker of the CI core
-- Detail: count equal names: two crates with tests/smoke.rs need two lines. Compare paths, not totals: a `[[test]]` with another path keeps the name and runs another file (proven by test attacker 2).
 
 ## K-ci-020 — cargo llvm-cov ends with 1 on a crate without code
 - Status: PROVEN
@@ -110,20 +80,10 @@
 - Verified: 2026-12-31 · Source: fourth spec attacker of the CI core
 - Detail: the output shows an error and 0 commits. Check both, not only the exit code.
 
-## K-ci-023 — GNUmakefile and makefile win over Makefile
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: fifth spec attacker of the CI core
-- Detail: a check that make starts cannot forbid them, because the other file replaces the check itself. Call `make -f Makefile <word>`.
-
 ## K-ci-024 — A planted key written whole in a test turns the leak scan red for good
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: fifth spec attacker of the CI core
 - Detail: a later repair does not help, the key stays in the history. Join it from two parts when the test runs.
-
-## K-ci-025 — git puts names with other letters in quotes
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: fifth spec attacker of the CI core
-- Detail: a search at the start or end of the line misses them. Use `-z`.
 
 ## K-ci-026 — A make target that is not phony is switched off by a file of its name
 - Status: PROVEN
@@ -135,20 +95,10 @@
 - Verified: 2026-12-31 · Source: sixth spec attacker of the CI core
 - Detail: it can rewrite scripts and later steps on the mounted checkout. Checks that run no foreign code come first; the reviewer reads every build.rs.
 
-## K-ci-028 — python3 -m prefers a module in the current folder
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: sixth spec attacker of the CI core
-- Detail: a `unittest.py` at the root replaces the real one, exit 0. Use `python3 -P -m unittest`.
-
 ## K-ci-029 — The default rules of gitleaks skip some paths
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: sixth spec attacker of the CI core
 - Detail: svg, pdf, bin, node_modules and foreign lock files: a key there gives `no leaks found`.
-
-## K-ci-030 — `10 commits scanned` holds the text `0 commits scanned`
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: tester 1 of t-037
-- Detail: compare the whole number, not a part of the line.
 
 ## K-ci-031 — Doc-tests print a result line without a Running line
 - Status: PROVEN
@@ -199,11 +149,6 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: second attacker of round 2 of t-037
 - Detail: a file name with a line end and `::` becomes an order to GitHub in the log.
-
-## K-ci-041 — cargo audit prints all its lines to stderr
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: tester 4 of t-037
-- Detail: version 0.23.0. A check of its output has to read both streams.
 
 ## K-ci-042 — A .package-cache of root makes cargo audit skip the index with exit 0
 - Status: PROVEN
