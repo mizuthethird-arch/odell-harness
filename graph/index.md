@@ -100,22 +100,22 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-042 | cargo audit, .package-cache, index, exit 0 | A .package-cache of root makes cargo audit skip the index with exit 0 | graph/knowledge/ci.md § K-ci-042 |
 | K-ci-043 | clippy, manifest warning, unused dependency | clippy -D warnings does not cover the manifest warnings of cargo | graph/knowledge/ci.md § K-ci-043 |
 | K-ci-044 | proxy, docker, relay, 172.17.0.1 | Containers reach a proxy on localhost through a relay on 172.17.0.1 | graph/knowledge/ci.md § K-ci-044 |
-| K-ci-045 | mod line, test file, not compiled, green, tests folder | A test file that no mod line names never runs | graph/knowledge/ci.md § K-ci-045 |
-| K-ci-046 | gitleaks, octopus, three parents, merge, remerge-diff | gitleaks sees nothing that a merge with three parents adds | graph/knowledge/ci.md § K-ci-046 |
-| K-ci-047 | coverage, trait, ports, TOTAL 0, false red | llvm-cov ends with 1 on a crate that holds only traits | graph/knowledge/ci.md § K-ci-047 |
-| K-ci-048 | mod line, tokio::test, link, symlink, mode 120000, pathspec | A search for `test]` misses tests, and git names a link only by its mode | graph/knowledge/ci.md § K-ci-048 |
-| K-ci-049 | shallow clone, HEAD^1, first commit, cat-file | `git rev-parse HEAD^1` ends with 1 in a shallow clone as for a first commit | graph/knowledge/ci.md § K-ci-049 |
-| K-ci-050 | git clone, depth, file://, shallow, SIGPIPE, 141, sed | `git clone --depth 1 <path>` makes a full clone | graph/knowledge/ci.md § K-ci-050 |
-| K-ci-051 | llvm-cov, left out, tests.rs, examples, benches | cargo llvm-cov leaves out more files than those in `tests/` | graph/knowledge/ci.md § K-ci-051 |
-| K-ci-052 | mod line, crate root, tests, sibling | In a crate root, `mod x;` means the file beside it | graph/knowledge/ci.md § K-ci-052 |
-| K-ci-053 | bash, command substitution, set -e, swallowed error, git | Inside `$( a; b )` bash goes on when `a` fails | graph/knowledge/ci.md § K-ci-053 |
-| K-ci-054 | merge, diff-tree, git show, raw, pull request, nothing listed | `git diff-tree HEAD` and `git show --raw HEAD` list nothing for a clean merge | graph/knowledge/ci.md § K-ci-054 |
-| K-ci-055 | TOTAL, output of a failing test, parsed line, false green | A failing test can print the line that a script looks for | graph/knowledge/ci.md § K-ci-055 |
-| K-ci-056 | git diff, raw, rename, moved link, no-renames | `git diff --raw` without `--no-renames` names a moved link by its old path | graph/knowledge/ci.md § K-ci-056 |
-| K-ci-057 | cargo-ok, File exists, os error 17, parallel containers, cargo-registry | Two containers that fill the empty cargo registry clash | graph/knowledge/ci.md § K-ci-057 |
-| K-ci-058 | error: test failed, unfinished line, anchor, coverage | A search for `^error: test failed` misses an unfinished line | graph/knowledge/ci.md § K-ci-058 |
-| K-ci-059 | find -L, link, out of the repository, stranger | `find -L` follows a link out of the repository | graph/knowledge/ci.md § K-ci-059 |
-| K-ci-060 | cargo test, exit code, process::exit, 101, 1 | `cargo test` ends with the number of a test program that calls `exit(n)` | graph/knowledge/ci.md § K-ci-060 |
+| K-ci-045 | mod line, test file, not compiled, green, tests folder | A test file that no mod line names never runs | graph/knowledge/ci-scripts.md § K-ci-045 |
+| K-ci-046 | gitleaks, octopus, three parents, merge, remerge-diff | gitleaks sees nothing that a merge with three parents adds | graph/knowledge/ci-scripts.md § K-ci-046 |
+| K-ci-047 | coverage, trait, ports, TOTAL 0, false red | llvm-cov ends with 1 on a crate that holds only traits | graph/knowledge/ci-scripts.md § K-ci-047 |
+| K-ci-048 | mod line, tokio::test, link, symlink, mode 120000, pathspec | A search for `test]` misses tests, and git names a link only by its mode | graph/knowledge/ci-scripts.md § K-ci-048 |
+| K-ci-049 | shallow clone, HEAD^1, first commit, cat-file | `git rev-parse HEAD^1` ends with 1 in a shallow clone as for a first commit | graph/knowledge/ci-scripts.md § K-ci-049 |
+| K-ci-050 | git clone, depth, file://, shallow, SIGPIPE, 141, sed | `git clone --depth 1 <path>` makes a full clone | graph/knowledge/ci-scripts.md § K-ci-050 |
+| K-ci-051 | llvm-cov, left out, tests.rs, examples, benches | cargo llvm-cov leaves out more files than those in `tests/` | graph/knowledge/ci-scripts.md § K-ci-051 |
+| K-ci-052 | mod line, crate root, tests, sibling | In a crate root, `mod x;` means the file beside it | graph/knowledge/ci-scripts.md § K-ci-052 |
+| K-ci-053 | bash, command substitution, set -e, swallowed error, git | Inside `$( a; b )` bash goes on when `a` fails | graph/knowledge/ci-scripts.md § K-ci-053 |
+| K-ci-054 | merge, diff-tree, git show, raw, pull request, nothing listed | `git diff-tree HEAD` and `git show --raw HEAD` list nothing for a clean merge | graph/knowledge/ci-scripts.md § K-ci-054 |
+| K-ci-055 | TOTAL, output of a failing test, parsed line, false green | A failing test can print the line that a script looks for | graph/knowledge/ci-scripts.md § K-ci-055 |
+| K-ci-056 | git diff, raw, rename, moved link, no-renames | `git diff --raw` without `--no-renames` names a moved link by its old path | graph/knowledge/ci-scripts.md § K-ci-056 |
+| K-ci-057 | cargo-ok, File exists, os error 17, parallel containers, cargo-registry | Two containers that fill the empty cargo registry clash | graph/knowledge/ci-scripts.md § K-ci-057 |
+| K-ci-058 | error: test failed, unfinished line, anchor, coverage | A search for `^error: test failed` misses an unfinished line | graph/knowledge/ci-scripts.md § K-ci-058 |
+| K-ci-059 | find -L, link, out of the repository, stranger | `find -L` follows a link out of the repository | graph/knowledge/ci-scripts.md § K-ci-059 |
+| K-ci-060 | cargo test, exit code, process::exit, 101, 1 | `cargo test` ends with the number of a test program that calls `exit(n)` | graph/knowledge/ci-scripts.md § K-ci-060 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |
 | K-rust-002 | axum, middleware, cancelled, panic, drop, log line | A request that is cancelled or panics leaves middleware early | graph/knowledge/rust.md § K-rust-002 |
 | K-rust-003 | panic, stderr, hook, catch_unwind | catch_unwind does not silence the panic text | graph/knowledge/rust.md § K-rust-003 |

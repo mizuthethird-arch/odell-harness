@@ -1,0 +1,81 @@
+# Knowledge: scripts and tests of the CI
+
+## K-ci-045 — A test file that no `mod` line names never runs, and everything stays green
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: auditor 1 of t-037, run with the real tools
+- Detail: a red test in `tests/bills/vat.rs` (folder without main.rs) or in `tests/logging/lost.rs` (no `mod lost;`) is not compiled. All steps were green. The same holds for `src/lost.rs`.
+
+## K-ci-046 — gitleaks sees nothing that a merge with three parents adds
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: auditor 1 of t-037, run with the real tools
+- Detail: `--remerge-diff` shows no change for a merge with more than two parents, so a key that was added in such a merge passed. Refuse such merges.
+
+## K-ci-047 — llvm-cov has a TOTAL of 0 lines and ends with 1 on a crate that holds only traits
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: auditor 1 of t-037, run with the real tools
+- Detail: `fn ` stands in the source, but there is no line to measure: `TOTAL ... 0 0 -`. A module that has only its ports would turn the CI red.
+
+## K-ci-048 — A search for `test]` misses tests, and git names a link only by its mode
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker 1 of t-911, planted in scratch
+- Detail: `#[tokio::test(flavor = ..)]` and a lost parent file hold no `test]`, so check every `.rs` file for its mod line. A pathspec without a slash at its end lists the whole folder; find links by mode 120000 in `git diff --raw`.
+
+## K-ci-049 — `git rev-parse HEAD^1` ends with 1 in a shallow clone as for a first commit
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker 1 of t-911
+- Detail: `git cat-file commit HEAD` still names the parent; read only the lines above the first empty one.
+
+## K-ci-050 — `git clone --depth 1 <path>` makes a full clone, and a pipe into `sed '/^$/q'` is red for long input
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker 2 of t-911
+- Detail: only `file://<path>` keeps the depth (1 commit against 2). Under pipefail a reader that stops early ends the pipe with 141; read into a variable first (see K-ci-038).
+
+## K-ci-051 — cargo llvm-cov leaves out more files than those in `tests/`
+- Status: REPORTED-ONLY
+- Verified: 2027-01-01 · Source: attacker 2 of t-911, src/report.rs of cargo-llvm-cov 0.9.4
+- Detail: also `examples/`, `benches/`, `tests.rs`, `*_tests.rs` and `*-tests.rs`, inside `src/` too. Adds to K-ci-010.
+
+## K-ci-052 — In a crate root such as `tests/a.rs`, `mod x;` means `tests/x.rs`, not `tests/a/x.rs`
+- Status: ASSUMED (rules of Rust, not run)
+- Verified: 2027-01-01 · Source: test writer 1 of t-911
+- Detail: a check that takes `d.rs` as the parent of `d/x.rs` misses a lost file there.
+
+## K-ci-053 — Inside `$( a; b )` bash goes on when `a` fails, also under `set -euo pipefail`
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: test writer 2 of t-911, a failed call of git left ci-guards.sh green
+- Detail: the same holds for `<<< "$(git ...)"`. Join the calls with `&&`, or read each one into a variable of its own first.
+
+## K-ci-054 — `git diff-tree HEAD` and `git show --raw HEAD` list nothing for a clean merge
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker of the tests of t-911
+- Detail: on a pull request HEAD is always a merge. Use `git diff HEAD^1 HEAD`; `diff-tree -m` also lists what only dev changed.
+
+## K-ci-055 — A failing test can print the very line that a script looks for in the same output
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker of the tests of t-911; our own tests print an empty TOTAL row when they fail
+- Detail: look for the failure first (`test result: FAILED`, `error: test failed`), and take the last row, not the first.
+
+## K-ci-056 — `git diff --raw` without `--no-renames` names a moved link by its old path
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: second attacker of the tests of t-911
+- Detail: a moved file gets two paths in one line; a simple reader takes the first. With `--no-renames` it is one removed and one added file.
+
+## K-ci-057 — Two containers that fill the empty volume `cargo-registry` at the same time clash
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: auditor 1 of t-911
+- Detail: `failed to open .../.cargo-ok: File exists (os error 17)`; the step is red for the wrong reason. Start parallel runs only after Lint or Build has filled the volume.
+
+## K-ci-058 — A search for `^error: test failed` misses the line when a test leaves an unfinished line before it
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: security check of t-911
+- Detail: the output becomes `xerror: test failed`. Searching for words of a failure is the wrong way: a build error, a failing build.rs (both 101) and a killed run (137) say other words. Ask for the good sign: the last `*** [` line of make ends with `Error 1`, and `error: test failed, to rerun pass` stands nowhere (planted by the attackers of t-913).
+
+## K-ci-059 — `find -L` follows a link of a stranger out of the repository
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: security check of t-911
+- Detail: a committed link to `/` makes it walk the whole machine; only names come out, but the run ends by its time limit.
+
+## K-ci-060 — `cargo test` ends with the number of a test program that calls `exit(n)`, not always with 101
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: attacker of the plan of t-913, cargo 1.101.0 ended with 1
+- Detail: with `--no-fail-fast`, or with a red test file before it, it ended with 101. An exit code alone does not tell a failing test from a crate under its limit.
