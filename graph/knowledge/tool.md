@@ -59,3 +59,13 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: attacker of the plan of t-907, run with git, bash and make
 - Detail: Git sets it in hooks. A checkout in the copy changed the repository of the caller. Unset every `GIT_*` before the first git command.
+
+## K-tool-013 — Hooks of the caller run in every clone
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: auditor 1 of t-907, run with real git
+- Detail: A hook that ends with 0 can change the merge, and one that fails gives `git merge` the exit code 1, the same as a conflict. Clone with `--config core.hooksPath=/dev/null`.
+
+## K-tool-014 — `mktemp -d` gives a relative path when TMPDIR is relative
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: auditor 1 of t-907, run with real git
+- Detail: After a `cd` the clean-up misses the folder. Make the path absolute first.

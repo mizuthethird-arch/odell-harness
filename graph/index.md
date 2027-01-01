@@ -63,6 +63,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-tool-010 | git add, gitkeep, ignored folder, ls-files, tmpfs | `git add -A` leaves out a file in an ignored folder without a word | graph/knowledge/tool.md § K-tool-010 |
 | K-tool-011 | for loop, sh -c, exit code, set -e, compose command | A `for` loop in `sh -c` returns only the result of its last round | graph/knowledge/tool.md § K-tool-011 |
 | K-tool-012 | GIT_DIR, GIT_INDEX_FILE, git -C, hook, clone | With `GIT_DIR` set, `git -C <copy>` works on the other repository | graph/knowledge/tool.md § K-tool-012 |
+| K-tool-013 | core.hooksPath, init.templateDir, pre-merge-commit, git clone, git merge, conflict | Hooks of the caller run in every clone | graph/knowledge/tool.md § K-tool-013 |
+| K-tool-014 | mktemp, TMPDIR, relative path, cd, clean-up | `mktemp -d` gives a relative path when TMPDIR is relative | graph/knowledge/tool.md § K-tool-014 |
 | K-barpraza-001 | barpraza, every task, standing rule, Cargo.toml, mod line, threads, Debug, secret, E0432, E0433 | Standing rules for every task | graph/knowledge/barpraza.md § K-barpraza-001 |
 | K-barpraza-002 | barpraza, kernel, config, errors, logging, workers, request id, T002, T003, T004, T005, T006, T007, T009 | Corrections of the kernel tasks T002 to T009 | graph/knowledge/barpraza.md § K-barpraza-002 |
 | K-barpraza-003 | barpraza, contracts, openapi, asyncapi, events, saphyr, T010, T011, T012, T017 | Corrections of the contract tasks T010 to T018 | graph/knowledge/barpraza.md § K-barpraza-003 |

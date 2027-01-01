@@ -1,5 +1,5 @@
 # `make ci` on a worker machine of the cloud (behind its proxy)
-Written by the builder of t-907 (2027-01-01). Status: REPORTED-ONLY until an auditor has run it from start to end.
+Written by the builder of t-907, run from start to end by auditor 1 of t-907 (2027-01-01). Status: PROVEN.
 
 Start `dockerd` as root from a shell that has `HTTPS_PROXY`. Put both files in one folder and run `bash prepare.sh <branch>` as root. Then: `cd /srv/ci/clone && /srv/ci/as-1001.sh make ci`.
 
@@ -91,3 +91,10 @@ DOCKER
 } > "$base/proxy.Dockerfile"
 chmod 644 "$base/proxy.Dockerfile"
 ```
+
+## Notes of the auditor who ran it as it is written (2027-01-01, PROVEN)
+- Before it: `setsid dockerd > <log> 2>&1 < /dev/null &` and wait until `docker version` answers.
+- After it: the relay and dockerd go on until the machine is gone.
+- A second clone: `/srv/ci/as-1001.sh git clone …` into a folder that belongs to 1001, then `/srv/ci/as-1001.sh make ci` there. Only one run at a time.
+- `prepare.sh` ends with 0 even when the relay has failed. `proxy.Dockerfile` is made once: a branch with another `workspace.Dockerfile` needs a new one.
+- One run takes about 5.5 minutes with an empty machine.
