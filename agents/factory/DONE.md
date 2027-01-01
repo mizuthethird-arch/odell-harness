@@ -11,3 +11,4 @@ The Owner reads exceptions here, not steps (agents/factory/FACTORY.md).
 - 2027-01-01 t-915 barpraza-server: turn off the credit lines of the tool — K-tool-005, D-019
 - 2027-01-01 t-916 T029 The local stack: make secrets, make up, make down — pruned; distillation recorded in graph
 - 2027-01-01 t-907 make ci: every step of the workflow in Docker on the own machine, on the merge with dev — pruned; distillation recorded in graph
+- 2027-01-01 t-917 T003 finish: the request id for the handler and the decided rows of the log lines — pruned; distillation recorded in graph
