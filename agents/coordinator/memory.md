@@ -24,7 +24,7 @@ The agent edits this. "close session" adds a dated entry.
 - Two merged branches could not be deleted from here (T001, T002); the Owner can do it.
 
 **Order of the work**
-1. t-907 `make ci`, at work since 06:46 UTC. 2. t-904 CI of this harness. 3. t-905 Prettier. 4. t-901, t-902, t-906 (scripts). t-914 is small and can go in between.
+1. t-907 `make ci`, at work since 06:46 UTC. 2. t-917 finish T003. 3. t-904 CI of this harness. 4. t-905 Prettier, t-901, t-902, t-906 (scripts). t-914 is small and can go in between.
 5. T003, T006, T012, then new tasks: T011, T013 to T016, T018, T020, T030, T031. T042 closes the phase with a pull request dev -> main.
 6. In one batch later: a plan author works the lines of graph/knowledge/barpraza.md into the plan, then the issues and the page are made anew.
 

@@ -21,3 +21,4 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-913 | The nine points that t-911 left open (holds t-912) | - | - | done |
 | t-916 | T029 The local stack: make secrets, make up, make down | - | - | done |
 | t-907 | make ci: every step of the workflow in Docker on the own machine, on the merge with dev | - | - | active |
+| t-917 | Finish T003 (log lines): request id for the handler, the decided rows; sheet written | highest: closes an issue | low | queued |
