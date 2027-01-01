@@ -25,6 +25,6 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-917 | T003 finish: the request id for the handler and the decided rows of the log lines | - | - | done |
 | t-919 | T006: workers that survive a panic | high | medium | done |
 | t-920 | The hook and the tests of the installer without GIT_DIR: in a linked worktree they set core.bare in the shared config (old fault, found at t-904) | medium | low | queued |
-| t-921 | T012: the order and payment contracts | high | low | active |
+| t-921 | T012: the order and payment contracts | high | low | done |
 | t-922 | Two extra rows for the worker tests, with T007 | low | low | queued |
-| t-923 | T011, T013, T014, T015, T016: the other contracts, in one pull request | high | low | queued |
+| t-923 | T011, T013, T014, T015, T016: the other contracts, in one pull request | high | low | active |

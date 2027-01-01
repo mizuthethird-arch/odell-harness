@@ -17,19 +17,19 @@ The agent edits this. "close session" adds a dated entry.
 
 **State of barpraza-server**
 
-- `dev` = ccd0797 (2027-01-01, 13:21 UTC), CI green: T001, T002, T003, T006, T010, T019, T029, the CI core with t-911, t-913, t-915 and t-907 (`make ci`, pull request 353). `main` = 5f009ed. 7 of 341 issues are closed.
+- `dev` = f82aa4b (2027-01-01, 14:16 UTC), CI green: T001, T002, T003, T006, T010, T012, T019, T029, the CI core with t-911, t-913, t-915 and t-907 (`make ci`, pull request 353). `main` = 5f009ed. 8 of 341 issues are closed.
 - t-037: done with t-911 and t-913. Issue 37 stays open: the rest of T037 (hook before a push, source check, reports, contracts checksums) comes in its old place. Extra test cases: t-914.
 - T029 (local stack): done, pull request 347. `make secrets`, `make up only=infra`, `make down`. T030 brings the server, T020 the migrations.
 - T006 (workers): done, pull request 355. Notes for T007, T008, T023, T025, T026, T046 in K-barpraza-002 (59); two extra rows in t-922, with T007.
-- T012 (order contracts): tests on its branch (adbd899). Open: each event schema of asyncapi.yaml checked alone, a missing `patch` in METHODS, the dummy key joined at run time (the leak scan takes it for a real one).
+- T012 (order and payment contracts): done, pull request 356, by the branch feature/T012b-foundation-api-orders. Its helpers in crates/contracts/tests/common/ serve t-923.
 - T001, T002, T010, T019: no late checks any more (D-018).
 - Branches from before 2816bff merge the newest dev first, or the commit check is red.
 - Two merged branches could not be deleted from here (T001, T002); the Owner can do it.
 
 **Order of the work**
 
-1. t-921 (T012 order and payment contracts), at work since 13:22 UTC.
-2. Product first: t-923 (T011, T013 to T016 in one pull request, sheet ready), then T017, T018, T020, T030, T031. T042 closes the phase with a pull request dev -> main.
+1. t-923 (T011, T013 to T016 in one pull request), at work since 14:20 UTC.
+2. Product first: T017, T018, T020, T030, T031. T042 closes the phase with a pull request dev -> main.
 3. Scripts in between, one after two product tasks at most: t-905 Prettier, t-918, t-902, t-901, t-906, t-914.
 4. In one batch later: a plan author works the lines of graph/knowledge/barpraza.md into the plan, then the issues and the page are made anew.
 
