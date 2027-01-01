@@ -103,7 +103,7 @@
 ## K-test-021 — A rule about the last one needs one before and one behind
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: attacker of the tests of t-913
-- Detail: `test result:` stood only before or only behind the row, so a solution that took the first one passed. In the same way a loop needs a good entry right before a broken one: a value kept from the entry before stayed unseen.
+- Detail: `test result:` stood only before or only behind the row, so a solution that took the first one passed. In the same way a loop needs a good entry right before a broken one: a value kept from the entry before stayed unseen. And a flag that must stay set needs a good line behind the bad one: a script that cleared it stayed green (auditor 2 of t-913).
 
 ## K-test-022 — "Left out" is proven by the calls, not by the text
 - Status: PROVEN
