@@ -50,3 +50,8 @@ The Coordinator's lived experience. Lessons stay when a holder is replaced. Cap:
 - Hit: 2027-01-01 · By: the Coordinator, t-917
 - Situation: two quotes in a log line were called a fault. Removing them showed a password; two repairs opened two other gaps; 50 minutes.
 - Lesson: after the first finding ask what the old form was good for. Take the change back before a second repair.
+
+## R-coordinator-011 — Only the line "green: <sha> on dev <sha>" says that the CI is green
+- Hit: 2027-01-01 · By: the Coordinator, t-926
+- Situation: `make ci; echo "exit $?"; tail` ended with 0, the notice said "exit code 0", and the Owner was told "green". The run was red, and the same fault cost a second run of 13 minutes.
+- Lesson: run the CI by a script that ends with the result of the CI, and read its last line before one word about it. The step was red without one red test: `ci-tests.sh` refuses a test file that only a `#[path]` names. Helper files stand in `tests/<program>/main.rs` with `mod` lines, or in `tests/<helper>/mod.rs`.
