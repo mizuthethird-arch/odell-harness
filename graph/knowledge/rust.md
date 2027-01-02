@@ -74,3 +74,13 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: t-927 (T004, T005), tests create_service and telemetry
 - Detail: axum writes `Allow` behind the layers of `Router::layer`; only a router around it (`fallback_service`) can take it away, and `MatchedPath` stays right. `method_not_allowed_fallback` reaches only routes that are there already. The SDK reads service name, resource and sampler from the process unless the code sets them; headers, queue sizes and compression always. `with_endpoint` takes the full address with `/v1/traces`. The propagator takes a trace id that is too short: check the 55 characters first. Lines of hyper, reqwest and opentelemetry must not be exported, each export would make new ones. The blocking client is built on a plain thread and with `no_proxy()`. The buckets of the SDK are for milliseconds. The log queue counts 2,048 lines, not bytes: with the query and headers of a stranger it took 2.4 GB, and 0.7 GB with a healthy collector (a query of 60 KB becomes 1 MB as `AnyValue`); limit a line before `emit`. With 8,192 bytes of text a full queue takes 255 MB at most; but a field that is a JSON list of `{}` takes 613 MB, so never log foreign text as a field of its own. A panic on the blocking pool is seen by a thread-local that the hook asks, not by a task-local.
+
+## K-rust-016 — A `timeout` inside a sqlx transaction does not end a running statement
+- Status: PROVEN
+- Verified: 2027-01-02 · Source: attacker of t-928, on a real server
+- Detail: the rollback waits for the statement: 24.8 s at `SLEEP(25)`. Put the limit around the whole transaction and drop it, then the next caller comes after 1 s. Note the phase beside it: at COMMIT nobody knows whether it was saved.
+
+## K-rust-017 — A queue worker that sleeps until the next due row can spin
+- Status: PROVEN
+- Verified: 2027-01-02 · Source: attacker of t-928
+- Detail: a due row that is held back gives a wait of 0: 1,600 to 2,800 statements a second, and all tests are green. Look only at rows that become due later. Count the statements of the schema in `performance_schema.events_statements_summary_by_digest`. A row that always fails before its try is counted needs a later time too, or it stays first for ever.

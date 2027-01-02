@@ -44,3 +44,8 @@
 - Hit: 2027-01-01 · By: attacker of t-919
 - Situation: the sheet got five decided cases after the tests were written. Four had no test, and a wrong solution passed in each of the four.
 - Lesson: read the last part of the sheet first and look for the row of each line.
+
+## R-attacker-010 — Put the wrong solutions behind one environment variable in one build
+- Hit: 2027-01-02 · By: the attacker of t-928
+- Situation: six wrong workers against five test programs took 71 s, and four of them were green everywhere.
+- Lesson: write the solution that the sheet allows, then the ones a hurried builder would write. A green one is a missing row.
