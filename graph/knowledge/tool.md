@@ -70,3 +70,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: auditor 1 of t-907, run with real git
 - Detail: After a `cd` the clean-up misses the folder. Make the path absolute first.
+
+## K-tool-015 — A variable of an image reaches every command; `env` takes it away for one
+- Status: PROVEN
+- Verified: 2027-01-02 · Source: t-928, T037: RUST_TEST_THREADS of the workspace image
+- Detail: `-u NAME`, `-uNAME`, `--unset NAME` and `--unset=NAME` all work. Proof from the host: `/proc/<pid>/environ` of a process in the container.
