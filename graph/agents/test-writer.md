@@ -79,3 +79,8 @@
 - Hit: 2027-01-02 · By: a test writer of t-928
 - Situation: 41 faults in 7 builds took 3 minutes. Two faults for one test hid each other.
 - Lesson: in one build each fault belongs to another test; read each message. A test that first calls the function that is missing is red in milliseconds, one that waits for a worker takes 10 s.
+
+## R-test-writer-017 — A COMMIT without an answer, and the users that a red run leaves
+- Hit: 2027-01-02 · By: a test writer of t-928
+- Situation: a cut connection tested the COMMIT that MySQL never got, not the one that was saved. A red run left two MySQL users behind.
+- Lesson: let the proxy pass the question on and keep every answer back. List the `test_*` users as well as the databases.

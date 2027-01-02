@@ -83,4 +83,4 @@
 ## K-rust-017 — A queue worker that sleeps until the next due row can spin
 - Status: PROVEN
 - Verified: 2027-01-02 · Source: attacker of t-928
-- Detail: a due row that is held back gives a wait of 0: 1,600 to 2,800 statements a second, and all tests are green. Look only at rows that become due later. Count the statements of the schema in `performance_schema.events_statements_summary_by_digest`. A row that always fails before its try is counted needs a later time too, or it stays first for ever.
+- Detail: a due row that is held back gives a wait of 0: 1,600 to 2,800 statements a second, and all tests are green. Look only at rows that become due later. Count the statements of the schema in `performance_schema.events_statements_summary_by_digest`. It sees BEGIN, COMMIT and raw text, not the prepared statements of sqlx, and has 10,000 places that dropped schemas keep: good for `rests or spins`, not as a count. A row that always fails before its try is counted needs a later time too, or it stays first for ever.
