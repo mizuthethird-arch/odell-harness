@@ -19,3 +19,8 @@
 - Hit: 2027-01-01 · By: security of t-927
 - Situation: our check of a WebP was right for every file that follows the rules. The decoder also took a frame behind the named end, and the first of two pixel chunks: 505 MB from 19 KB.
 - Lesson: try data behind the named end, two parts where one is expected, a flag without its part.
+
+## R-security-specialist-005 — Measure the worst value that a new limit still lets through
+- Hit: 2027-01-02 · By: security of t-927
+- Situation: a query of 680 names was over the limit and took 12 MB, one of 640 names was under it and took 237 MB.
+- Lesson: the worst case sits just under the limit and has the most parts, not the most bytes.
