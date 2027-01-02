@@ -28,7 +28,7 @@
 ## K-ci-024 — A planted key written whole in a test turns the leak scan red for good
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: fifth spec attacker of the CI core
-- Detail: a later repair does not help, the key stays in the history. Join it from two parts when the test runs. Also a harmless dummy: `"tracking_token_hash": "0123456789abcdef".repeat(4)` was a hit (T012), because the rule looks at the name and at 10 signs or more; `"ab".repeat(32)` is none. Run gitleaks over `origin/dev..HEAD` before each push of new tests.
+- Detail: a later repair does not help, the key stays in the history. Join it from two parts when the test runs. Also a harmless dummy: the 16 hex digits in a row, repeated, behind the name `tracking_token_hash` was a hit (T012), because the rule looks at the name and at 10 signs or more; `"ab".repeat(32)` is none. Run gitleaks over `origin/dev..HEAD` before each push of new tests. The first wording of this entry held the dummy whole and turned the scan of the harness red from 2027-01-01 on, and nobody read that result: its place stands in `.gitleaksignore` now. After each push of the harness read its CI too.
 
 ## K-ci-032 — A script in a container cannot write the summary of GitHub by itself
 - Status: PROVEN
