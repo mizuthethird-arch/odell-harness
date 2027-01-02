@@ -89,3 +89,8 @@
 - Hit: 2027-01-02 · By: a test writer of t-930
 - Situation: a function drops its database again, and a script prints how long it took.
 - Lesson: a migration that writes into a missing table gives MySQL 1146, which names the database. Hold a printed time against the time that the test measures itself, with slow work before it; a fixed upper limit is flaky.
+
+## R-test-writer-021 — Let every step hang at once and hold the sum of the limits
+- Hit: 2027-01-02 · By: a test writer of t-929
+- Situation: "5 s for each pool" and "85 s in all" did not fit together; only the row with all steps hanging showed it.
+- Lesson: one row for the sum. A test limit made with `tokio::time::timeout` runs on the paused clock too, so it must be larger than the sum.
