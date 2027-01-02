@@ -186,3 +186,4 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | D-019 | pull request, who opens, Owner, wait, credit line | The Coordinator opens every pull request, the Owner is not asked | graph/decisions.md § D-019 |
 | D-020 | branches, clean up, dev, main, delete, 403 | Only dev and main are long-term branches | graph/decisions.md § D-020 |
 | D-021 | batch, group, one run, one pull request, several plan tasks, speed | Plan tasks of one shape go through the pipeline in one run | graph/decisions.md § D-021 |
+| D-022 | merge, squash, verified, unverified, signature, badge, email | GitHub merges each pull request into dev as one commit, so it is Verified | graph/decisions.md § D-022 |

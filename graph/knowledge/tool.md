@@ -3,7 +3,7 @@
 ## K-tool-001 — GitHub's own merge writes the account's email into the commit
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: `git log` of the first pull request merged in barpraza-server
-- Detail: the merge button and the merge API use the address of the account unless "Keep my email addresses private" is on. The reviewer therefore makes the `--no-ff` merge commit locally with the noreply address, and exactly that commit is pushed to `dev`. GitHub then marks the pull request as merged.
+- Detail: the merge button and the merge API use the address of the account unless "Keep my email addresses private" is on. Until 2027-01-02 the merge commit was therefore made locally with the noreply address. Now the setting is on and GitHub merges, with a check of its trial merge before (D-022).
 - Detail 2 (2027-01-02): all commits from the cloud are signed with one key of the cloud service, which is on no account: GitHub says `unknown_key`, Unverified. A commit that GitHub makes itself is Verified. So with the private address on, a merge by GitHub gives verified commits. The cloud key does not belong on the Owner's account.
 
 ## K-tool-002 — A coverage image fails behind a proxy with UnknownIssuer

@@ -136,3 +136,9 @@ Format:
 - Why: the steps around a task (attack, audit, security, full CI twice, review, merge) take about 50 minutes, whether it is 13 tests or 300. T011 and T013 to T016 have the same shape and the same files.
 - How: one sheet, one branch, one pull request that names each issue; each commit starts with its own plan task; each issue closes with its own atoms. At most about 350 cases or 60 tests of new behaviour in a run, so that the audit still reads all of it. Nothing of the pipeline is left out.
 - Also: the workers run as helpers inside the session of the Coordinator and report at once; the full CI runs beside the audit or the security check.
+
+## D-022 — GitHub merges each pull request into dev as one commit, so it is Verified
+- Date: 2027-01-02 · By: Owner ("Email is private, switch", "just from now ahead")
+- Why: every commit from the cloud is signed with a key that is on no account, so GitHub shows it as Unverified. GitHub signs what it merges itself.
+- How: a squash merge by the API with our own title and text, never the default text. Before it, the trial merge of GitHub (`refs/pull/<n>/merge`) must have the noreply address as author, else stop and tell the Owner. Read back `verified` after it. dev into main is a merge commit, not a squash.
+- Old commits stay as they are: no history is rewritten for a badge. The cloud key never goes on the Owner's account.
