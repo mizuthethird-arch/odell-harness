@@ -44,3 +44,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: security step of t-904, Prettier 3.10.3
 - Detail: `.prettierrc.cjs` in any folder runs, and `node_modules/prettier` of the same version takes the place of the registry. A syntax error prints the line, with a secret in it. Outside of backticks Prettier turns `A_B … A_` into `A*B … A*`, and it pulls a paragraph right behind a list into the last item. Two npx runs at once with an empty cache clash (`ENOTEMPTY`).
+
+## K-ci-075 — Shell jobs at the same time: `wait -n -p` loses one, xargs stops at 255
+- Status: PROVEN
+- Verified: 2027-01-02 · Source: test writer of t-930, bash 5.2.21
+- Detail: `wait -n -p pid <ids>` gives 127 and no pid for a call that has already ended (4 of 200 runs). xargs starts nothing more after a child that ends with 255. Let each call write its exit code into a file of its own. To prove that a red one does not stop the others, run with one core.

@@ -89,3 +89,8 @@
 - Hit: 2027-01-02 · By: a test writer of t-928
 - Situation: a row was red for the right reason, and with the repair red in 2 of 3 rounds: it took the lock of an older delivery for the new one.
 - Lesson: red for the right reason says nothing about a flaky green. Three rounds with the trial repair before the commit.
+
+## R-test-writer-019 — Prove "at most k at the same time" without a race
+- Hit: 2027-01-02 · By: the test writer of t-930
+- Situation: counting alone was green for a script that ran batches.
+- Lesson: call n ends only after call n + k - 1 has started, and count those that run. It is red for one after the other, for batches and for one too many.
