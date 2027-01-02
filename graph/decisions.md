@@ -140,5 +140,5 @@ Format:
 ## D-022 — GitHub merges each pull request into dev as one commit, so it is Verified
 - Date: 2027-01-02 · By: Owner ("Email is private, switch", "just from now ahead")
 - Why: every commit from the cloud is signed with a key that is on no account, so GitHub shows it as Unverified. GitHub signs what it merges itself.
-- How: a squash merge by the API with our own title and text, never the default text. Before it, the trial merge of GitHub (`refs/pull/<n>/merge`) must have the noreply address as author, else stop and tell the Owner. Read back `verified` after it. dev into main is a merge commit, not a squash.
+- How: a squash merge by the API with our own title and text, never the default text. Before it, the trial merge of GitHub (`refs/pull/<n>/merge`) must have the noreply address as author, else stop and tell the Owner. Read back `verified` after it. First one: 9dcd0f4 (pull request 362), verified. dev into main is a merge commit, not a squash.
 - Old commits stay as they are: no history is rewritten for a badge. The cloud key never goes on the Owner's account.
