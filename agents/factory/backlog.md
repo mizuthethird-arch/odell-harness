@@ -39,4 +39,5 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-933 | T005: `JsonBody` refuses a list where the route wants an object (serde reads a struct from a list too) | medium | low | with t-932 |
 | t-932 | T026 and T005: events of one order keep their order; `JsonBody` refuses a list | high | medium | active |
 | t-934 | The gates enforce rules 25 and 26: `factory.py` refuses a sheet without `Root cause:` and `Hot path:`, and an audit or a merge without their proof; next after t-932 | high | high | queued |
-| t-935 | The leak scan of the harness knows the place of one more dummy; its CI was red since 2027-01-01 | high | low | active |
+| t-935 | The leak scan of the harness knows the place of one more dummy; its CI was red since 2027-01-01 | high | low | done |
+| t-936 | Tests of the leak scan see two more ways to hide a key: a line in `ci.sh` that writes `.gitleaksignore`, and a control sign that Python drops and gitleaks keeps | medium | low | queued |
