@@ -161,6 +161,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-030 | proxy, COMMIT, GET_LOCK, trigger, outage, TLS, planted faults, attempts | Cut a connection at an exact place without a sleep | graph/knowledge/testing.md § K-test-030 |
 | K-test-031 | test database, pool, Drop, lock_wait_timeout, trigger, hang | The pool of a test outlives the test | graph/knowledge/testing.md § K-test-031 |
 | K-test-032 | limit, body stream, memory, noise, pause, rule without a test | A limit is proven by what was taken, not by the answer | graph/knowledge/testing.md § K-test-032 |
+| K-test-033 | CARGO_TARGET_DIR, copy, clone, stale, false green, asyncapi.yaml | Two copies of a workspace with one target folder give false results | graph/knowledge/testing.md § K-test-033 |
 
 ## Decisions
 | id | keywords / signature | one-line | fetch |

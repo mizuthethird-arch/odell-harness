@@ -159,3 +159,8 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: t-927, json_body.rs and pictures.rs of the kernel
 - Detail: "read all, then compare" answered 413 as well: a body stream that counts what was taken shows it, and it ends by itself after 20 MB, else the wrong solution fills the memory. `tokio::time::pause()` tests a body that hangs for 30 s in milliseconds. Flat pictures do not see the encoder: 18 tests were green at 573 MB, noise shows it. Ask each builder for its rules that no test holds: 17 rows came out of it and two real faults.
+
+## K-test-033 — Two copies of a workspace with one target folder give false results
+- Status: PROVEN
+- Verified: 2027-01-02 · Source: both test writers of t-928
+- Detail: signature `cannot read <other clone>/crates/contracts/asyncapi.yaml`, or green tests over stubs. Cargo takes the crate of the other copy as fresh, and `env!("CARGO_MANIFEST_DIR")` keeps its path. Each copy has a target folder of its own; repair: `cargo clean -p <crate>` or touch the sources.

@@ -74,3 +74,8 @@
 - Hit: 2027-01-02 · By: a test writer of t-928
 - Situation: two planted faults were green at first: two events at once, and an ORDER BY over a payload. In a copy of the workspace the tests were green over stubs.
 - Lesson: give the pool of a worker 4 connections, one hides two events at once. `ALTER INDEX … INVISIBLE` on the sort keys makes MySQL sort every time. A trigger that notes each counted try shows waits without a race. A copy of the workspace needs a target folder of its own.
+
+## R-test-writer-016 — Several planted faults in one build, and the missing function first
+- Hit: 2027-01-02 · By: a test writer of t-928
+- Situation: 41 faults in 7 builds took 3 minutes. Two faults for one test hid each other.
+- Lesson: in one build each fault belongs to another test; read each message. A test that first calls the function that is missing is red in milliseconds, one that waits for a worker takes 10 s.
