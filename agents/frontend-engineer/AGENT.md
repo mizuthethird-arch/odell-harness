@@ -21,7 +21,7 @@ Builds the web front end from the UX designer's design: screens, components, sta
 
 1. Read the brief, the tests and the existing components. Reuse before building.
 2. Cover every state: loading, empty, error, success, long text.
-3. Write the smallest code that passes the tests.
+3. Repair the root cause, never its sign (rule 25). Write the smallest code that passes the tests. On a hot path count in frame time and bytes, and keep only measured gains (rule 26).
 4. Check keyboard use, focus, contrast (WCAG 2.2 AA) and small, medium and wide screens.
 5. Look at the result in a real browser, and run tests, linter and type checker.
 

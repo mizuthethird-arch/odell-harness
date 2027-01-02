@@ -189,3 +189,4 @@ Rules, budgets and protocol: `graph/README.md`. Keep ≤ 200 lines; prune, do no
 | D-020 | branches, clean up, dev, main, delete, 403 | Only dev and main are long-term branches | graph/decisions.md § D-020 |
 | D-021 | batch, group, one run, one pull request, several plan tasks, speed | Plan tasks of one shape go through the pipeline in one run | graph/decisions.md § D-021 |
 | D-022 | merge, squash, verified, unverified, signature, badge, email | GitHub merges each pull request into dev as one commit, so it is Verified | graph/decisions.md § D-022 |
+| D-023 | root cause, workaround, crutch, cache, timeout, limit, hot path, speed, measure, hardware | No shortcuts, and keep going: rules 25 and 26 | graph/decisions.md § D-023 |

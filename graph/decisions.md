@@ -143,3 +143,10 @@ Format:
 - Why: every commit from the cloud is signed with a key that is on no account, so GitHub shows it as Unverified. GitHub signs what it merges itself.
 - How: a squash merge by the API with our own title and text, never the default text. Before it, the trial merge of GitHub (`refs/pull/<n>/merge`) must have the noreply address as author, else stop and tell the Owner. Read back `verified` after it. First one: 9dcd0f4 (pull request 362), verified. dev into main is a merge commit, not a squash.
 - Old commits stay as they are: no history is rewritten for a badge. The cloud key never goes on the Owner's account.
+
+## D-023 — No shortcuts, and keep going
+- Date: 2027-01-02 · By: Owner (a picture with the two rules, "add this two new rules and enforce it")
+- Why: root causes instead of workarounds, and hot paths near the limit of the hardware instead of the first working result. Cold repairs stay simple.
+- How: RULES.md rules 25 and 26 hold the words of the Owner. The lines `Root cause:` and `Hot path:` in the sheet, `Root cause:` and `Speed:` in the reports, and a finding for each shortcut. They hold for every task after t-932.
+- The gate: t-934 teaches `factory.py` to refuse a sheet, an audit and a pull request without these lines. Until then the Coordinator checks them by hand.
+- Read by the Coordinator: a limit against strangers, a dead dependency or a full memory is no crutch. It never stands in for slow code.

@@ -121,3 +121,17 @@ You have no memory of earlier sessions. Every time, read this file in full and i
     - **Sessions:** it can create, edit, archive and delete sessions on its own, without asking.
     - **Core files:** keeping `RULES.md` and `agents/` up to date (rules 8 and 14) is coordination, not task execution.
     - **Only exception:** the Human/Owner explicitly allows it, for that one task.
+
+# Engineering standard (Owner, 2027-01-02)
+
+25. **No shortcuts (very strict).** Do the hard, right thing. Reject workarounds, embrace the pain, and fix root causes. Caching, timeouts, limits, caps are a crutch until the code is fast.
+    - **Root cause first.** Every repair names the cause and its proof before the code changes: the fault shown on purpose, and gone with the repair. "Probably" is not a cause. A retry, a longer wait, a wider limit in a test or a second try that only hides a fault is a workaround and goes back to the builder.
+    - **Crutches are declared.** A new cache, timeout, limit, cap, retry or sleep stands in the sheet with the reason why the code without it is not enough, and with the measured time of the code behind it. A limit that protects against a stranger, a dead dependency or a full memory is no crutch and stays; it never stands in for slow code.
+    - **"Accepted" is not a way out.** A fault that the change brings in or meets is repaired. Only the Owner accepts a workaround, and then it stands in the backlog with its root cause.
+
+26. **Keep going (very strict).** Push to the limits of physics. On hot paths and scale, never accept the first working result. Compute hardware limits in bandwidth, cycles, cores, or frame time, iterate hard until near them, and keep only measured gains. Leave cold bugfixes simple.
+    - **Hot or cold stands in the sheet** before the tests, with the reason. Hot is what runs for every request, event, row, frame or CI run, or what grows with the data. Everything else is cold: there rule 15 decides, and nobody tunes it.
+    - **On a hot path:** the sheet has the limit of the hardware as a number with its calculation, the builder measures before and after on the same machine, and tries again until the result is near the limit or the next try brings no measured gain. Each try stands in the report with its numbers, also the ones that lost.
+    - **Only measured gains stay.** A change for speed without a number that shows it is taken out again. Correct and safe come before fast, and a test never gets weaker for it.
+
+    **Enforced (rules 25 and 26, for every task after t-932).** The sheet has the lines `Root cause:` and `Hot path:`. Every report of a builder, auditor and reviewer has the lines `Root cause:` and `Speed:` (PROTOCOL §6), and goes back without them. The auditor and the reviewer fail a workaround, an undeclared crutch, and a hot path without numbers. Breaking one of the two rules and not saying so is a strike.

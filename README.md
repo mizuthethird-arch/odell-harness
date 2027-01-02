@@ -90,6 +90,8 @@ These come from `RULES.md` and `agents/factory/pipeline.spec.json`. The spec's v
 7. **No credit, no trace.** Commits, files and documents carry no attribution to an AI, a tool or a person (RULES rule 10).
 8. **No spending, no secrets.** Only the current plan is used. Secrets live in environment files and never in the repo, logs or commits (RULES rules 11 and 12).
 9. **Only the Owner or the Coordinator edits core files:** `RULES.md`, the protocol and lifecycle files, every `AGENT.md`, `graph/`, and the factory's governance documents.
+10. **No shortcuts.** Root causes are repaired, workarounds are rejected. A cache, a timeout or a limit is a crutch until the code is fast (RULES rule 25).
+11. **Keep going.** A hot path goes near the limit of the hardware, and only measured gains stay. Cold repairs stay simple (RULES rule 26).
 
 ---
 
@@ -262,7 +264,7 @@ Every place that once held real data now holds a template. A template shows the 
 
 ## 11. Where to read next
 
-- `RULES.md`: the 24 rules, in full.
+- `RULES.md`: the 26 rules, in full.
 - `agents/PROTOCOL.md`: memory, verification, evidence and reporting.
 - `agents/LIFECYCLE.md` and `agents/PIPELINE.md`: how agents are hired, retired and run.
 - `graph/README.md`: the full graph rules, caps and fetch protocol.

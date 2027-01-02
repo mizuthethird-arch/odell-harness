@@ -77,6 +77,15 @@ Every report carries a line `Graph:` — the entry ids that were used, and the p
 entries with proof (fact, trap, skill, decision, lesson of the role), or `nothing new`.
 A report without it is sent back (RULES.md rule 14).
 
+Every report of a builder, auditor and reviewer carries two more lines (RULES.md rules 25 and 26):
+
+- `Root cause:` — for a repair the cause and its proof, for new code every cache, timeout, limit, cap,
+  retry and sleep that it brings with its reason, or `no repair, no crutch`.
+- `Speed:` — for a hot path the limit of the hardware, the numbers before and after, and what each try
+  brought; else `cold path`. A number without its command and machine is REPORTED-ONLY.
+
+A report without them is sent back.
+
 Every report carries a line `Script:` — repeated or mechanical work that a script would do
 better than a model, with the reason, or `none` (RULES.md rule 5).
 
