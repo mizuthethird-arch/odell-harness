@@ -25,7 +25,7 @@
 - Verified: 2027-01-01 · Source: security check of t-913, read in the source of actions/runner
 - Detail: a name of a stranger that a script prints needs `##[` changed too. Repair: t-914.
 
-## K-ci-068 — Thirty small traps of the CI core are already held by its tests
+## K-ci-068 — About forty small traps of the CI core are already held by its tests
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: t-037, t-911, t-913
 - Detail: read graph/archive/ci-core.md before a change of `scripts/make/ci/` or of the workflow. It holds the numbers 003, 005, 009, 011, 017, 019, 023, 025, 028, 030, 041, 046, 054, 056, and since t-919 008, 010, 015, 016, 018, 020, 021, 026, 027, 031, 033, 034, 036, 037, 039, 042, and since t-927 049, 050, 051, 052, 053, 055, 058, 059, 060, 061, 063, 064, 065, 066, 067, 069, 070, 071.
@@ -34,11 +34,6 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: t-907, six real runs
 - Detail: On a worker machine of the cloud follow agents/factory/tasks/t-907-proxy-recipe.md (about 7 minutes, one run at a time). Only the last line `green: …` proves a run. It does not apply an `env:` line of a workflow step, and the workspace image has no program `kill`.
-
-## K-ci-073 — A fingerprint of gitleaks from a shallow clone names the wrong commit
-- Status: PROVEN
-- Verified: 2027-01-01 · Source: builder of t-904
-- Detail: old content counts for the commit at the edge of the clone. Run `git fetch --unshallow` before a line goes into `.gitleaksignore`.
 
 ## K-ci-074 — Prettier by npx runs code of the branch, and prints source lines
 - Status: PROVEN

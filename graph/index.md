@@ -57,6 +57,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-reviewer-001 | pull request text, numbers, the rest, all, limits | Hold each "the rest" and each "all" of a pull request text against the list in the code | graph/agents/reviewer.md § R-reviewer-001 |
 | R-reviewer-002 | stub, not built, dead assertion, leftover | Search the tests for the text of the stubs after the build | graph/agents/reviewer.md § R-reviewer-002 |
 | R-reviewer-003 | timing, control, old constant, probe | Run a repair of timing beside a control with the old constant | graph/agents/reviewer.md § R-reviewer-003 |
+| R-reviewer-004 | comment, two passes, each, once, everything | When a script has two passes, hold each comment against both | graph/agents/reviewer.md § R-reviewer-004 |
 
 ## Skills
 | id | keywords / signature | one-line | fetch |
@@ -91,21 +92,14 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-barpraza-003 | barpraza, contracts, openapi, asyncapi, events, saphyr, T010, T011, T012, T017 | Corrections of the contract tasks T010 to T018 | graph/knowledge/barpraza.md § K-barpraza-003 |
 | K-barpraza-004 | barpraza, mysql, compose, secrets, sqlx, T019, T020, T029, T030, T034, T308 | Corrections of the database and container tasks T019 to T036 | graph/knowledge/barpraza.md § K-barpraza-004 |
 | K-barpraza-005 | barpraza, CI, Makefile, coverage, T037, T038 | Corrections of the CI and Makefile tasks T037 and T038 | graph/knowledge/barpraza.md § K-barpraza-005 |
-| K-ci-001 | CI, required check, skipped, always, needs, branch protection | A skipped required job counts as passed on GitHub | graph/knowledge/ci.md § K-ci-001 |
 | K-ci-002 | gitleaks, leak scan, 0 commits scanned, merge commit | gitleaks can be green after scanning nothing | graph/knowledge/ci.md § K-ci-002 |
 | K-ci-004 | uid, 1001, Permission denied, docker, volume | The number of the user decides about target/ and the registry | graph/knowledge/ci.md § K-ci-004 |
-| K-ci-006 | ignored, cargo audit, deny warnings, exit 0 | cargo test ends with 0 when a test is ignored, cargo audit when a warning is found | graph/knowledge/ci.md § K-ci-006 |
-| K-ci-007 | gitleaks, allow, gitattributes, redact, bypass | A leak scan can be switched off inside the same pull request | graph/knowledge/ci.md § K-ci-007 |
 | K-ci-012 | one job, needs, required check, simple | One job is simpler and safer than several with a guard job | graph/knowledge/ci.md § K-ci-012 |
 | K-ci-013 | guard files, reviewer, workflow changed, bypass | A pull request can rewrite its own guards | graph/knowledge/ci.md § K-ci-013 |
-| K-ci-014 | gitleaks, merge, false alarm, remerge-diff, ignore | -m repeats a false alarm of gitleaks under each merge id | graph/knowledge/ci.md § K-ci-014 |
 | K-ci-022 | gitleaks, git error, exit 0 | gitleaks ends with 0 after a git error | graph/knowledge/ci.md § K-ci-022 |
 | K-ci-024 | planted key, gitleaks, history, test | A planted key written whole in a test turns the leak scan red for good | graph/knowledge/ci.md § K-ci-024 |
-| K-ci-029 | gitleaks, default allowlist, svg, pdf | The default rules of gitleaks skip some paths | graph/knowledge/ci.md § K-ci-029 |
 | K-ci-032 | GITHUB_STEP_SUMMARY, docker compose run, env, volume | A script in a container cannot write the summary of GitHub by itself | graph/knowledge/ci.md § K-ci-032 |
-| K-ci-035 | first-parent, gitleaks, log-opts, max-count, narrow | --first-parent hides every commit of a pull request from the leak scan | graph/knowledge/ci.md § K-ci-035 |
 | K-ci-038 | grep -q, pipefail, SIGPIPE, long output, printf | printf into grep -q loses a hit in a long output under pipefail | graph/knowledge/ci.md § K-ci-038 |
-| K-ci-040 | gitleaks, commit message, verbose, file name | gitleaks reads no commit messages, and --verbose prints names of files raw | graph/knowledge/ci.md § K-ci-040 |
 | K-ci-043 | clippy, manifest warning, unused dependency | clippy -D warnings does not cover the manifest warnings of cargo | graph/knowledge/ci.md § K-ci-043 |
 | K-ci-044 | proxy, docker, relay, 172.17.0.1 | Containers reach a proxy on localhost through a relay on 172.17.0.1 | graph/knowledge/ci.md § K-ci-044 |
 | K-ci-045 | mod line, test file, not compiled, green, tests folder | A test file that no mod line names never runs | graph/knowledge/ci-scripts.md § K-ci-045 |
@@ -114,9 +108,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-057 | cargo-ok, File exists, os error 17, parallel containers, cargo-registry | Two containers that fill the empty cargo registry clash | graph/knowledge/ci-scripts.md § K-ci-057 |
 | K-ci-058 | docker does not answer, restart, uptime, dockerd, daemon | The cloud machine restarts by itself, and Docker does not come back | graph/knowledge/ci.md § K-ci-058 |
 | K-ci-062 | GitHub order, ##[, error, printed name | GitHub obeys `##[command]` anywhere in a line | graph/knowledge/ci-scripts.md § K-ci-062 |
-| K-ci-068 | change a CI script, workflow, force push, .mailmap, GNUmakefile, python3 -m, rust-toolchain, diff-tree, renames, bypass, RUSTFLAGS, MAKEFLAGS, SHELLOPTS, GITHUB_ENV, build.rs, llvm-cov | Thirty small traps of the CI core are already held by its tests | graph/knowledge/ci-scripts.md § K-ci-068 |
+| K-ci-068 | change a CI script, workflow, force push, .mailmap, GNUmakefile, python3 -m, rust-toolchain, diff-tree, renames, bypass, RUSTFLAGS, MAKEFLAGS, SHELLOPTS, GITHUB_ENV, build.rs, llvm-cov, gitleaks options, allow, first-parent, false alarm, commit message, svg, fingerprint, .gitleaksignore, skipped job, ignored test, cargo audit | About forty small traps of the CI core are already held by its tests | graph/knowledge/ci-scripts.md § K-ci-068 |
 | K-ci-072 | make ci, local CI, whole CI, docker, proxy, worker machine, CI_DOCKERFILE | `make ci` of barpraza-server: how to run it, and what it does not do | graph/knowledge/ci-scripts.md § K-ci-072 |
-| K-ci-073 | gitleaks, fingerprint, .gitleaksignore, shallow clone, depth | A fingerprint from a shallow clone names the wrong commit | graph/knowledge/ci-scripts.md § K-ci-073 |
 | K-ci-074 | prettier, npx, prettierrc, node_modules, foreign code, ENOTEMPTY, list paragraph | Prettier by npx runs code of the branch, and prints source lines | graph/knowledge/ci-scripts.md § K-ci-074 |
 | K-ci-075 | wait -n, xargs, 255, 127, background, parallel, exit code | Shell jobs at the same time: `wait -n -p` loses one, xargs stops at 255 | graph/knowledge/ci-scripts.md § K-ci-075 |
 | K-rust-001 | Debug, escape, newline, scrub, secret | A Debug text writes a line end as two signs | graph/knowledge/rust.md § K-rust-001 |

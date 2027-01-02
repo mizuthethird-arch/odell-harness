@@ -240,3 +240,43 @@ The scripts of barpraza-server hold each of these since t-037, t-911 and t-913, 
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: test writer 5 of t-907, 3 of 6000 runs, bash 5.2.21
 - Detail: a script stops now and then for no reason. Write the output into a file, check the exit code, then read the file. A rare red test is a reason to run the suite a hundred times, not to start it again.
+
+## K-ci-001 — A skipped required job counts as passed on GitHub
+- Status: REPORTED-ONLY
+- Verified: 2026-12-31 · Source: GitHub docs, read by the spec attacker
+- Detail: the last job needs `if: ${{ always() }}` and is red unless every `needs.*.result` is exactly `success`. `!cancelled()` leaves the same hole when a run is cancelled.
+
+## K-ci-006 — cargo test ends with 0 when a test is ignored, cargo audit when a warning is found
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: measured by the first spec attacker of the CI core
+- Detail: count `ignored` in the output; use `cargo audit --deny warnings`.
+
+## K-ci-007 — A leak scan can be switched off inside the same pull request
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: second spec attacker of the CI core
+- Detail: `gitleaks:allow` in the line, `.gitattributes` with `-diff`, an own allowlist, or a fingerprint without a commit. Use `--ignore-gitleaks-allow`, `--remerge-diff --text` in `--log-opts`, a fixed config and ignore lines that start with 40 digits. `-v` prints the key: add `--redact`.
+
+## K-ci-014 — -m repeats a false alarm of gitleaks under each merge id
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: third spec attacker of the CI core
+- Detail: an ignore line for the first commit does not cover it. Use `--remerge-diff --text`: only what the merge itself changed is shown, a key planted in a merge is still found.
+
+## K-ci-029 — The default rules of gitleaks skip some paths
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: sixth spec attacker of the CI core
+- Detail: svg, pdf, bin, node_modules and foreign lock files: a key there gives `no leaks found`. In the mode `git` it also misses commit messages, file names, UTF-16 and gzip (8.30.1, security step of t-904).
+
+## K-ci-035 — --first-parent hides every commit of a pull request from the leak scan
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: test attacker 3 of t-037
+- Detail: HEAD of a pull request is GitHub's merge; only its first parent is read. No option may narrow the history: also `--max-count`, `--since`, `--diff-filter`, paths, `--enable-rule`.
+
+## K-ci-040 — gitleaks reads no commit messages, and --verbose prints names of files raw
+- Status: PROVEN
+- Verified: 2026-12-31 · Source: second attacker of round 2 of t-037
+- Detail: a file name with a line end and `::` becomes an order to GitHub in the log.
+
+## K-ci-073 — A fingerprint of gitleaks from a shallow clone names the wrong commit
+- Status: PROVEN
+- Verified: 2027-01-01 · Source: builder of t-904
+- Detail: old content counts for the commit at the edge of the clone. Run `git fetch --unshallow` before a line goes into `.gitleaksignore`.
