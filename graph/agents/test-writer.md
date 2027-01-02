@@ -94,3 +94,8 @@
 - Hit: 2027-01-02 · By: the test writer of t-930
 - Situation: counting alone was green for a script that ran batches.
 - Lesson: call n ends only after call n + k - 1 has started, and count those that run. It is red for one after the other, for batches and for one too many.
+
+## R-test-writer-020 — Two small proofs: which database it was, and whether a printed time is true
+- Hit: 2027-01-02 · By: a test writer of t-930
+- Situation: a function drops its database again, and a script prints how long it took.
+- Lesson: a migration that writes into a missing table gives MySQL 1146, which names the database. Hold a printed time against the time that the test measures itself, with slow work before it; a fixed upper limit is flaky.

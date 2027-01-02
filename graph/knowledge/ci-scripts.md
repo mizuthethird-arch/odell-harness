@@ -48,4 +48,4 @@
 ## K-ci-075 — Shell jobs at the same time: `wait -n -p` loses one, xargs stops at 255
 - Status: PROVEN
 - Verified: 2027-01-02 · Source: test writer of t-930, bash 5.2.21
-- Detail: `wait -n -p pid <ids>` gives 127 and no pid for a call that has already ended (4 of 200 runs). xargs starts nothing more after a child that ends with 255. Let each call write its exit code into a file of its own. To prove that a red one does not stop the others, run with one core. A plain command with `&` ignores SIGINT, one inside of a function with `&` does not. `wait -n` under `set -e` ends the script with the code of a killed job.
+- Detail: `wait -n -p pid <ids>` gives 127 and no pid for a call that has already ended (4 of 200 runs). xargs starts nothing more after a child that ends with 255. Let each call write its exit code into a file of its own. To prove that a red one does not stop the others, run with one core. A plain command with `&` ignores SIGINT, one inside of a function with `&` does not. `wait -n` under `set -e` ends the script with the code of a killed job. A last `wait` without ids ends with 0 also after a killed job: only the missing file with the code shows it.
