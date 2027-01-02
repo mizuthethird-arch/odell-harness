@@ -35,6 +35,6 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-928 | T026, T027, T028: the subscribers of events, with retries, order and dead messages | high | medium | done |
 | t-930 | T037: the CI runs the test programs at the same time | high | low | done |
 | t-929 | T007, T009: shutdown, requests that run to their end, guards, tokens | high | medium | done |
-| t-931 | T023, T024: flags, jobs, Madrid time, rate limits and safe repeats | high | medium | active |
-| t-932 | T026: two events of one order came swapped once in the mode `PerOrder` (`consumer_order` red once). To prove: a take that finds nothing leaves its ROLLBACK to the pool, so a row stays locked and the next place skips it | high | medium | queued |
-| t-933 | T005: `JsonBody` refuses a list where the route wants an object (serde reads a struct from a list too) | medium | low | queued |
+| t-931 | T023, T024: flags, jobs, Madrid time, rate limits and safe repeats | high | medium | done |
+| t-933 | T005: `JsonBody` refuses a list where the route wants an object (serde reads a struct from a list too) | medium | low | with t-932 |
+| t-932 | T026 and T005: events of one order keep their order; `JsonBody` refuses a list | high | medium | active |
