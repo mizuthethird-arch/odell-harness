@@ -69,3 +69,8 @@
 - Hit: 2027-01-01 · By: a test writer of t-927
 - Situation: one run left 163 `test_*` databases. 2,100 long events took 11 s, because the logger reads the JSON text of an event for each line.
 - Lesson: list the databases before the run and drop only the new ones. Put the large text on the span, which is read once.
+
+## R-test-writer-015 — Four ways to see what a worker of a queue does
+- Hit: 2027-01-02 · By: a test writer of t-928
+- Situation: two planted faults were green at first: two events at once, and an ORDER BY over a payload. In a copy of the workspace the tests were green over stubs.
+- Lesson: give the pool of a worker 4 connections, one hides two events at once. `ALTER INDEX … INVISIBLE` on the sort keys makes MySQL sort every time. A trigger that notes each counted try shows waits without a race. A copy of the workspace needs a target folder of its own.
