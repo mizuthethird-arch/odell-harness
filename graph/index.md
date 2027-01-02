@@ -1,7 +1,6 @@
 # Graph index (L1)
 Routing table only. Format: `| id | keywords / signature | one-line | fetch |`
 Rules, budgets and protocol: `graph/README.md`. Keep ≤ 200 lines; prune, do not pad.
-Rows below marked EXAMPLE show the format. Replace them with your own entries.
 
 ## Pipeline & rules
 | id | keywords / signature | one-line | fetch |
@@ -36,6 +35,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-auditor-006 | copied target, Executable, exit code, child test, largest accepted size | A copied target/ holds several builds of a test program, and a child prints "ok" into a red log | graph/agents/auditor.md § R-auditor-006 |
 | R-auditor-007 | parallel runs, planted faults, same database, own MySQL container | Parallel runs with different faults need names and a MySQL of their own | graph/agents/auditor.md § R-auditor-007 |
 | R-auditor-008 | control, planted faults, green case, unshare, mount --bind | Put a case without a fault into every table of planted faults | graph/agents/auditor.md § R-auditor-008 |
+| R-auditor-009 | cache, refresh, old key first, comment, instruction, compile | Ask a cache with the OLD key first, and compile what a comment tells the reader to do | graph/agents/auditor.md § R-auditor-009 |
 | R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
 | R-attacker-002 | spec, interface, guess, tester and builder | Walk through the sheet as two strangers | graph/agents/attacker.md § R-attacker-002 |
 | R-attacker-003 | guard, bypass, what starts it | Ask what starts the check | graph/agents/attacker.md § R-attacker-003 |
@@ -55,10 +55,12 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-security-specialist-001 | link, folder, bypass, second path, repair | Try a repair with the neighbours of the fault, not only with the fault | graph/agents/security-specialist.md § R-security-specialist-001 |
 | R-security-specialist-002 | dropped future, pool, cancel, await | A test of a dropped future proves only the moment at which it drops | graph/agents/security-specialist.md § R-security-specialist-002 |
 | R-security-specialist-003 | large value, query plan, number of rows, 1038 | Try a large value among many small ones, not alone | graph/agents/security-specialist.md § R-security-specialist-003 |
+| R-security-specialist-008 | half request, each step, body, shutdown, order between threads | Finish half a request in each later step, once for each place that reads a body | graph/agents/security-specialist.md § R-security-specialist-008 |
 | R-reviewer-001 | pull request text, numbers, the rest, all, limits | Hold each "the rest" and each "all" of a pull request text against the list in the code | graph/agents/reviewer.md § R-reviewer-001 |
 | R-reviewer-002 | stub, not built, dead assertion, leftover | Search the tests for the text of the stubs after the build | graph/agents/reviewer.md § R-reviewer-002 |
 | R-reviewer-003 | timing, control, old constant, probe | Run a repair of timing beside a control with the old constant | graph/agents/reviewer.md § R-reviewer-003 |
 | R-reviewer-004 | comment, two passes, each, once, everything | When a script has two passes, hold each comment against both | graph/agents/reviewer.md § R-reviewer-004 |
+| R-reviewer-005 | helper, older test, by hand, different from the old services, public | After a repair, look at the older neighbours and at the public text | graph/agents/reviewer.md § R-reviewer-005 |
 
 ## Skills
 | id | keywords / signature | one-line | fetch |
@@ -70,7 +72,6 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 ## Knowledge
 | id | keywords / signature | one-line | fetch |
 |---|---|---|---|
-| K-example-001 | example, template, format | EXAMPLE: a fact with its source and date | graph/knowledge/example-fact.md § K-example-001 |
 | K-brief-1 | barpraza, blueprint, port, rust, mysql, monolith | The blueprint is the research brief of its 341 tasks | graph/knowledge/briefs.md § K-brief-1 |
 | K-brief-2 | CI, github, rust, workflow, gitleaks, coverage | CI core of a Rust workspace on GitHub | graph/knowledge/briefs.md § K-brief-2 |
 | K-tool-001 | merge, pull request, email, noreply | GitHub's own merge writes the account's email into the commit | graph/knowledge/tool.md § K-tool-001 |
@@ -134,14 +135,13 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-rust-019 | proxy, silent, mute, timeout, pool timed out, limit | A proxy that goes silent tests the limit of the pool, not the one of a step | graph/knowledge/rust.md § K-rust-019 |
 | K-rust-020 | lock, timeout, dropped, second try, inbox, SLEEP, innodb_lock_wait_timeout | A dropped transaction keeps its locks while MySQL runs its statement | graph/knowledge/rust.md § K-rust-020 |
 | K-rust-021 | jsonwebtoken, Validation, nbf, aud, iss, leeway, ES256, JWKS | What `jsonwebtoken` 10 does not check by itself | graph/knowledge/rust.md § K-rust-021 |
-| K-rust-022 | axum serve, graceful shutdown, half header, slow body, hang, SIGTERM | The graceful shutdown of axum waits without end for half a request | graph/knowledge/rust.md § K-rust-022 |
+| K-rust-022 | axum serve, graceful shutdown, half header, slow body, hang, SIGTERM, door, late request, count, paused clock with TCP | The graceful shutdown of axum waits without end for half a request | graph/knowledge/rust.md § K-rust-022 |
 | K-rust-023 | cache, cooldown, dropped caller, keys, JWKS | A cooldown that counts for the first read locks everybody out | graph/knowledge/rust.md § K-rust-023 |
 | K-test-001 | false green, table test, overlap, mutant | A test is green because another rule hides the fault | graph/knowledge/testing.md § K-test-001 |
 | K-test-002 | type, number, list, null, false green | A secret is not always a text | graph/knowledge/testing.md § K-test-002 |
 | K-test-003 | contains, exact, assertion, weakened | contains(..) hides noise and doubled output | graph/knowledge/testing.md § K-test-003 |
 | K-test-004 | time, flaky, performance test, growth | A test of time needs two lengths, not a clock | graph/knowledge/testing.md § K-test-004 |
 | K-test-005 | fixture, trace id, constant, mutant | One fixed value proves little | graph/knowledge/testing.md § K-test-005 |
-| K-test-006 | copied target, CARGO_MANIFEST_DIR, mutant, baseline | A copied target/ tests the old folder | graph/knowledge/testing.md § K-test-006 |
 | K-test-007 | recorded call, stand-in, cut off, options | A test that shortens a call before it compares hides what it cut off | graph/knowledge/testing.md § K-test-007 |
 | K-test-008 | stand-in, failing call, not called, git | A stand-in that fails every call of a word hides the unguarded one | graph/knowledge/testing.md § K-test-008 |
 | K-test-009 | source text, comment, contains, script | A search in the source text of a script is satisfied by a comment | graph/knowledge/testing.md § K-test-009 |
@@ -153,7 +153,6 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-test-015 | env clear, GITHUB_ACTIONS, CI, switch | A test that clears the environment never sees a switch on CI or GITHUB_ACTIONS | graph/knowledge/testing.md § K-test-015 |
 | K-test-016 | unknown entries, retain, extra step | A list that skips unknown entries lets the entry in that hides the fault | graph/knowledge/testing.md § K-test-016 |
 | K-test-017 | range, max-count, limit, long | A range that only grows needs a planted one longer than any round limit | graph/knowledge/testing.md § K-test-017 |
-| K-test-018 | broken bytes, commit message, i18n.commitEncoding | git repairs broken bytes of a commit message by itself | graph/knowledge/testing.md § K-test-018 |
 | K-test-019 | retry, stand-in, once | A planted fault that is used up after one use also catches every retry | graph/knowledge/testing.md § K-test-019 |
 | K-test-020 | exit code, bad output, table test, find -L, mutant | A table of bad outputs with one exit code proves only the exit code | graph/knowledge/testing.md § K-test-020 |
 | K-test-021 | last, first, loop, state, reset, entry before | A rule about the last one needs one before and one behind | graph/knowledge/testing.md § K-test-021 |
@@ -173,7 +172,6 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 ## Decisions
 | id | keywords / signature | one-line | fetch |
 |---|---|---|---|
-| D-001 | example, decision, format | EXAMPLE: one decision with its reason | graph/decisions.md § D-001 |
 | D-002 | barpraza, pipeline, attackers, auditors | Full pipeline for every barpraza task | graph/decisions.md § D-002 |
 | D-003 | barpraza, research, brief, confirm attack | The blueprint is the research; 2 confirm attackers per task | graph/decisions.md § D-003 |
 | D-004 | session, reuse, archive, new round | Every order gets a new session; a finished one is closed at once | graph/decisions.md § D-004 |

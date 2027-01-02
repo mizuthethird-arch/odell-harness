@@ -25,11 +25,6 @@
 - Verified: 2026-12-31 · Source: attacker 1 of T003
 - Detail: with one trace id a mutant that kept the first id for ever stayed green. Use two different ones in one test.
 
-## K-test-006 — A copied target/ tests the old folder
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: tester 1 of t-037
-- Detail: `env!("CARGO_MANIFEST_DIR")` is built into the test program. Copies with `target/` all tested one folder, and every break looked red.
-
 ## K-test-007 — A test that shortens a call before it compares hides what it cut off
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: test attacker 1 of t-037
@@ -84,11 +79,6 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: second attacker of round 2 of t-037
 - Detail: `--max-count=100` was green with 30 planted commits. Plant 150.
-
-## K-test-018 — git repairs broken bytes of a commit message by itself
-- Status: PROVEN
-- Verified: 2026-12-31 · Source: tester 4 of t-037
-- Detail: set `i18n.commitEncoding` to an unknown name to plant them; without it the mutant that skipped such messages stayed green.
 
 ## K-test-019 — A planted fault that is used up after one use also catches every retry
 - Status: PROVEN

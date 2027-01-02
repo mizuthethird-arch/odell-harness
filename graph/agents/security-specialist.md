@@ -34,3 +34,8 @@
 - Hit: 2027-01-02 · By: the second security round of t-928
 - Situation: one old statement cost the others 6 s, two cost them 121 s: one of the two was always due when the other ended.
 - Lesson: when a failed step holds the worker for a time and comes again after a shorter wait, two of them starve everybody.
+
+## R-security-specialist-008 — Finish half a request in each later step, once for each place that reads a body
+- Hit: 2027-01-02 · By: both security rounds of t-929
+- Situation: each step of a stop had its limit, and a request could still begin behind it and be cut. After the repair half a header and half a JSON body got 503, and a raw body still began.
+- Lesson: count what begins and what ends. For an order of two steps between threads, run a loop, with the swapped order as the control.

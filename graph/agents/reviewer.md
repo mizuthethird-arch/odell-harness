@@ -19,3 +19,8 @@
 - Hit: 2027-01-02 · By: the reviewer of t-930
 - Situation: three false comments were true for the pass with one thread and not for the other.
 - Lesson: read "each", "once" and "everything" for every pass alone.
+
+## R-reviewer-005 — After a repair, look at the older neighbours and at the public text
+- Hit: 2027-01-02 · By: the reviewer of t-929
+- Situation: a repair added two helpers, and two older tests still did the same by hand. A section "different from the old services" named gaps of the old system in a public repository.
+- Lesson: search the file for what a new helper replaces. Write a stricter rule as a plain rule, without a comparison.

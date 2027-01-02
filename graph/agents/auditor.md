@@ -40,3 +40,8 @@
 - Hit: 2027-01-02 · By: the auditor of t-930
 - Situation: 168 red cases in 20 seconds, and the script had never started, because of a relative path.
 - Lesson: a control that must be green, and the message beside each exit code. For a file that a test reads at run time: `unshare -m` and `mount --bind <fault> <file>` run many faults at the same time with one built program.
+
+## R-auditor-009 — Ask a cache with the OLD key first, and compile what a comment tells the reader to do
+- Hit: 2027-01-02 · By: two auditors of t-929
+- Situation: "a failed read makes the old keys fresh again" stayed green, because the row asked with the new key first and so started a read. "Give it to `Auth`" stood in a comment and did not compile.
+- Lesson: plant "a failed refresh counts as a good one" for every cache. Build the one line that a comment asks for.

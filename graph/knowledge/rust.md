@@ -44,6 +44,7 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: t-919 (T006), attacker, two audits, security step
 - Detail: (1) A dropped or aborted outer task lets its inner task go on; abort it in a `Drop`, and wait for it by a sender that each inner task holds. (2) A panic hook set at each call makes a chain that overflows the stack: `Once`. (3) "Is this panic mine" belongs in a `task_local`; a thread flag over an await leaks the text, `task::try_id()` silences all. It does not reach `spawn_blocking`. `guarded` passes on the tracing span and not the OpenTelemetry context: put `with_context` on the future inside of it. (4) When the hook is silent, the log line must not depend on the caller that waits: after a timeout nobody waits. Log in a small task, never in the hook or a `Drop`. (5) The supervisor can die too: `watch::Sender::is_closed()` shows it. (6) `stop()` by `watch` and `closed()` works for each call, `Notify` and a taken JoinHandle do not.
+- From t-929: a `timeout` around `guarded` ends the work where it waits, and only what the work has spawned itself goes on. A task that holds a `watch::Sender` is the simplest mark of a running read: when it ends in any way, the receivers see it.
 
 ## K-rust-010 — Catch the log of a tokio runtime with many threads in a test
 - Status: PROVEN
@@ -103,12 +104,14 @@
 ## K-rust-021 — What `jsonwebtoken` 10 does not check by itself
 - Status: PROVEN
 - Verified: 2027-01-02 · Source: test writer of t-929, `validation.rs` of 10.4.0 and planted faults
-- Detail: `nbf` is not checked; a token without `aud` or `iss` passes, and so does a list as `iss`. Set `validate_nbf` and `set_required_spec_claims(["exp", "iss", "aud"])`, check that `iss` is a text, and name the algorithm yourself. Its error text shows the `alg` that a stranger sent: log a word of your own. The default leeway is 60 s. In a test a P-384 key in PKCS #8 without its public point is enough for `from_ec_der` with `aws_lc_rs`.
+- Detail: `nbf` is not checked; a token without `aud` or `iss` passes, and so does a list as `iss`. Set `validate_nbf` and `set_required_spec_claims(["exp", "iss", "aud"])`, check that `iss` is a text, and name the algorithm yourself. Its error text shows the `alg` that a stranger sent: log a word of your own. The default leeway is 60 s. In a test a P-384 key in PKCS #8 without its public point is enough for `from_ec_der` with `aws_lc_rs`. 10.4 ignores a `crit` in a signed head, and an `exp` with a fraction is refused.
 
 ## K-rust-022 — The graceful shutdown of axum waits without end for half a request
 - Status: PROVEN
 - Verified: 2027-01-02 · Source: attacker of t-929, axum 0.8.9 over real TCP
-- Detail: an unused or idle connection is closed at once. Half a header, half a body of another type than JSON, a stream and a route that hangs hold it for ever. It needs a limit of its own, and `main` must not return while the stop runs.
+- Detail: an unused or idle connection is closed at once. Half a header, half a body of another type than JSON, a stream and a route that hangs hold it for ever. It needs a limit of its own, and `main` must not return while the stop runs. It never gives an error.
+- After the limit: the open connections live on and begin new requests. Close a door before the wait for the running ones. The request counts first and looks at the door after that, and the shutdown closes first and reads the count after that (0 faults in 450,000 tries, 36 with the order swapped). A body that is not JSON is read behind the door and can still begin late.
+- In a test with TCP and the paused clock: pause only after the bytes are read, and `tokio::time::resume()` before the next traffic.
 
 ## K-rust-023 — A cooldown that counts for the first read locks everybody out
 - Status: PROVEN
