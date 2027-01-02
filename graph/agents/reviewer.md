@@ -14,3 +14,8 @@
 - Hit: 2027-01-02 · By: the reviewer of t-928
 - Situation: the longest wait was 12 s. Only the control with the old wait, 72 s for the same second, showed that the probe sees the fault.
 - Lesson: the same program, the old constant, the same server, at the same time.
+
+## R-reviewer-004 — When a script has two passes, hold each comment against both
+- Hit: 2027-01-02 · By: the reviewer of t-930
+- Situation: three false comments were true for the pass with one thread and not for the other.
+- Lesson: read "each", "once" and "everything" for every pass alone.
