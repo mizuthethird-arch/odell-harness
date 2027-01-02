@@ -64,3 +64,8 @@
 - Hit: 2027-01-01 · By: the fourth test writer of t-927
 - Situation: "None or under the limit" is also green for code that refuses everything, and a row far above the limit proves nothing.
 - Lesson: name the largest size that must still pass, with its exact result, and the first one that is refused. And put the new check in front of the one that sees the fault by accident, so that the message names it.
+
+## R-test-writer-014 — A full kernel run leaves its databases behind, and many long log lines are slow
+- Hit: 2027-01-01 · By: a test writer of t-927
+- Situation: one run left 163 `test_*` databases. 2,100 long events took 11 s, because the logger reads the JSON text of an event for each line.
+- Lesson: list the databases before the run and drop only the new ones. Put the large text on the span, which is read once.
