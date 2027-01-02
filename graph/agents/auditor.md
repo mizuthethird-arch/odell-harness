@@ -30,3 +30,8 @@
 - Hit: 2027-01-01 · By: the auditor of t-927
 - Situation: the first round of faults ran old programs, and only the run without a fault showed it. Later a child's `test result: ok` made a red look green.
 - Lesson: take the program from the `Executable` lines of cargo, and count red by the exit code. A limit is tested at the largest size that is still accepted: a row above it is refused and proves nothing. When a sum has two parts, the largest accepted pair is another size than the largest single one: work it out from the formula and measure it at the highest quality too.
+
+## R-auditor-007 — Parallel runs with different faults need names and a MySQL of their own
+- Hit: 2027-01-02 · By: the auditor of t-928
+- Situation: a test database has a fixed name for each path, so parallel runs of one program destroyed each other, and 20 runs filled a table of the shared server.
+- Lesson: put the number of the fault into the name of the folder or the database, and start a MySQL container of your own for many runs. Remove it at the end.
