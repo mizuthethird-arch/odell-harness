@@ -104,7 +104,7 @@ Rules, budgets and protocol: `graph/README.md`. Keep ≤ 200 lines; prune, do no
 | K-ci-038 | grep -q, pipefail, SIGPIPE, long output, printf | printf into grep -q loses a hit in a long output under pipefail | graph/knowledge/ci.md § K-ci-038 |
 | K-ci-043 | clippy, manifest warning, unused dependency | clippy -D warnings does not cover the manifest warnings of cargo | graph/knowledge/ci.md § K-ci-043 |
 | K-ci-044 | proxy, docker, relay, 172.17.0.1 | Containers reach a proxy on localhost through a relay on 172.17.0.1 | graph/knowledge/ci.md § K-ci-044 |
-| K-ci-045 | mod line, test file, not compiled, green, tests folder | A test file that no mod line names never runs | graph/knowledge/ci-scripts.md § K-ci-045 |
+| K-ci-045 | mod line, test file, test helper, #[path], not compiled, green, tests folder | A test file that no mod line names never runs | graph/knowledge/ci-scripts.md § K-ci-045 |
 | K-ci-047 | coverage, trait, ports, TOTAL 0, false red | llvm-cov ends with 1 on a crate that holds only traits | graph/knowledge/ci-scripts.md § K-ci-047 |
 | K-ci-048 | mod line, tokio::test, link, symlink, mode 120000, pathspec | A search for `test]` misses tests, and git names a link only by its mode | graph/knowledge/ci-scripts.md § K-ci-048 |
 | K-ci-057 | cargo-ok, File exists, os error 17, parallel containers, cargo-registry | Two containers that fill the empty cargo registry clash | graph/knowledge/ci-scripts.md § K-ci-057 |

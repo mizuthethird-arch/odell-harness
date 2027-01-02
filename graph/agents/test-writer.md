@@ -18,7 +18,7 @@
 ## R-test-writer-004 — Set author and committer in the git config of the checkout
 - Hit: 2027-01-01 · By: test writer 1 of t-911
 - Situation: the names were set with export; the next shell had lost them, and a commit went out with the address of the container.
-- Lesson: `git config user.name` and `user.email` in the checkout before the first commit, and read `%ae %ce` before each push. This holds for every role.
+- Lesson: `git config user.name` and `user.email` in the checkout before the first commit, and read `%ae %ce` before each push. This holds for every role. No `#[path]`: a shared helper stands in `tests/<helper>/mod.rs` (K-ci-045).
 
 ## R-test-writer-005 — Keep the scripts of a planted run out of the planted commits
 - Hit: 2027-01-01 · By: test writer 2 of t-911

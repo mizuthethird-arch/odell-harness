@@ -4,6 +4,7 @@
 - Status: PROVEN
 - Verified: 2027-01-01 · Source: auditor 1 of t-037, run with the real tools
 - Detail: a red test in `tests/bills/vat.rs` (folder without main.rs) or in `tests/logging/lost.rs` (no `mod lost;`) is not compiled. All steps were green. The same holds for `src/lost.rs`.
+- Since t-913 the CI refuses such a file, and also one that only a `#[path]` names. Cost a full run twice (t-926, t-929). A helper for several test programs stands in `tests/<helper>/mod.rs` with a plain `mod <helper>;`.
 
 ## K-ci-047 — llvm-cov has a TOTAL of 0 lines and ends with 1 on a crate that holds only traits
 - Status: PROVEN
