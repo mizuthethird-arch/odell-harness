@@ -147,6 +147,6 @@ Format:
 ## D-023 — No shortcuts, and keep going
 - Date: 2027-01-02 · By: Owner (a picture with the two rules, "add this two new rules and enforce it")
 - Why: root causes instead of workarounds, and hot paths near the limit of the hardware instead of the first working result. Cold repairs stay simple.
-- How: RULES.md rules 25 and 26 hold the words of the Owner. The lines `Root cause:` and `Hot path:` in the sheet, `Root cause:` and `Speed:` in the reports, and a finding for each shortcut. They hold for every task after t-932.
+- How: RULES.md rules 25 and 26 hold the words of the Owner. The lines `Root cause:` and `Hot path:` in the sheet, `Root cause:` and `Speed:` in the reports, and a finding for each shortcut. They hold from now on, also for the running task t-932 (Owner: "Enforce those rules from now").
 - The gate: t-934 teaches `factory.py` to refuse a sheet, an audit and a pull request without these lines. Until then the Coordinator checks them by hand.
 - Read by the Coordinator: a limit against strangers, a dead dependency or a full memory is no crutch. It never stands in for slow code.
