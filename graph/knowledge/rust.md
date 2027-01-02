@@ -139,4 +139,4 @@
 ## K-rust-027 — SKIP LOCKED with NOT EXISTS on a lease does not keep two rows of one group apart
 - Status: PROVEN
 - Verified: 2027-01-02 · Source: builder of t-931, two MySQL sessions; `consumer_order` was red once
-- Detail: the second worker skips the row that the first one is taking, and does not see its lease before the COMMIT. So it takes the next row of the same group. Repair: t-932.
+- Detail: the second worker skips the row that the first one is taking, and does not see its lease before the COMMIT. So it takes the next row of the same group. Our queue holds a lock in the process around the whole take with its COMMIT (`taking` in `queue_worker.rs`), so this needs two servers. The red test had two events of one order swapped; its cause is the work of t-932.
