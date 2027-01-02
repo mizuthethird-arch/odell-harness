@@ -35,3 +35,8 @@
 - Hit: 2027-01-02 · By: the auditor of t-928
 - Situation: a test database has a fixed name for each path, so parallel runs of one program destroyed each other, and 20 runs filled a table of the shared server.
 - Lesson: put the number of the fault into the name of the folder or the database, and start a MySQL container of your own for many runs. Remove it at the end.
+
+## R-auditor-008 — Put a case without a fault into every table of planted faults
+- Hit: 2027-01-02 · By: the auditor of t-930
+- Situation: 168 red cases in 20 seconds, and the script had never started, because of a relative path.
+- Lesson: a control that must be green, and the message beside each exit code. For a file that a test reads at run time: `unshare -m` and `mount --bind <fault> <file>` run many faults at the same time with one built program.

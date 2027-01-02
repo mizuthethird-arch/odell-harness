@@ -35,6 +35,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-auditor-005 | planted fault, text twice, count by script | A planted fault hits the first place of a text that stands twice | graph/agents/auditor.md § R-auditor-005 |
 | R-auditor-006 | copied target, Executable, exit code, child test, largest accepted size | A copied target/ holds several builds of a test program, and a child prints "ok" into a red log | graph/agents/auditor.md § R-auditor-006 |
 | R-auditor-007 | parallel runs, planted faults, same database, own MySQL container | Parallel runs with different faults need names and a MySQL of their own | graph/agents/auditor.md § R-auditor-007 |
+| R-auditor-008 | control, planted faults, green case, unshare, mount --bind | Put a case without a fault into every table of planted faults | graph/agents/auditor.md § R-auditor-008 |
 | R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
 | R-attacker-002 | spec, interface, guess, tester and builder | Walk through the sheet as two strangers | graph/agents/attacker.md § R-attacker-002 |
 | R-attacker-003 | guard, bypass, what starts it | Ask what starts the check | graph/agents/attacker.md § R-attacker-003 |
