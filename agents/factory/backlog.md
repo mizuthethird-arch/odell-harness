@@ -33,3 +33,4 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-926 | T022, T025, T034: outbox, relay, and the test databases | high | medium | done |
 | t-927 | T005, T008, T004: router base, limits on heavy work, telemetry | high | medium | done |
 | t-928 | T026, T027, T028: the subscribers of events, with retries, order and dead messages | high | medium | active |
+| t-930 | T037: the CI runs the test programs at the same time | high | low | queued |
