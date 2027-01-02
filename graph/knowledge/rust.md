@@ -78,7 +78,7 @@
 ## K-rust-016 — A `timeout` inside a sqlx transaction does not end a running statement
 - Status: PROVEN
 - Verified: 2027-01-02 · Source: attacker of t-928, on a real server
-- Detail: the rollback waits for the statement: 24.8 s at `SLEEP(25)`. Put the limit around the whole transaction and drop it, then the next caller comes after 1 s. Note the phase beside it: at COMMIT nobody knows whether it was saved. MySQL runs the dropped statement to its end, and a DROP DATABASE of the next start waits for it (five reruns took 30 s).
+- Detail: the rollback waits for the statement: 24.8 s at `SLEEP(25)`. Put the limit around the whole transaction and drop it, then the next caller comes after 1 s. Note the phase beside it: at COMMIT nobody knows whether it was saved. MySQL runs the dropped statement to its end, and a DROP DATABASE of the next start waits for it (five reruns took 30 s). In a test let `SELECT GET_LOCK(DATABASE(), 60)` hang on a lock that the test holds: it ends with the test.
 
 ## K-rust-017 — A queue worker that sleeps until the next due row can spin
 - Status: PROVEN
@@ -98,4 +98,4 @@
 ## K-rust-020 — A dropped transaction keeps its locks while MySQL runs its statement
 - Status: PROVEN
 - Verified: 2027-01-02 · Source: security of t-928, `SELECT SLEEP(170)` in a subscriber with a limit of 50 s
-- Detail: the next try waits at its first INSERT for the same key. When that wait is an error of our own, nobody counts it, and it repeats until the old statement ends. Give the steps before the work a short limit of their own, from outside. `SET_VAR(innodb_lock_wait_timeout)` is refused (warning 3637).
+- Detail: the next try waits at its first INSERT for the same key. When that wait is an error of our own, nobody counts it, and it repeats until the old statement ends. Give the steps before the work a short limit of their own, from outside. `SET_VAR(innodb_lock_wait_timeout)` is refused (warning 3637). The INSERT of the dropped try waits on in MySQL too, so `data_locks` shows WAITING when no delivery is in work: a test looks at the lease.

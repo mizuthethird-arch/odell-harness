@@ -84,3 +84,8 @@
 - Hit: 2027-01-02 · By: a test writer of t-928
 - Situation: a cut connection tested the COMMIT that MySQL never got, not the one that was saved. A red run left two MySQL users behind.
 - Lesson: let the proxy pass the question on and keep every answer back. List the `test_*` users as well as the databases.
+
+## R-test-writer-018 — Run a new row several times with the repair, alone and beside the others
+- Hit: 2027-01-02 · By: a test writer of t-928
+- Situation: a row was red for the right reason, and with the repair red in 2 of 3 rounds: it took the lock of an older delivery for the new one.
+- Lesson: red for the right reason says nothing about a flaky green. Three rounds with the trial repair before the commit.
