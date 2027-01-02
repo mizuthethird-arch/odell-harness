@@ -130,6 +130,7 @@ Format:
 - Date: 2027-01-01 · By: Owner ("do a cleanup of branches, only dev and main are long term branches")
 - Why: a branch that stays after its merge hides what is still open.
 - How: RULES.md rule 20. GitHub deletes the branch of a pull request at the merge. A branch without a pull request is not pushed any more (`review/…`, `audit/…`). A cloud session cannot delete a branch (403), so the Owner deletes the three old ones: feature/T001-foundation-workspace, feature/T002-foundation-kernel-config, review/barpraza.
+- 2027-01-02, Owner ("do not keep adding and stacking branches"): beside main and dev there is one work branch at a time in barpraza-server, and it goes with its merge. No second branch for the same task: a new start of a task goes on the branch that is there. Tried again: git push --delete and the API are both refused in the cloud. An unmerged branch is never deleted without the Owner's word. feature/T012-foundation-api-orders is the older copy of pull request 356; the Owner was asked about it.
 
 ## D-021 — Plan tasks of one shape go through the pipeline in one run
 - Date: 2027-01-01 · By: Coordinator
