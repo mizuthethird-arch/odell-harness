@@ -144,6 +144,7 @@ Rules, budgets and protocol: `graph/README.md`. Keep ≤ 200 lines; prune, do no
 | K-rust-025 | serde, list, struct, alias, by_body_field, rate limit, JsonBody, guard | serde reads a struct from a JSON list too, in the order of its fields | graph/knowledge/rust.md § K-rust-025 |
 | K-rust-026 | FnMut, Tx, E0597, begin_with, INSERT IGNORE, GET_LOCK, MyISAM, 1205, DATETIME(3) | A unit of work that can run again: closures, transactions and INSERT IGNORE | graph/knowledge/rust.md § K-rust-026 |
 | K-rust-027 | SKIP LOCKED, NOT EXISTS, lease, order_key, PerOrder, queue | SKIP LOCKED with NOT EXISTS on a lease does not keep two rows of one group apart | graph/knowledge/rust.md § K-rust-027 |
+| K-rust-028 | NOT EXISTS, antijoin, READ COMMITTED, dropped transaction, late ROLLBACK, SKIP LOCKED, order, after_release | A take that finds nothing keeps its locks until the late ROLLBACK | graph/knowledge/rust.md § K-rust-028 |
 | K-test-001 | false green, table test, overlap, mutant | A test is green because another rule hides the fault | graph/knowledge/testing.md § K-test-001 |
 | K-test-002 | type, number, list, null, false green | A secret is not always a text | graph/knowledge/testing.md § K-test-002 |
 | K-test-003 | contains, exact, assertion, weakened | contains(..) hides noise and doubled output | graph/knowledge/testing.md § K-test-003 |

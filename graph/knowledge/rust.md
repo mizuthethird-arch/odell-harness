@@ -139,4 +139,10 @@
 ## K-rust-027 — SKIP LOCKED with NOT EXISTS on a lease does not keep two rows of one group apart
 - Status: PROVEN
 - Verified: 2027-01-02 · Source: builder of t-931, two MySQL sessions; `consumer_order` was red once
-- Detail: the second worker skips the row that the first one is taking, and does not see its lease before the COMMIT. So it takes the next row of the same group. Our queue holds a lock in the process around the whole take with its COMMIT (`taking` in `queue_worker.rs`), so this needs two servers. The red test had two events of one order swapped; its cause is the work of t-932.
+- Detail: the second worker skips the row that the first one is taking, and does not see its lease before the COMMIT. So it takes the next row of the same group. Our queue holds a lock in the process around the whole take with its COMMIT (`taking` in `queue_worker.rs`), so this needs two servers. The red test had two events of one order swapped: see K-rust-028.
+
+## K-rust-028 — A take that finds nothing keeps its locks until the late ROLLBACK
+- Status: PROVEN
+- Verified: 2027-01-02 · Source: attacker of t-932, MySQL 8.4.13, `performance_schema.data_locks`
+- Detail: at READ COMMITTED InnoDB lets go of rows that the plain WHERE refuses, but rows that a `NOT EXISTS` (antijoin) refuses stay locked until the end of the transaction (299 of 300). A dropped sqlx transaction ends only when its connection is used again. `SKIP LOCKED` of the next take leaves these rows out without a word: another order, or a standstill. End a transaction before you return, and do not skip where the order matters.
+- To hold the clean-up of a pool in a test, without luck and without a change in `src`: `pool.options().clone().after_release(hook).connect_lazy_with((*pool.connect_options()).clone())`.
