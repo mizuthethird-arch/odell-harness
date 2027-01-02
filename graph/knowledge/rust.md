@@ -99,3 +99,8 @@
 - Status: PROVEN
 - Verified: 2027-01-02 · Source: security of t-928, `SELECT SLEEP(170)` in a subscriber with a limit of 50 s
 - Detail: the next try waits at its first INSERT for the same key. When that wait is an error of our own, nobody counts it, and it repeats until the old statement ends. Give the steps before the work a short limit of their own, from outside, and bring the event back later than the time that it held the worker. Each dropped try leaves one waiting INSERT for 50 s: 38 connections for a pool of 10 with four stuck events and a wait of 2 s. When the old statement ends, the INSERT that waits can fail with 1213: an error of our own step too. `SET_VAR(innodb_lock_wait_timeout)` is refused (warning 3637). The INSERT of the dropped try waits on in MySQL too, so `data_locks` shows WAITING when no delivery is in work: a test looks at the lease.
+
+## K-rust-021 — What `jsonwebtoken` 10 does not check by itself
+- Status: PROVEN
+- Verified: 2027-01-02 · Source: test writer of t-929, `validation.rs` of 10.4.0 and planted faults
+- Detail: `nbf` is not checked; a token without `aud` or `iss` passes, and so does a list as `iss`. Set `validate_nbf` and `set_required_spec_claims(["exp", "iss", "aud"])`, check that `iss` is a text, and name the algorithm yourself. The default leeway is 60 s. In a test a P-384 key in PKCS #8 without its public point is enough for `from_ec_der` with `aws_lc_rs`.
