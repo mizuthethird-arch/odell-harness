@@ -9,3 +9,8 @@
 - Hit: 2027-01-01 · By: reviewer of t-926
 - Situation: `assert!(!cause.contains("not built"))` came with the stubs and stayed when they were gone. It could never fail, and the audit did not see it.
 - Lesson: when the code is built, look for what the tests say about the stubs.
+
+## R-reviewer-003 — Run a repair of timing beside a control with the old constant
+- Hit: 2027-01-02 · By: the reviewer of t-928
+- Situation: the longest wait was 12 s. Only the control with the old wait, 72 s for the same second, showed that the probe sees the fault.
+- Lesson: the same program, the old constant, the same server, at the same time.
