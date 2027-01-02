@@ -45,3 +45,8 @@
 - Hit: 2027-01-02 · By: two auditors of t-929
 - Situation: "a failed read makes the old keys fresh again" stayed green, because the row asked with the new key first and so started a read. "Give it to `Auth`" stood in a comment and did not compile.
 - Lesson: plant "a failed refresh counts as a good one" for every cache. Build the one line that a comment asks for.
+
+## R-auditor-010 — Ask each "once" and "never" where it is remembered
+- Hit: 2027-01-02 · By: the second audit of t-931
+- Situation: a text promised "once for each date", and the dates stood in the memory of one job. Two servers, or a restart with the clock a minute back, ran it again.
+- Lesson: for each promise try a second server and a restart. To see that a repair changed comments only, compare both heads without comments by a script.

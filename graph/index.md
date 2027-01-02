@@ -36,6 +36,7 @@ Rules, budgets and protocol: `graph/README.md`. Keep ≤ 200 lines; prune, do no
 | R-auditor-007 | parallel runs, planted faults, same database, own MySQL container | Parallel runs with different faults need names and a MySQL of their own | graph/agents/auditor.md § R-auditor-007 |
 | R-auditor-008 | control, planted faults, green case, unshare, mount --bind | Put a case without a fault into every table of planted faults | graph/agents/auditor.md § R-auditor-008 |
 | R-auditor-009 | cache, refresh, old key first, comment, instruction, compile | Ask a cache with the OLD key first, and compile what a comment tells the reader to do | graph/agents/auditor.md § R-auditor-009 |
+| R-auditor-010 | once, never, restart, second server, comments only | Ask each "once" and "never" where it is remembered | graph/agents/auditor.md § R-auditor-010 |
 | R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
 | R-attacker-002 | spec, interface, guess, tester and builder | Walk through the sheet as two strangers | graph/agents/attacker.md § R-attacker-002 |
 | R-attacker-003 | guard, bypass, what starts it | Ask what starts the check | graph/agents/attacker.md § R-attacker-003 |
@@ -47,6 +48,7 @@ Rules, budgets and protocol: `graph/README.md`. Keep ≤ 200 lines; prune, do no
 | R-attacker-009 | decided case, sheet, after the tests, missing row | Hold the cases that were decided after the tests against the tests | graph/agents/attacker.md § R-attacker-009 |
 | R-attacker-010 | wrong solutions, environment variable, one build, missing row | Put the wrong solutions behind one environment variable in one build | graph/agents/attacker.md § R-attacker-010 |
 | R-attacker-011 | nobody, always, all kinds, token, facts of the plan | Hold each "nobody" and "always" of a decision against the plan's list of all kinds | graph/agents/attacker.md § R-attacker-011 |
+| R-attacker-012 | own solution, old programs, migration, information_schema, signature | Write the right solution yourself and run ALL old programs on it | graph/agents/attacker.md § R-attacker-012 |
 | R-backend-engineer-001 | untested rule, report | Name what no test covers | graph/agents/backend-engineer.md § R-backend-engineer-001 |
 | R-backend-engineer-002 | comment, only, never, every, audit | Read each "only", "never", "every" and "nothing" of a new comment against the code | graph/agents/backend-engineer.md § R-backend-engineer-002 |
 | R-test-writer-011 | kill, PATH, workspace image, missing program, always red | Run the tests once without the programs that the CI image lacks | graph/agents/test-writer.md § R-test-writer-011 |
@@ -61,6 +63,7 @@ Rules, budgets and protocol: `graph/README.md`. Keep ≤ 200 lines; prune, do no
 | R-reviewer-003 | timing, control, old constant, probe | Run a repair of timing beside a control with the old constant | graph/agents/reviewer.md § R-reviewer-003 |
 | R-reviewer-004 | comment, two passes, each, once, everything | When a script has two passes, hold each comment against both | graph/agents/reviewer.md § R-reviewer-004 |
 | R-reviewer-005 | helper, older test, by hand, different from the old services, public | After a repair, look at the older neighbours and at the public text | graph/agents/reviewer.md § R-reviewer-005 |
+| R-reviewer-006 | repair, old rows, old files, task id, false comment | After a repair that changes a rule, read the old rows and the old files too | graph/agents/reviewer.md § R-reviewer-006 |
 
 ## Skills
 | id | keywords / signature | one-line | fetch |
@@ -137,29 +140,22 @@ Rules, budgets and protocol: `graph/README.md`. Keep ≤ 200 lines; prune, do no
 | K-rust-021 | jsonwebtoken, Validation, nbf, aud, iss, leeway, ES256, JWKS | What `jsonwebtoken` 10 does not check by itself | graph/knowledge/rust.md § K-rust-021 |
 | K-rust-022 | axum serve, graceful shutdown, half header, slow body, hang, SIGTERM, door, late request, count, paused clock with TCP | The graceful shutdown of axum waits without end for half a request | graph/knowledge/rust.md § K-rust-022 |
 | K-rust-023 | cache, cooldown, dropped caller, keys, JWKS | A cooldown that counts for the first read locks everybody out | graph/knowledge/rust.md § K-rust-023 |
+| K-rust-024 | paused clock, MySQL, pool timed out, spawn_blocking, num_idle, hang, watch, slow proxy | The paused clock of tokio and a real MySQL in one test | graph/knowledge/rust.md § K-rust-024 |
+| K-rust-025 | serde, list, struct, alias, by_body_field, rate limit, JsonBody, guard | serde reads a struct from a JSON list too, in the order of its fields | graph/knowledge/rust.md § K-rust-025 |
+| K-rust-026 | FnMut, Tx, E0597, begin_with, INSERT IGNORE, GET_LOCK, MyISAM, 1205, DATETIME(3) | A unit of work that can run again: closures, transactions and INSERT IGNORE | graph/knowledge/rust.md § K-rust-026 |
+| K-rust-027 | SKIP LOCKED, NOT EXISTS, lease, order_key, PerOrder, queue | SKIP LOCKED with NOT EXISTS on a lease does not keep two rows of one group apart | graph/knowledge/rust.md § K-rust-027 |
 | K-test-001 | false green, table test, overlap, mutant | A test is green because another rule hides the fault | graph/knowledge/testing.md § K-test-001 |
 | K-test-002 | type, number, list, null, false green | A secret is not always a text | graph/knowledge/testing.md § K-test-002 |
 | K-test-003 | contains, exact, assertion, weakened | contains(..) hides noise and doubled output | graph/knowledge/testing.md § K-test-003 |
 | K-test-004 | time, flaky, performance test, growth | A test of time needs two lengths, not a clock | graph/knowledge/testing.md § K-test-004 |
 | K-test-005 | fixture, trace id, constant, mutant | One fixed value proves little | graph/knowledge/testing.md § K-test-005 |
-| K-test-007 | recorded call, stand-in, cut off, options | A test that shortens a call before it compares hides what it cut off | graph/knowledge/testing.md § K-test-007 |
-| K-test-008 | stand-in, failing call, not called, git | A stand-in that fails every call of a word hides the unguarded one | graph/knowledge/testing.md § K-test-008 |
-| K-test-009 | source text, comment, contains, script | A search in the source text of a script is satisfied by a comment | graph/knowledge/testing.md § K-test-009 |
 | K-test-010 | allowlist, denylist, forbidden, mutant, options | A list of forbidden things always lacks one | graph/knowledge/testing.md § K-test-010 |
 | K-test-011 | set, equal entries, same message, compare | A comparison of sets hides two equal entries | graph/knowledge/testing.md § K-test-011 |
 | K-test-012 | environment, GITHUB_STEP_SUMMARY, real state | Plant each fault in the state of the real place too | graph/knowledge/testing.md § K-test-012 |
-| K-test-013 | exit code, 137, killed, missing tool, retry, stand-in | A stand-in that knows one exit code hides a script that knows only that one | graph/knowledge/testing.md § K-test-013 |
-| K-test-014 | first call, stops early, later calls | A run that stops at its first call proves nothing about the later ones | graph/knowledge/testing.md § K-test-014 |
-| K-test-015 | env clear, GITHUB_ACTIONS, CI, switch | A test that clears the environment never sees a switch on CI or GITHUB_ACTIONS | graph/knowledge/testing.md § K-test-015 |
-| K-test-016 | unknown entries, retain, extra step | A list that skips unknown entries lets the entry in that hides the fault | graph/knowledge/testing.md § K-test-016 |
-| K-test-017 | range, max-count, limit, long | A range that only grows needs a planted one longer than any round limit | graph/knowledge/testing.md § K-test-017 |
-| K-test-019 | retry, stand-in, once | A planted fault that is used up after one use also catches every retry | graph/knowledge/testing.md § K-test-019 |
+| K-test-archive | stand-in, recorded call, tests of shell scripts, GITHUB_ACTIONS, retry, marker | Twelve small traps of tests of CI scripts | graph/archive/testing.md |
 | K-test-020 | exit code, bad output, table test, find -L, mutant | A table of bad outputs with one exit code proves only the exit code | graph/knowledge/testing.md § K-test-020 |
 | K-test-021 | last, first, loop, state, reset, entry before | A rule about the last one needs one before and one behind | graph/knowledge/testing.md § K-test-021 |
-| K-test-022 | left out, not called, stand-in, calls, hidden output | "Left out" is proven by the calls, not by the text | graph/knowledge/testing.md § K-test-022 |
 | K-test-023 | libtest, printed line, planted output, nocapture, line end | A line that a test prints itself needs a line end before it | graph/knowledge/testing.md § K-test-023 |
-| K-test-024 | file unchanged, marker, same content, written again | A marker text shows that a file was not written again | graph/knowledge/testing.md § K-test-024 |
-| K-test-025 | stand-in, recorded calls, files, health check, or true | A stand-in that records calls does not see what the script does to files | graph/knowledge/testing.md § K-test-025 |
 | K-test-026 | env_clear, LLVM_PROFILE_FILE, profraw, coverage red | A test that starts our program without any variable is red under llvm-cov | graph/knowledge/testing.md § K-test-026 |
 | K-test-027 | current_exe, child process, test name, round trip, serialize, enum, sample, contract | A test that starts itself again must prove that the child saw the same data | graph/knowledge/testing.md § K-test-027 |
 | K-test-028 | helper, filter_map, fallback, null in enum, list or object, port of tests, contracts, CONTRACTS_DIR | A test helper that reads a document stops at a wrong kind of value | graph/knowledge/testing.md § K-test-028 |

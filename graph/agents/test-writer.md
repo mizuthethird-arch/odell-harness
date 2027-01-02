@@ -93,4 +93,4 @@
 ## R-test-writer-021 — Let every step hang at once and hold the sum of the limits
 - Hit: 2027-01-02 · By: a test writer of t-929
 - Situation: "5 s for each pool" and "85 s in all" did not fit together; only the row with all steps hanging showed it.
-- Lesson: one row for the sum. A test limit made with `tokio::time::timeout` runs on the paused clock too, so it must be larger than the sum. A door that closes before a wait needs a caller during the wait: one that comes later is refused anyway.
+- Lesson: one row for the sum. A test limit made with `tokio::time::timeout` runs on the paused clock too, so it must be larger than the sum. A door that closes before a wait needs a caller during the wait: one that comes later is refused anyway. Drop a caller on a sign from its work, not after a time. A route of a test answers with the values that it got: then the red message shows that a strange body came through.

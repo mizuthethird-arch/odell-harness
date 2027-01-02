@@ -54,3 +54,8 @@
 - Hit: 2027-01-02 · By: the attacker of t-929
 - Situation: "a token without a session lets nobody in" locked out the displays, which have a device and no session. A PIN proof always has one, and a row let it pass without.
 - Lesson: read the facts of all kinds of the thing, not only of the two in the task.
+
+## R-attacker-012 — Write the right solution yourself and run ALL old programs on it
+- Hit: 2027-01-02 · By: two attackers of t-931
+- Situation: the only blocker stood in an old test that counts all columns of a schema. Three more were signatures that could not be nested as the sheet promised.
+- Lesson: compile the signatures of a sheet with the nesting that it wants. Before a migration, search the old tests for `information_schema`. Put the wrong solutions behind one environment variable in one build.

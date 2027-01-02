@@ -117,3 +117,26 @@
 - Status: PROVEN
 - Verified: 2027-01-02 · Source: attacker of t-929
 - Detail: keys are read at most once in 30 s, and the first caller left during the read: every good token was refused for 30 s. Mark the time at the end of a read, let the read run in a task of its own, and let the cooldown hold only while there are keys.
+
+## K-rust-024 — The paused clock of tokio and a real MySQL in one test
+- Status: PROVEN
+- Verified: 2027-01-02 · Source: attacker, auditor and test writers of t-931
+- Detail: tokio moves a paused clock by itself while MySQL answers, so every read through a pool ends in a timeout (50 of 50). It does not while a `spawn_blocking` task runs: hold one, pause, and move the clock by hand. The limits of the pool run on that clock too, so wait for the state and not for a time: `yield_now()` until 100 turns in a row have `pool.num_idle() == pool.size()`. 25 s became 0.2 s. A proxy that adds 5 ms before MySQL shows tests that depend on real time, where 30 runs beside a busy machine showed nothing.
+- A loop that never waits stands the paused clock still: the test hangs, and no `tokio::time::timeout` ends it. `watch::Receiver::wait_for` gives an error at once when its sender is dropped: let the job hold a sender of its own.
+
+## K-rust-025 — serde reads a struct from a JSON list too, in the order of its fields
+- Status: PROVEN
+- Verified: 2027-01-02 · Source: security of t-931
+- Detail: `["ana","guess"]` fills `SignIn { email, password }`. A check that looks for a key in the raw JSON misses it: 200 of 200 guesses passed a limit by e-mail. The same with `serde(alias)`, a nested object, a field whose type takes more than a text, and a `Vec`. A struct with `flatten` refuses a list. Send a guard each form that the reader behind it accepts.
+
+## K-rust-026 — A unit of work that can run again: closures, transactions and INSERT IGNORE
+- Status: PROVEN
+- Verified: 2027-01-02 · Source: attacker, builder and auditor of t-931
+- Detail: `FnMut(&mut Tx<'a>) -> DbFuture` needs the `'a` of its caller; with `Tx<'static>` nothing can be borrowed (E0597). A method with `&mut self` cannot be called from an `FnMut` that gives a future: take `&self` and a lock inside. `pool.begin_with("SET SESSION ...; BEGIN")` sets up one transaction in one go.
+- `INSERT IGNORE` cuts a text that is too long and then calls it a duplicate: check the length before. After it has met a duplicate it keeps a lock on that row, at READ COMMITTED too. After a rollback, 8 or more callers that wait on one key use up 5 deadlock tries.
+- A named lock that only `after_release` frees is still taken for the next call (2 of 200): call `RELEASE_LOCK`. A MyISAM table in a trigger hides a deadlock of InnoDB (1205 after 50 s): count tries with an InnoDB AUTO_INCREMENT, which a rollback does not take back. `DATETIME(3)` rounds to the nearest millisecond.
+
+## K-rust-027 — SKIP LOCKED with NOT EXISTS on a lease does not keep two rows of one group apart
+- Status: PROVEN
+- Verified: 2027-01-02 · Source: builder of t-931, two MySQL sessions; `consumer_order` was red once
+- Detail: the second worker skips the row that the first one is taking, and does not see its lease before the COMMIT. So it takes the next row of the same group. Repair: t-932.

@@ -24,3 +24,8 @@
 - Hit: 2027-01-02 · By: the reviewer of t-929
 - Situation: a repair added two helpers, and two older tests still did the same by hand. A section "different from the old services" named gaps of the old system in a public repository.
 - Lesson: search the file for what a new helper replaces. Write a stricter rule as a plain rule, without a comparison.
+
+## R-reviewer-006 — After a repair that changes a rule, read the old rows and the old files too
+- Hit: 2027-01-02 · By: the reviewer of t-931
+- Situation: a row stayed green under a comment that was false since the repair, and a file that the branch did not touch still said "belongs to T024".
+- Lesson: read every row of the table that the rule touches, and search the whole repository for the numbers of the tasks that are merged.
