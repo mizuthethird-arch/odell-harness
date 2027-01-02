@@ -459,10 +459,15 @@ class SettingsTests(unittest.TestCase):
         lines = [line.split("#")[0].strip() for line in read(".gitleaks.toml").splitlines()]
         self.assertEqual([line for line in lines if line], ["[extend]", "useDefault = true"])
 
-    def test_gitleaks_ignores_only_the_dummy_key_of_the_template(self):
+    def test_gitleaks_ignores_only_two_dummy_keys_each_at_one_place(self):
+        # Commit, file, rule and line. Without the commit a line would hide later keys too.
+        places = [
+            "177d2bdb17e09c9ed69bcfa22045e6551f7c22bd:agents/blueprint/atomic-blueprint-template.html"
+            ":aws-access-token:1529",
+            "3011d73bbaec0e15b7f4748d7f42563c56bdee0b:graph/knowledge/ci.md:generic-api-key:51",
+        ]
         lines = [line.split("#")[0].strip() for line in read(".gitleaksignore").splitlines()]
-        place = "177d2bdb17e09c9ed69bcfa22045e6551f7c22bd:agents/blueprint/atomic-blueprint-template.html"
-        self.assertEqual([line for line in lines if line], [f"{place}:aws-access-token:1529"])
+        self.assertEqual(sorted(line for line in lines if line), places)
 
 
 class WorkflowTests(unittest.TestCase):
