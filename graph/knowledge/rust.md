@@ -94,3 +94,8 @@
 - Status: PROVEN
 - Verified: 2027-01-02 · Source: auditor of t-928
 - Detail: the silence meets the getting of a connection first, and the 5 s of the pool end it (`pool timed out`). To test a limit around a statement, lock its row from another transaction. Name the whole key and use a READ COMMITTED pool: with a part of the key the lock holds the whole queue.
+
+## K-rust-020 — A dropped transaction keeps its locks while MySQL runs its statement
+- Status: PROVEN
+- Verified: 2027-01-02 · Source: security of t-928, `SELECT SLEEP(170)` in a subscriber with a limit of 50 s
+- Detail: the next try waits at its first INSERT for the same key. When that wait is an error of our own, nobody counts it, and it repeats until the old statement ends. Give the steps before the work a short limit of their own, from outside. `SET_VAR(innodb_lock_wait_timeout)` is refused (warning 3637).

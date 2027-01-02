@@ -24,3 +24,8 @@
 - Hit: 2027-01-02 · By: security of t-927
 - Situation: a query of 680 names was over the limit and took 12 MB, one of 640 names was under it and took 237 MB.
 - Lesson: the worst case sits just under the limit and has the most parts, not the most bytes.
+
+## R-security-specialist-006 — After a limit has worked, test the second try while the first statement still runs
+- Hit: 2027-01-02 · By: security of t-928
+- Situation: the first try was right in every test. The second one waited for the lock of the first, 50 s each time.
+- Lesson: a limit ends our waiting, not the work of the other side. Look at what that side still holds.
