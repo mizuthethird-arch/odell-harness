@@ -24,3 +24,4 @@ The Owner reads exceptions here, not steps (agents/factory/FACTORY.md).
 - 2027-01-02 t-927 T005, T008, T004: router base, limits on heavy work, telemetry — pruned; distillation recorded in graph
 - 2027-01-02 t-928 T026, T027, T028: the subscribers of events, with retries, order and dead messages — pruned; distillation recorded in graph
 - 2027-01-02 t-930 T037: the CI runs the test programs at the same time — pruned; distillation recorded in graph
+- 2027-01-02 t-929 T007, T009: shutdown, requests that run to their end, guards, tokens — pruned; distillation recorded in graph
