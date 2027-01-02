@@ -37,3 +37,4 @@ Add tasks here (Owner or Coordinator). `agents/tools/factory.py new <id> "<title
 | t-929 | T007, T009: shutdown, requests that run to their end, guards, tokens | high | medium | done |
 | t-931 | T023, T024: flags, jobs, Madrid time, rate limits and safe repeats | high | medium | active |
 | t-932 | T026: two events of one order can run at the same moment in the mode `PerOrder` (a race before the COMMIT in `find_due`, seen red once in `consumer_order`) | high | medium | queued |
+| t-933 | T005: `JsonBody` refuses a list where the route wants an object (serde reads a struct from a list too) | medium | low | queued |
