@@ -29,3 +29,8 @@
 - Hit: 2027-01-02 · By: security of t-928
 - Situation: the first try was right in every test. The second one waited for the lock of the first, 50 s each time.
 - Lesson: a limit ends our waiting, not the work of the other side. Look at what that side still holds.
+
+## R-security-specialist-007 — Test a limit with two hanging ones, not with one
+- Hit: 2027-01-02 · By: the second security round of t-928
+- Situation: one old statement cost the others 6 s, two cost them 121 s: one of the two was always due when the other ended.
+- Lesson: when a failed step holds the worker for a time and comes again after a shorter wait, two of them starve everybody.
