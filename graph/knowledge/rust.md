@@ -78,12 +78,12 @@
 ## K-rust-016 — A `timeout` inside a sqlx transaction does not end a running statement
 - Status: PROVEN
 - Verified: 2027-01-02 · Source: attacker of t-928, on a real server
-- Detail: the rollback waits for the statement: 24.8 s at `SLEEP(25)`. Put the limit around the whole transaction and drop it, then the next caller comes after 1 s. Note the phase beside it: at COMMIT nobody knows whether it was saved.
+- Detail: the rollback waits for the statement: 24.8 s at `SLEEP(25)`. Put the limit around the whole transaction and drop it, then the next caller comes after 1 s. Note the phase beside it: at COMMIT nobody knows whether it was saved. MySQL runs the dropped statement to its end, and a DROP DATABASE of the next start waits for it (five reruns took 30 s).
 
 ## K-rust-017 — A queue worker that sleeps until the next due row can spin
 - Status: PROVEN
 - Verified: 2027-01-02 · Source: attacker of t-928
-- Detail: a due row that is held back gives a wait of 0: 1,600 to 2,800 statements a second, and all tests are green. Look only at rows that become due later. Count the statements of the schema in `performance_schema.events_statements_summary_by_digest`. That table has 10,000 places, which dropped schemas keep, and it does not see the prepared statements of sqlx. Better: `events_statements_summary_by_thread_by_event_name` joined to `threads.processlist_db`, which counts by connection. A row that always fails before its try is counted needs a later time too, or it stays first for ever.
+- Detail: a due row that is held back gives a wait of 0: 1,600 to 2,800 statements a second, and all tests are green. Look only at rows that become due later. Count the statements of the schema in `performance_schema.events_statements_summary_by_digest`. That table has 10,000 places, which dropped schemas keep, and it does not see the prepared statements of sqlx. Better: `events_statements_summary_by_thread_by_event_name` joined to `threads.processlist_db`, which counts by connection. It sees only connections that stay open. A row that always fails before its try is counted needs a later time too, or it stays first for ever.
 
 ## K-rust-018 — Compare an id inside a JSON column with a list of ids
 - Status: PROVEN
