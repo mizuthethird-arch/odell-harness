@@ -49,3 +49,8 @@
 - Hit: 2027-01-02 · By: the attacker of t-928
 - Situation: six wrong workers against five test programs took 71 s, and four of them were green everywhere.
 - Lesson: write the solution that the sheet allows, then the ones a hurried builder would write. A green one is a missing row.
+
+## R-attacker-011 — Hold each "nobody" and "always" of a decision against the plan's list of all kinds
+- Hit: 2027-01-02 · By: the attacker of t-929
+- Situation: "a token without a session lets nobody in" locked out the displays, which have a device and no session. A PIN proof always has one, and a row let it pass without.
+- Lesson: read the facts of all kinds of the thing, not only of the two in the task.

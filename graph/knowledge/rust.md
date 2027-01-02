@@ -103,4 +103,14 @@
 ## K-rust-021 — What `jsonwebtoken` 10 does not check by itself
 - Status: PROVEN
 - Verified: 2027-01-02 · Source: test writer of t-929, `validation.rs` of 10.4.0 and planted faults
-- Detail: `nbf` is not checked; a token without `aud` or `iss` passes, and so does a list as `iss`. Set `validate_nbf` and `set_required_spec_claims(["exp", "iss", "aud"])`, check that `iss` is a text, and name the algorithm yourself. The default leeway is 60 s. In a test a P-384 key in PKCS #8 without its public point is enough for `from_ec_der` with `aws_lc_rs`.
+- Detail: `nbf` is not checked; a token without `aud` or `iss` passes, and so does a list as `iss`. Set `validate_nbf` and `set_required_spec_claims(["exp", "iss", "aud"])`, check that `iss` is a text, and name the algorithm yourself. Its error text shows the `alg` that a stranger sent: log a word of your own. The default leeway is 60 s. In a test a P-384 key in PKCS #8 without its public point is enough for `from_ec_der` with `aws_lc_rs`.
+
+## K-rust-022 — The graceful shutdown of axum waits without end for half a request
+- Status: PROVEN
+- Verified: 2027-01-02 · Source: attacker of t-929, axum 0.8.9 over real TCP
+- Detail: an unused or idle connection is closed at once. Half a header, half a body of another type than JSON, a stream and a route that hangs hold it for ever. It needs a limit of its own, and `main` must not return while the stop runs.
+
+## K-rust-023 — A cooldown that counts for the first read locks everybody out
+- Status: PROVEN
+- Verified: 2027-01-02 · Source: attacker of t-929
+- Detail: keys are read at most once in 30 s, and the first caller left during the read: every good token was refused for 30 s. Mark the time at the end of a read, let the read run in a task of its own, and let the cooldown hold only while there are keys.

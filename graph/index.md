@@ -46,6 +46,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-attacker-008 | starts with, pattern, prefix, regex, comment | For each "starts with" rule, plant a valid start with the searched words behind it | graph/agents/attacker.md § R-attacker-008 |
 | R-attacker-009 | decided case, sheet, after the tests, missing row | Hold the cases that were decided after the tests against the tests | graph/agents/attacker.md § R-attacker-009 |
 | R-attacker-010 | wrong solutions, environment variable, one build, missing row | Put the wrong solutions behind one environment variable in one build | graph/agents/attacker.md § R-attacker-010 |
+| R-attacker-011 | nobody, always, all kinds, token, facts of the plan | Hold each "nobody" and "always" of a decision against the plan's list of all kinds | graph/agents/attacker.md § R-attacker-011 |
 | R-backend-engineer-001 | untested rule, report | Name what no test covers | graph/agents/backend-engineer.md § R-backend-engineer-001 |
 | R-backend-engineer-002 | comment, only, never, every, audit | Read each "only", "never", "every" and "nothing" of a new comment against the code | graph/agents/backend-engineer.md § R-backend-engineer-002 |
 | R-test-writer-011 | kill, PATH, workspace image, missing program, always red | Run the tests once without the programs that the CI image lacks | graph/agents/test-writer.md § R-test-writer-011 |
@@ -133,6 +134,8 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-rust-019 | proxy, silent, mute, timeout, pool timed out, limit | A proxy that goes silent tests the limit of the pool, not the one of a step | graph/knowledge/rust.md § K-rust-019 |
 | K-rust-020 | lock, timeout, dropped, second try, inbox, SLEEP, innodb_lock_wait_timeout | A dropped transaction keeps its locks while MySQL runs its statement | graph/knowledge/rust.md § K-rust-020 |
 | K-rust-021 | jsonwebtoken, Validation, nbf, aud, iss, leeway, ES256, JWKS | What `jsonwebtoken` 10 does not check by itself | graph/knowledge/rust.md § K-rust-021 |
+| K-rust-022 | axum serve, graceful shutdown, half header, slow body, hang, SIGTERM | The graceful shutdown of axum waits without end for half a request | graph/knowledge/rust.md § K-rust-022 |
+| K-rust-023 | cache, cooldown, dropped caller, keys, JWKS | A cooldown that counts for the first read locks everybody out | graph/knowledge/rust.md § K-rust-023 |
 | K-test-001 | false green, table test, overlap, mutant | A test is green because another rule hides the fault | graph/knowledge/testing.md § K-test-001 |
 | K-test-002 | type, number, list, null, false green | A secret is not always a text | graph/knowledge/testing.md § K-test-002 |
 | K-test-003 | contains, exact, assertion, weakened | contains(..) hides noise and doubled output | graph/knowledge/testing.md § K-test-003 |
