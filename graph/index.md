@@ -24,10 +24,9 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-test-writer-003 | too strict, second solution, style | Build a second correct solution in another style | graph/agents/test-writer.md § R-test-writer-003 |
 | R-test-writer-004 | git config, author, committer, export, address, commit | Set author and committer in the git config of the checkout | graph/agents/test-writer.md § R-test-writer-004 |
 | R-test-writer-005 | planted repository, copied script, exclude, red for the wrong reason | Keep the scripts of a planted run out of the planted commits | graph/agents/test-writer.md § R-test-writer-005 |
-| R-test-writer-006 | table test, rows, first fault, seen red | A new row behind red rows is not seen red | graph/agents/test-writer.md § R-test-writer-006 |
+| R-test-writer-006 | table test, rows, first fault, seen red, collect, assert once | A table test collects its faults and asserts once at the end | graph/agents/test-writer.md § R-test-writer-006 |
 | R-test-writer-007 | stand-in, find, two searches, hidden failure | Let a stand-in fail one search at a time | graph/agents/test-writer.md § R-test-writer-007 |
 | R-test-writer-008 | planted fault, mutation, wrong solution, message | A wrong solution is wrong in one point only | graph/agents/test-writer.md § R-test-writer-008 |
-| R-test-writer-009 | table test, first red row, collect, assert once | Collect the faults of a table and assert once at the end | graph/agents/test-writer.md § R-test-writer-009 |
 | R-test-writer-010 | other library, port of tests, compare old and new, planted faults | Run the old and the new test file on the same planted faults | graph/agents/test-writer.md § R-test-writer-010 |
 | R-auditor-001 | regression, second round, compare | Compare with the version before, not only with the original | graph/agents/auditor.md § R-auditor-001 |
 | R-auditor-002 | planted fault, red for the wrong reason, log | Read the log of a planted red before you count it | graph/agents/auditor.md § R-auditor-002 |
@@ -35,6 +34,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-auditor-004 | nested case, abort handle, swap, planted fault, green break | Break the nested case and swap the two handles too | graph/agents/auditor.md § R-auditor-004 |
 | R-auditor-005 | planted fault, text twice, count by script | A planted fault hits the first place of a text that stands twice | graph/agents/auditor.md § R-auditor-005 |
 | R-auditor-006 | copied target, Executable, exit code, child test, largest accepted size | A copied target/ holds several builds of a test program, and a child prints "ok" into a red log | graph/agents/auditor.md § R-auditor-006 |
+| R-auditor-007 | parallel runs, planted faults, same database, own MySQL container | Parallel runs with different faults need names and a MySQL of their own | graph/agents/auditor.md § R-auditor-007 |
 | R-attacker-001 | spec attack, red on day one | Look for the day one | graph/agents/attacker.md § R-attacker-001 |
 | R-attacker-002 | spec, interface, guess, tester and builder | Walk through the sheet as two strangers | graph/agents/attacker.md § R-attacker-002 |
 | R-attacker-003 | guard, bypass, what starts it | Ask what starts the check | graph/agents/attacker.md § R-attacker-003 |
@@ -44,6 +44,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-attacker-007 | merge, pull request, commit rule, mutants, no test ran | Test each rule about a commit once on a merge | graph/agents/attacker.md § R-attacker-007 |
 | R-attacker-008 | starts with, pattern, prefix, regex, comment | For each "starts with" rule, plant a valid start with the searched words behind it | graph/agents/attacker.md § R-attacker-008 |
 | R-attacker-009 | decided case, sheet, after the tests, missing row | Hold the cases that were decided after the tests against the tests | graph/agents/attacker.md § R-attacker-009 |
+| R-attacker-010 | wrong solutions, environment variable, one build, missing row | Put the wrong solutions behind one environment variable in one build | graph/agents/attacker.md § R-attacker-010 |
 | R-backend-engineer-001 | untested rule, report | Name what no test covers | graph/agents/backend-engineer.md § R-backend-engineer-001 |
 | R-backend-engineer-002 | comment, only, never, every, audit | Read each "only", "never", "every" and "nothing" of a new comment against the code | graph/agents/backend-engineer.md § R-backend-engineer-002 |
 | R-test-writer-011 | kill, PATH, workspace image, missing program, always red | Run the tests once without the programs that the CI image lacks | graph/agents/test-writer.md § R-test-writer-011 |
@@ -54,6 +55,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | R-security-specialist-003 | large value, query plan, number of rows, 1038 | Try a large value among many small ones, not alone | graph/agents/security-specialist.md § R-security-specialist-003 |
 | R-reviewer-001 | pull request text, numbers, the rest, all, limits | Hold each "the rest" and each "all" of a pull request text against the list in the code | graph/agents/reviewer.md § R-reviewer-001 |
 | R-reviewer-002 | stub, not built, dead assertion, leftover | Search the tests for the text of the stubs after the build | graph/agents/reviewer.md § R-reviewer-002 |
+| R-reviewer-003 | timing, control, old constant, probe | Run a repair of timing beside a control with the old constant | graph/agents/reviewer.md § R-reviewer-003 |
 
 ## Skills
 | id | keywords / signature | one-line | fetch |

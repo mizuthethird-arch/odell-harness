@@ -25,10 +25,10 @@
 - Situation: each run copies the real scripts into the planted repository; the next planted commit took them in, and the test was red for the wrong reason.
 - Lesson: name them in `.git/info/exclude` of the planted repository, and read the message of each red test.
 
-## R-test-writer-006 — A new row behind red rows is not seen red
-- Hit: 2027-01-01 · By: test writer 3 of t-911
-- Situation: a table test stops at its first fault, so new rows behind it never ran.
-- Lesson: run each new row alone in a scratch copy and read its own message. Or break the rule so narrowly that only the new row turns red (t-913).
+## R-test-writer-006 — A table test collects its faults and asserts once at the end
+- Hit: 2027-01-01 · By: test writers of t-911, t-913 and t-916
+- Situation: a table that stops at its first red row hides the rows behind it, so new rows were never seen red.
+- Lesson: gather one line for each faulty row, and assert that the list is empty. 61 rows were seen red in one run.
 
 ## R-test-writer-007 — Let a stand-in fail one search at a time
 - Hit: 2027-01-01 · By: test writer 1 of t-913
@@ -39,11 +39,6 @@
 - Hit: 2027-01-01 · By: test writer 3 of t-913
 - Situation: a planted fault broke a second rule too, and the test noticed it for that one.
 - Lesson: read the message of the red test. It must name the rule that you broke.
-
-## R-test-writer-009 — Collect the faults of a table and assert once at the end
-- Hit: 2027-01-01 · By: test writer 2 of t-916
-- Situation: a table that stops at its first red row hides the rows behind it (R-test-writer-006).
-- Lesson: gather one line for each faulty row, and assert that the list is empty. 61 rows were seen red in one run.
 
 ## R-test-writer-010 — To change the library of a test, run the old and the new file on the same planted faults
 - Hit: 2027-01-01 · By: test writer 1 of t-916
@@ -65,10 +60,10 @@
 - Situation: "None or under the limit" is also green for code that refuses everything, and a row far above the limit proves nothing.
 - Lesson: name the largest size that must still pass, with its exact result, and the first one that is refused. And put the new check in front of the one that sees the fault by accident, so that the message names it.
 
-## R-test-writer-014 — A full kernel run leaves its databases behind, and many long log lines are slow
-- Hit: 2027-01-01 · By: a test writer of t-927
-- Situation: one run left 163 `test_*` databases. 2,100 long events took 11 s, because the logger reads the JSON text of an event for each line.
-- Lesson: list the databases before the run and drop only the new ones. Put the large text on the span, which is read once.
+## R-test-writer-014 — A full kernel run leaves databases and users behind, and a cut is not a lost answer
+- Hit: 2027-01-02 · By: test writers of t-927 and t-928
+- Situation: one run left 163 `test_*` databases, a red one two MySQL users. 2,100 long events took 11 s, because the logger reads the JSON text of an event for each line. A cut connection tested the COMMIT that MySQL never got.
+- Lesson: list databases and users before the run and drop only the new ones. Put the large text on the span. For a COMMIT without an answer the proxy passes the question on and keeps every answer back.
 
 ## R-test-writer-015 — Four ways to see what a worker of a queue does
 - Hit: 2027-01-02 · By: a test writer of t-928
@@ -79,11 +74,6 @@
 - Hit: 2027-01-02 · By: a test writer of t-928
 - Situation: 41 faults in 7 builds took 3 minutes. Two faults for one test hid each other.
 - Lesson: in one build each fault belongs to another test; read each message. A test that first calls the function that is missing is red in milliseconds, one that waits for a worker takes 10 s.
-
-## R-test-writer-017 — A COMMIT without an answer, and the users that a red run leaves
-- Hit: 2027-01-02 · By: a test writer of t-928
-- Situation: a cut connection tested the COMMIT that MySQL never got, not the one that was saved. A red run left two MySQL users behind.
-- Lesson: let the proxy pass the question on and keep every answer back. List the `test_*` users as well as the databases.
 
 ## R-test-writer-018 — Run a new row several times with the repair, alone and beside the others
 - Hit: 2027-01-02 · By: a test writer of t-928
