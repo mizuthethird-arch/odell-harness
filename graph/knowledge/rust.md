@@ -93,4 +93,4 @@
 ## K-rust-019 — A proxy that goes silent tests the limit of the pool, not the one of a step
 - Status: PROVEN
 - Verified: 2027-01-02 · Source: auditor of t-928
-- Detail: the silence meets the getting of a connection first, and the 5 s of the pool end it (`pool timed out`). To test a limit around a statement, lock its row from another transaction.
+- Detail: the silence meets the getting of a connection first, and the 5 s of the pool end it (`pool timed out`). To test a limit around a statement, lock its row from another transaction. Name the whole key and use a READ COMMITTED pool: with a part of the key the lock holds the whole queue.
