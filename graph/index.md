@@ -108,6 +108,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-ci-047 | coverage, trait, ports, TOTAL 0, false red | llvm-cov ends with 1 on a crate that holds only traits | graph/knowledge/ci-scripts.md § K-ci-047 |
 | K-ci-048 | mod line, tokio::test, link, symlink, mode 120000, pathspec | A search for `test]` misses tests, and git names a link only by its mode | graph/knowledge/ci-scripts.md § K-ci-048 |
 | K-ci-057 | cargo-ok, File exists, os error 17, parallel containers, cargo-registry | Two containers that fill the empty cargo registry clash | graph/knowledge/ci-scripts.md § K-ci-057 |
+| K-ci-058 | docker does not answer, restart, uptime, dockerd, daemon | The cloud machine restarts by itself, and Docker does not come back | graph/knowledge/ci.md § K-ci-058 |
 | K-ci-062 | GitHub order, ##[, error, printed name | GitHub obeys `##[command]` anywhere in a line | graph/knowledge/ci-scripts.md § K-ci-062 |
 | K-ci-068 | change a CI script, workflow, force push, .mailmap, GNUmakefile, python3 -m, rust-toolchain, diff-tree, renames, bypass, RUSTFLAGS, MAKEFLAGS, SHELLOPTS, GITHUB_ENV, build.rs, llvm-cov | Thirty small traps of the CI core are already held by its tests | graph/knowledge/ci-scripts.md § K-ci-068 |
 | K-ci-072 | make ci, local CI, whole CI, docker, proxy, worker machine, CI_DOCKERFILE | `make ci` of barpraza-server: how to run it, and what it does not do | graph/knowledge/ci-scripts.md § K-ci-072 |

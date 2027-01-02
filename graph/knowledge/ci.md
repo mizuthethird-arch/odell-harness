@@ -84,3 +84,8 @@
 - Status: PROVEN
 - Verified: 2026-12-31 · Source: builder of t-037
 - Detail: a small relay on the bridge address and `proxies` in DOCKER_CONFIG; the image build also needs the CA (K-tool-002).
+
+## K-ci-058 — The cloud machine restarts by itself, and Docker does not come back
+- Status: PROVEN
+- Verified: 2027-01-02 · Source: two restarts in t-927, the CI ended after seconds with `docker does not answer`
+- Detail: look at `uptime` first. The files stay; dockerd, the relay and the test MySQL must be started again before a test or the CI. The red of such a run says nothing about the code.
