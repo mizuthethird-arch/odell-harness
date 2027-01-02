@@ -131,6 +131,7 @@ Rows below marked EXAMPLE show the format. Replace them with your own entries.
 | K-rust-015 | axum, Allow, 405, MatchedPath, opentelemetry, otlp, traceparent, panic, spawn_blocking | axum 0.8 and OpenTelemetry 0.33 behind one router | graph/knowledge/rust.md § K-rust-015 |
 | K-rust-016 | timeout, rollback, hang, statement, limit, transaction | A `timeout` inside a sqlx transaction does not end a running statement | graph/knowledge/rust.md § K-rust-016 |
 | K-rust-017 | queue, worker, poll, spin, MIN, next_attempt_at, statements per second | A queue worker that sleeps until the next due row can spin | graph/knowledge/rust.md § K-rust-017 |
+| K-rust-018 | MEMBER OF, JSON, list of ids, IN, erasure | Compare an id inside a JSON column with a list of ids | graph/knowledge/rust.md § K-rust-018 |
 | K-test-001 | false green, table test, overlap, mutant | A test is green because another rule hides the fault | graph/knowledge/testing.md § K-test-001 |
 | K-test-002 | type, number, list, null, false green | A secret is not always a text | graph/knowledge/testing.md § K-test-002 |
 | K-test-003 | contains, exact, assertion, weakened | contains(..) hides noise and doubled output | graph/knowledge/testing.md § K-test-003 |

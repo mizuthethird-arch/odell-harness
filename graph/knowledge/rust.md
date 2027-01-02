@@ -84,3 +84,8 @@
 - Status: PROVEN
 - Verified: 2027-01-02 · Source: attacker of t-928
 - Detail: a due row that is held back gives a wait of 0: 1,600 to 2,800 statements a second, and all tests are green. Look only at rows that become due later. Count the statements of the schema in `performance_schema.events_statements_summary_by_digest`. It sees BEGIN, COMMIT and raw text, not the prepared statements of sqlx, and has 10,000 places that dropped schemas keep: good for `rests or spins`, not as a count. A row that always fails before its try is counted needs a later time too, or it stays first for ever.
+
+## K-rust-018 — Compare an id inside a JSON column with a list of ids
+- Status: PROVEN
+- Verified: 2027-01-02 · Source: builder of t-928; crates/kernel/src/messaging/dead.rs
+- Detail: `payload->'$.data.x' MEMBER OF(CAST(? AS JSON))` with one bound JSON array. An empty array and a missing field match nothing, the comparison is exact (no collation), and the number of placeholders stays fixed. MySQL reads the whole table for it.
